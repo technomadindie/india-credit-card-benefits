@@ -1,0 +1,30 @@
+name: Report a wrong or outdated figure
+description: A fee, rate, cap, exclusion or benefit on a card is wrong or has changed.
+title: "[Correction] <card name>: <what is wrong>"
+labels: [data-correction]
+body:
+  - type: input
+    id: card
+    attributes:
+      label: Card
+      description: The card's name as shown on the site.
+    validations:
+      required: true
+  - type: textarea
+    id: wrong
+    attributes:
+      label: What is wrong, and what should it be?
+      description: In your own words. Please do not paste long passages from issuer documents.
+    validations:
+      required: true
+  - type: input
+    id: source
+    attributes:
+      label: Source link
+      description: The issuer page or document that shows the correct figure. A figure without a source cannot be added.
+    validations:
+      required: true
+  - type: input
+    id: date
+    attributes:
+      label: Date you checked the source

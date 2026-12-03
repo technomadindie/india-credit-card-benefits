@@ -1,0 +1,23 @@
+name: Request a card
+description: Ask for a card that is not in the data yet.
+title: "[New card] <issuer> <card name>"
+labels: [new-card]
+body:
+  - type: input
+    id: card
+    attributes:
+      label: Issuer and card name
+    validations:
+      required: true
+  - type: textarea
+    id: links
+    attributes:
+      label: Links
+      description: The issuer's product page, and the terms and fee documents if you have them.
+    validations:
+      required: true
+  - type: textarea
+    id: notes
+    attributes:
+      label: Anything worth knowing
+      description: Fine print, caps or exclusions people often miss. Paraphrase; do not quote forum posts or name users.

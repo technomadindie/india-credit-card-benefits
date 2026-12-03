@@ -2,6 +2,38 @@
 
 Thanks for helping keep this accurate. Card terms in India change often, so corrections are as valuable as new cards.
 
+## Ways to help
+
+- **Report a wrong or outdated figure.** Open a [correction issue](https://github.com/technomadindie/india-credit-card-benefits/issues/new?template=correction.yml) with the card, what should change, and a link to the issuer page that shows it. No code needed.
+- **Request a card.** Open a [new card issue](https://github.com/technomadindie/india-credit-card-benefits/issues/new?template=new-card.yml) with links to its product page and terms.
+- **Edit the data yourself.** Follow the steps below.
+- **Improve the site or calculator.** See [Code](#code).
+
+## Making a change, step by step
+
+1. Fork the repository on GitHub and clone your fork.
+2. Install and start the local preview (Node.js 20 or later):
+
+   ```bash
+   npm install
+   ```
+
+   ```bash
+   npm run dev
+   ```
+
+3. Create a branch, then edit or add a file under `data/cards/<issuer-id>/`. Copying an existing card from the same issuer is the easiest start.
+4. Restart `npm run dev` to see your change at http://localhost:4173, and try a few purchases on the compare page to confirm the card behaves as its terms say.
+5. Run the checks. They must report 0 errors and 0 warnings:
+
+   ```bash
+   npm run check
+   ```
+
+6. Commit, push to your fork, and open a pull request. The template asks for your sources; the same checks run automatically on the pull request.
+
+For a one-line fix you can also use the pencil icon on the file's page on GitHub, which forks and opens the pull request for you.
+
 ## Ground rules for data
 
 1. **Every figure comes from a page you actually read.** Prefer the issuer's product page, T&C and MITC documents. Third-party sites (blogs, aggregators) are acceptable only as a secondary source, marked `"kind": "third_party"`.

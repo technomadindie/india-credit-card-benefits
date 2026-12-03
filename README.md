@@ -2,6 +2,8 @@
 
 Open, structured data on credit cards issued in India: what they charge, what they give back, which apps and merchants earn more, and where the caps and exclusions are. It comes with a small website to search the cards and compare what a given spend earns on each.
 
+**Use it here: https://technomadindie.github.io/india-credit-card-benefits/**
+
 > **Informational only, not financial advice.** Card terms change often. Check the issuer's current terms before relying on any figure here.
 
 ## What is in here
@@ -83,7 +85,13 @@ Points and miles are converted to rupees with one stated redemption value per ca
 
 ## Contributing
 
-Corrections and new cards are welcome. Read [CONTRIBUTING.md](CONTRIBUTING.md) first; the short version is that every figure needs a source and unknowns stay `null`.
+Corrections and new cards are welcome, and you do not need to write code to help.
+
+- **Spotted a wrong or outdated figure?** [Report it](https://github.com/technomadindie/india-credit-card-benefits/issues/new?template=correction.yml) with a link to the issuer page that shows the right one.
+- **Want a card added?** [Request it](https://github.com/technomadindie/india-credit-card-benefits/issues/new?template=new-card.yml) with links to its product page and terms.
+- **Want to edit the data yourself?** Each card is one JSON file. Fork the repo, change or add a file under [`data/cards/`](data/cards/), run `npm run check`, and open a pull request.
+
+[CONTRIBUTING.md](CONTRIBUTING.md) has the step-by-step guide and explains every field. The short version is that every figure needs a source and unknowns stay `null`.
 
 ## Licence
 
