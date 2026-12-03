@@ -1,0 +1,620 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "hdfc-phonepe-ultimo",
+  "issuer": "hdfc",
+  "name": "PhonePe HDFC Bank Ultimo Credit Card",
+  "status": "active",
+  "networks": [
+    "rupay"
+  ],
+  "tier": "mid",
+  "cobrand_partner": "phonepe",
+  "upi_enabled": true,
+  "summary": "RuPay co-brand applied for only in the PhonePe app. Earns 10% on recharges, bills and travel booked in PhonePe, 5% at seven online brands and 1% on UPI Scan & Pay, each capped monthly; other spends earn nothing. Points are worth ₹1 as statement credit.",
+  "fees": {
+    "joining": {
+      "amount_inr": 999,
+      "gst_extra": true,
+      "note": "No waiver on the joining fee (MITC); levied within 60 days of issue."
+    },
+    "annual": {
+      "amount_inr": 999,
+      "gst_extra": true
+    },
+    "annual_waiver": {
+      "spend_inr": 200000,
+      "period": "card_year",
+      "note": "Spend in the previous card year. Cash advances, card fees and charges, all EMI spends and other categories the bank excludes do not count."
+    },
+    "forex_markup_pct": 3.5,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 45,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 500
+    },
+    "late_payment": [
+      {
+        "due_from_inr": 0,
+        "due_to_inr": 100,
+        "fee_inr": 0
+      },
+      {
+        "due_from_inr": 101,
+        "due_to_inr": 500,
+        "fee_inr": 100
+      },
+      {
+        "due_from_inr": 501,
+        "due_to_inr": 1000,
+        "fee_inr": 500
+      },
+      {
+        "due_from_inr": 1001,
+        "due_to_inr": 5000,
+        "fee_inr": 600
+      },
+      {
+        "due_from_inr": 5001,
+        "due_to_inr": 10000,
+        "fee_inr": 750
+      },
+      {
+        "due_from_inr": 10001,
+        "due_to_inr": 25000,
+        "fee_inr": 900
+      },
+      {
+        "due_from_inr": 25001,
+        "due_to_inr": 50000,
+        "fee_inr": 1100
+      },
+      {
+        "due_from_inr": 50001,
+        "due_to_inr": null,
+        "fee_inr": 1300
+      }
+    ],
+    "reward_redemption_fee_inr": 0,
+    "note": "Fee, waiver and 3.5% forex markup are from the MITC fee table (26 Nov 2026), which agrees with the product page and FAQ. Interest is the MITC rate for all other variants. No over-limit facility is offered on this card (MITC). The MITC exempts this card from both the catalogue and the cashback redemption fees. From 15 May 2026 a 1.75% markup applies to rupee transactions made abroad or with overseas-registered merchants (MITC).",
+    "source": 3
+  },
+  "reward_currency": {
+    "type": "points",
+    "name": "Reward Points",
+    "default_value_inr": 1,
+    "default_value_basis": "Statement credit through NetBanking (1 point = ₹1, no fee)",
+    "redemption_options": [
+      {
+        "route": "Statement credit (cashback)",
+        "value_inr": 1,
+        "note": "Minimum balance 500 points; at most ₹7,500 a calendar month; no redemption fee."
+      },
+      {
+        "route": "SmartBuy flights/hotels, airmiles and product catalogue",
+        "value_inr": 0.3
+      }
+    ],
+    "expiry_months": 24,
+    "never_expires": false,
+    "note": "Points are credited by the 15th of each month for transactions settled in the previous calendar month and can be redeemed only after the next statement. Transactions missed in the regular run can be posted up to 60 days after the month. Points accrue on amounts in multiples of ₹1 (MITC)."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "All other spends: no Reward Points",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 0,
+        "per_inr": 100
+      },
+      "conditions": [
+        "Only the three listed categories earn; the FAQ says transactions outside them do not qualify, and the worked example gives no points for other spends."
+      ],
+      "source": 2
+    },
+    {
+      "id": "phonepe_bills",
+      "label": "Recharges and bill payments in the PhonePe app: 10% as Reward Points",
+      "match": {
+        "merchants": [
+          "phonepe"
+        ],
+        "detail": "Transactions started in the PhonePe app and paid with this card, by UPI or card details. Eligible MCCs 4814, 4899 and 4900."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 10,
+        "per_inr": 100
+      },
+      "caps": [
+        {
+          "amount": 1000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month, one cap across recharges, bills and travel booked in PhonePe.",
+          "shared_with": [
+            "phonepe_travel"
+          ]
+        }
+      ],
+      "source": 1
+    },
+    {
+      "id": "phonepe_travel",
+      "label": "Flights, buses, trains and hotels booked in the PhonePe app: 10% as Reward Points",
+      "match": {
+        "categories": [
+          "flights",
+          "hotels",
+          "rail_bus",
+          "travel_agencies"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "PhonePe app (Travel & Stays)"
+        },
+        "detail": "Eligible MCCs 4111, 4112, 4511, 4722 and 4784, only for bookings started in the PhonePe app."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 10,
+        "per_inr": 100
+      },
+      "caps": [
+        {
+          "amount": 1000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month, shared with recharges and bill payments.",
+          "shared_with": [
+            "phonepe_bills"
+          ]
+        }
+      ],
+      "source": 1
+    },
+    {
+      "id": "online_brands",
+      "label": "Amazon, Flipkart, Myntra, Ajio, Uber, Swiggy and Zomato: 5% as Reward Points",
+      "match": {
+        "merchants": [
+          "amazon",
+          "flipkart",
+          "myntra",
+          "ajio",
+          "uber",
+          "swiggy",
+          "zomato"
+        ],
+        "detail": "Eligible MCCs 4121, 4214, 5137, 5262, 5311, 5399, 5691, 5699, 5732, 5811, 5812 and 5814. Card-details (3DS) and UPI payments both qualify."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 5,
+        "per_inr": 100
+      },
+      "caps": [
+        {
+          "amount": 500,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month."
+        }
+      ],
+      "source": 1
+    },
+    {
+      "id": "upi_scan_pay",
+      "label": "UPI Scan & Pay: 1% as Reward Points",
+      "match": {
+        "all_spend": true,
+        "modes": [
+          "upi"
+        ],
+        "detail": "Only payments made by scanning a merchant QR code, in any UPI app; other UPI payment flows do not qualify."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 1,
+        "per_inr": 100
+      },
+      "caps": [
+        {
+          "amount": 500,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month."
+        }
+      ],
+      "source": 1
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "EMI transactions",
+      "match": {
+        "categories": [
+          "emi"
+        ]
+      },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": null,
+      "source": 1,
+      "note": "EMI spends also do not count towards the annual fee waiver."
+    },
+    {
+      "label": "Fuel",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Wallet loads",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Gift cards",
+      "match": {
+        "categories": [
+          "brand_vouchers"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Cash advances",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ]
+      },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Government payments",
+      "match": {
+        "categories": [
+          "government"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Education fees",
+      "match": {
+        "categories": [
+          "education"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Insurance premiums",
+      "match": {
+        "categories": [
+          "insurance"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Jewellery",
+      "match": {
+        "categories": [
+          "jewellery"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Online skill-based gaming",
+      "match": {
+        "categories": [
+          "gaming"
+        ],
+        "detail": "From 1 Jul 2025, all HDFC cards (MITC)."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 3
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 3
+    },
+    {
+      "label": "Fuel transactions above ₹15,000",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": 15000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 3
+    },
+    {
+      "label": "Utility payments above ₹50,000 in a calendar month",
+      "match": {
+        "categories": [
+          "utilities"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 50000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total utility spend once it crosses the threshold; the ₹4,999 cap is per calendar month.",
+      "source": 3
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps (CRED, NoBroker, Cheq and similar)"
+        },
+        "detail": "No fee on payments made directly on the school/college website or POS, or on international education payments."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 3
+    },
+    {
+      "label": "Online skill-based gaming above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total gaming spend once it crosses the threshold; the ₹4,999 cap is per calendar month.",
+      "source": 3
+    },
+    {
+      "label": "Wallet loads above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "Loads to HDFC's own PayZapp wallet are exempt."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total wallet-load spend once it crosses the threshold; the ₹4,999 cap is per calendar month.",
+      "source": 3
+    },
+    {
+      "label": "Railway ticket purchases",
+      "match": {
+        "merchants": [
+          "irctc"
+        ],
+        "detail": "Railway ticket bookings."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 3
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": 400,
+    "max_txn_inr": 5000,
+    "cap_inr": 250,
+    "cap_period": "statement_cycle",
+    "note": "GST on the surcharge is not refunded.",
+    "source": 1
+  },
+  "milestones": [],
+  "welcome_benefits": [
+    {
+      "benefit": "Five PhonePe scratch-card cashback vouchers worth ₹200 each",
+      "reward_units": null,
+      "value_inr": 1000,
+      "condition": "For applications from 1 Aug 2026: one for each of the first five 'UPI on credit card' payments of at least ₹100 made in the PhonePe app. Fulfilled by PhonePe and given only when the joining fee is charged. Applications up to 31 Jul 2026 got a ₹499 gift voucher on the first UPI transaction and ₹50 scratch-card cashback on each of the next 10 instead.",
+      "source": 1
+    }
+  ],
+  "other_benefits": [
+    {
+      "type": "other",
+      "description": "Zero liability for fraudulent transactions after a lost card is reported.",
+      "source": 0
+    }
+  ],
+  "eligibility": {
+    "min_income_salaried_monthly_inr": 25000,
+    "min_itr_self_employed_annual_inr": null,
+    "invite_only": false,
+    "note": "Salaried 21–60 with gross monthly income above ₹25,000; self-employed 21–65. The self-employed income figure on the product page reads '₹26 lakh per annum', which looks garbled, so it is left blank. Applications only through the PhonePe app; the bank decides whether an applicant gets Ultimo or Uno. Existing HDFC cardholders can apply, and the credit limit is then shared across cards."
+  },
+  "sources": [
+    {
+      "url": "https://www.hdfc.bank.in/credit-cards/phonepe-hdfc-bank-ultimo-credit-card",
+      "title": "PhonePe HDFC Bank Ultimo Credit Card product page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/phonepe-hdfc-bank-ultimo-credit-card/phonepe-hdfc-bank-ultimo-cc-reward-points-tncs.pdf",
+      "title": "PhonePe HDFC Bank Ultimo Credit Card reward points T&Cs (PDF dated 29 Jul 2026)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/phonepe-hdfc-bank-ultimo-credit-card/phonepe-hdfc-bank-ultimo-cc-faqs.pdf",
+      "title": "PhonePe HDFC Bank Ultimo Credit Card FAQs (v2.2, 28 Jul 2026)",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+      "title": "HDFC Bank Key Fact Statement cum Most Important Terms & Conditions for Credit Cards (updated 26 Nov 2026)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/phonepe-hdfc-bank-ultimo-credit-card/phonepe-ultimo-cc-lounge-access-t-and-cs.pdf",
+      "title": "PhonePe HDFC Bank Ultimo Credit Card domestic airport lounge access T&Cs (version 2, 9 Apr 2026)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.desidime.com/discussions/phonepe-hdfc-bank-rupay-credit-cards-10-reward-rate",
+      "title": "DesiDime thread: PhonePe HDFC Bank RuPay credit cards, 10% reward rate",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.desidime.com/discussions/queries-on-hdfc-phonepe-ultimo-cc",
+      "title": "DesiDime thread: Queries on HDFC PhonePe Ultimo CC",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.desidime.com/discussions/hdfc-didnt-credit-phonepe-cashback",
+      "title": "DesiDime thread: HDFC didn't credit PhonePe cashback",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "lounge_access": [
+    {
+      "type": "domestic_airport",
+      "visits": 2,
+      "unlimited": false,
+      "period": "quarter",
+      "program": "Lounge vouchers issued by GyFTR",
+      "spend_condition_inr": 75000,
+      "spend_condition_period": "quarter",
+      "guest_visits": null,
+      "note": "Up to 8 a calendar year. Spending ₹75,000 in a calendar quarter (excluding cash advances, fees and all EMI spends) earns vouchers for use in the next quarter, sent by GyFTR within about 30 days of the quarter end and to be claimed within 120 days; usable only at the listed lounges. The MITC words this as two visits each quarter plus two more on ₹75,000 spend, which is unclear; the card's own lounge T&C, FAQ and product page are followed.",
+      "source": 4
+    }
+  ],
+  "community_notes": [
+    {
+      "type": "gotcha",
+      "note": "Several holders say recharges and bills only earn 10% when the payment starts in the PhonePe app itself; payments where the biller's name shows instead of PhonePe, or made elsewhere, got the base treatment or nothing.",
+      "source": 6,
+      "reported": null,
+      "issuer_confirmed": true
+    },
+    {
+      "type": "gotcha",
+      "note": "Some holders point out that PhonePe adds a convenience fee of a few percent on card-funded bill payments, which eats into or cancels the 10% reward.",
+      "source": 6,
+      "reported": null,
+      "issuer_confirmed": null
+    },
+    {
+      "type": "service_issue",
+      "note": "A mid-2026 thread reports 10% points missing on Airtel, Jio and electricity bills paid through PhonePe while the 5% on an Amazon purchase arrived. Replies are mixed: one holder got the 10% later, others say 1% and 10% points tend to post around the 9th to 12th of the next month and that support could not explain delays.",
+      "source": 7,
+      "reported": null,
+      "issuer_confirmed": null
+    },
+    {
+      "type": "gotcha",
+      "note": "Holders report that LIC and other insurance premiums do not earn the PhonePe-category rate, in line with the bank's exclusion list.",
+      "source": 5,
+      "reported": null,
+      "issuer_confirmed": true
+    }
+  ],
+  "notes": "Status: launched in 2025; the product page carries an apply button, and applications are taken only in the PhonePe app. Where documents disagree, the most recently dated is followed. The 10% rule covers recharges, utility bills and travel booked in PhonePe; the bank recognises it by MCC plus PhonePe virtual payment addresses and terminal IDs, so the split between the PhonePe and travel rules is approximate. The product page note that rewards on PhonePe PINCODE were valid until 5 Dec 2025 refers to an ended offer. No milestone or renewal benefits are listed."
+}

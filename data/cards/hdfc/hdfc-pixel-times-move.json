@@ -1,0 +1,598 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "hdfc-pixel-times-move",
+  "issuer": "hdfc",
+  "name": "HDFC Bank PIXEL Times Credit Card (Move variant)",
+  "status": "active",
+  "networks": [
+    "rupay"
+  ],
+  "tier": "entry",
+  "cobrand_partner": null,
+  "upi_enabled": true,
+  "summary": "Digital RuPay card run from PayZapp: 2 points per Rs 200 (worth Rs 0.25 each) and 5X on one chosen brand pack, plus movie discounts and entertainment perks; Rs 500 a year, waived at Rs 1 lakh spend.",
+  "fees": {
+    "joining": {
+      "amount_inr": 500,
+      "gst_extra": true,
+      "note": "No spend-based joining fee waiver (the MITC shows NA)."
+    },
+    "annual": {
+      "amount_inr": 500,
+      "gst_extra": true
+    },
+    "annual_waiver": {
+      "spend_inr": 100000,
+      "period": "card_year",
+      "note": "Spend in the year; only cash withdrawal is named as excluded."
+    },
+    "forex_markup_pct": 3.5,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 45,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 500
+    },
+    "late_payment": [
+      {
+        "due_from_inr": 0,
+        "due_to_inr": 100,
+        "fee_inr": 0
+      },
+      {
+        "due_from_inr": 101,
+        "due_to_inr": 500,
+        "fee_inr": 100
+      },
+      {
+        "due_from_inr": 501,
+        "due_to_inr": 1000,
+        "fee_inr": 500
+      },
+      {
+        "due_from_inr": 1001,
+        "due_to_inr": 5000,
+        "fee_inr": 600
+      },
+      {
+        "due_from_inr": 5001,
+        "due_to_inr": 10000,
+        "fee_inr": 750
+      },
+      {
+        "due_from_inr": 10001,
+        "due_to_inr": 25000,
+        "fee_inr": 900
+      },
+      {
+        "due_from_inr": 25001,
+        "due_to_inr": 50000,
+        "fee_inr": 1100
+      },
+      {
+        "due_from_inr": 50001,
+        "due_to_inr": null,
+        "fee_inr": 1300
+      }
+    ],
+    "reward_redemption_fee_inr": null,
+    "note": "Fees, interest and charges are from the PIXEL section of the MITC. The 3.5% forex markup and the Rs 250 fuel waiver cap sit in merged cells of the PIXEL fee table that span all four PIXEL rows. The FAQ (6 Nov 2026) quotes interest of 3.6% a month (43.2% a year); the later MITC gives 3.75% (45%) for PIXEL Times and is followed. Payment return 2% (minimum Rs 450), card reissue Rs 199, SmartEMI processing Rs 249 from 1 Oct 2026. From 20 May 2026 a 1.75% markup applies to rupee-billed transactions abroad or with overseas-registered merchants; the schema cannot match on billed currency.",
+    "source": 1
+  },
+  "reward_currency": {
+    "type": "points",
+    "name": "Reward Points",
+    "default_value_inr": 0.25,
+    "default_value_basis": "Redemption to the PayZapp wallet (1 point = Rs 0.25)",
+    "redemption_options": [
+      {
+        "route": "PayZapp wallet balance",
+        "value_inr": 0.25,
+        "note": "Minimum 2,000 points per redemption, in the PayZapp app."
+      }
+    ],
+    "expiry_months": 24,
+    "never_expires": false,
+    "note": "Points lapse if the card is unused for 365 days or blocked and not reactivated within 6 months."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "All eligible spends: 2 Reward Points per Rs 200 (0.25% at Rs 0.25 a point)",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 20000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "MITC fair-usage limit per calendar month for the 'all other spends' category."
+        }
+      ],
+      "min_transaction_inr": 200,
+      "below_minimum": "no_reward",
+      "conditions": [
+        "Points accrue only on whole multiples of Rs 200; residual amounts and transactions under Rs 200 earn nothing.",
+        "Points post on settlement and are reversed if a purchase is converted to EMI."
+      ],
+      "source": 1
+    },
+    {
+      "id": "upi",
+      "label": "UPI payments: 2 Reward Points per Rs 200",
+      "match": {
+        "all_spend": true,
+        "modes": [
+          "upi"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 500,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month, across all UPI payments on the RuPay Pixel card."
+        }
+      ],
+      "min_transaction_inr": 200,
+      "below_minimum": "no_reward",
+      "conditions": [
+        "Merchant payments only; person-to-person UPI is not allowed on the card."
+      ],
+      "source": 0
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance premiums: base rate, capped at 2,000 points a month",
+      "match": {
+        "categories": [
+          "insurance"
+        ],
+        "modes": [
+          "online",
+          "offline",
+          "international"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward"
+        }
+      ],
+      "min_transaction_inr": 200,
+      "below_minimum": "no_reward",
+      "source": 1
+    },
+    {
+      "id": "pack_food_grocery",
+      "label": "Food & Grocery pack (Swiggy, Zepto): 5X Reward Points if chosen",
+      "match": {
+        "merchants": [
+          "swiggy",
+          "zepto"
+        ],
+        "detail": "Only the brand pack the cardholder selects in PayZapp earns the multiplier; the other packs earn the base rate."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 10,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "min_transaction_inr": 200,
+      "below_minimum": "no_reward",
+      "cap_unmodelled": true,
+      "conditions": [
+        "Read as 5 times the 2-points-per-Rs-200 base (10 points per Rs 200, 1.25% at Rs 0.25 a point). The FAQ does not say whether the multiple includes the base, whether it applies to UPI payments, or whether it has its own cap, so the rate is indicative.",
+        "Choose one pack only; the calculator cannot tell which, so treat only one of the four pack rules as applying."
+      ],
+      "source": 0
+    },
+    {
+      "id": "pack_travel",
+      "label": "Travel pack (Cleartrip, Uber): 5X Reward Points if chosen",
+      "match": {
+        "merchants": [
+          "cleartrip",
+          "uber"
+        ],
+        "detail": "Only the brand pack the cardholder selects in PayZapp earns the multiplier; the other packs earn the base rate."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 10,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "min_transaction_inr": 200,
+      "below_minimum": "no_reward",
+      "cap_unmodelled": true,
+      "conditions": [
+        "Read as 5 times the 2-points-per-Rs-200 base (10 points per Rs 200, 1.25% at Rs 0.25 a point). The FAQ does not say whether the multiple includes the base, whether it applies to UPI payments, or whether it has its own cap, so the rate is indicative.",
+        "Choose one pack only; the calculator cannot tell which, so treat only one of the four pack rules as applying."
+      ],
+      "source": 0
+    },
+    {
+      "id": "pack_lifestyle",
+      "label": "Lifestyle pack (Decathlon, Urban Company): 5X Reward Points if chosen",
+      "match": {
+        "merchants": [
+          "decathlon",
+          "urban_company"
+        ],
+        "detail": "Only the brand pack the cardholder selects in PayZapp earns the multiplier; the other packs earn the base rate."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 10,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "min_transaction_inr": 200,
+      "below_minimum": "no_reward",
+      "cap_unmodelled": true,
+      "conditions": [
+        "Read as 5 times the 2-points-per-Rs-200 base (10 points per Rs 200, 1.25% at Rs 0.25 a point). The FAQ does not say whether the multiple includes the base, whether it applies to UPI payments, or whether it has its own cap, so the rate is indicative.",
+        "Choose one pack only; the calculator cannot tell which, so treat only one of the four pack rules as applying."
+      ],
+      "source": 0
+    },
+    {
+      "id": "pack_ecommerce",
+      "label": "E-commerce pack (Amazon, Flipkart): 5X Reward Points if chosen",
+      "match": {
+        "merchants": [
+          "amazon",
+          "flipkart"
+        ],
+        "detail": "Only the brand pack the cardholder selects in PayZapp earns the multiplier; the other packs earn the base rate."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 10,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "min_transaction_inr": 200,
+      "below_minimum": "no_reward",
+      "cap_unmodelled": true,
+      "conditions": [
+        "Read as 5 times the 2-points-per-Rs-200 base (10 points per Rs 200, 1.25% at Rs 0.25 a point). The FAQ does not say whether the multiple includes the base, whether it applies to UPI payments, or whether it has its own cap, so the rate is indicative.",
+        "Choose one pack only; the calculator cannot tell which, so treat only one of the four pack rules as applying."
+      ],
+      "source": 0
+    },
+    {
+      "id": "smartbuy",
+      "label": "HDFC Bank SmartBuy: 5X Reward Points",
+      "match": {
+        "all_spend": true,
+        "via": {
+          "type": "issuer_portal",
+          "name": "HDFC Bank SmartBuy"
+        }
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 10,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "base_rate",
+          "note": "Cap on SmartBuy points per month; what is earned beyond it is not stated and is read as the base rate."
+        }
+      ],
+      "conditions": [
+        "Read as 10 points per Rs 200 in total; the FAQ does not say whether the 5X includes the base."
+      ],
+      "source": 0
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Fuel",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "EMI transactions",
+      "match": {
+        "categories": [
+          "emi"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "Points on a purchase later converted to EMI are reversed.",
+      "source": 1
+    },
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Wallet loads",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Government-related transactions",
+      "match": {
+        "categories": [
+          "government"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Online skill-based gaming",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "From 1 Oct 2025.",
+      "source": 1
+    },
+    {
+      "label": "Cash withdrawals",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ]
+      },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": null,
+      "source": 1
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Fuel transactions above Rs 15,000",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": 15000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Utility spends above Rs 50,000 in a calendar month",
+      "match": {
+        "categories": [
+          "utilities"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 50000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total utility spend once it crosses the threshold; the Rs 4,999 cap is per calendar month.",
+      "source": 1
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps (CRED, NoBroker, Cheq and similar)"
+        },
+        "detail": "Not charged when paid on the institution's own website or card machine, or for international education payments."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Online skill-based gaming above Rs 10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total gaming spend once it crosses the threshold; the Rs 4,999 cap is per calendar month.",
+      "source": 1
+    },
+    {
+      "label": "Wallet loads above Rs 10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "Loads to HDFC Bank's PayZapp wallet are exempt."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total wallet-load spend once it crosses the threshold; the Rs 4,999 cap is per calendar month.",
+      "source": 1
+    },
+    {
+      "label": "Railway ticket purchases",
+      "match": {
+        "merchants": [
+          "irctc"
+        ],
+        "detail": "Railway ticket bookings."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": 400,
+    "max_txn_inr": 5000,
+    "cap_inr": 250,
+    "cap_period": "statement_cycle",
+    "note": "GST on the surcharge is not reversed. The cap is read from a merged cell spanning the PIXEL rows of the MITC fee table.",
+    "source": 1
+  },
+  "welcome_benefits": [
+    {
+      "benefit": "Sony LIV subscription for 3 months",
+      "reward_units": null,
+      "value_inr": null,
+      "source": 0
+    },
+    {
+      "benefit": "Flat Rs 1,000 off a domestic or international flight on ixigo, 2 times a year",
+      "reward_units": null,
+      "value_inr": null,
+      "condition": "Cards set up on or after 8 Nov 2026 (earlier cards got 4 months of Spotify Premium instead).",
+      "source": 0
+    },
+    {
+      "benefit": "PUMA discount of 12.5%, once a quarter",
+      "reward_units": null,
+      "value_inr": null,
+      "source": 0
+    }
+  ],
+  "other_benefits": [
+    {
+      "type": "movies",
+      "description": "25% off BookMyShow tickets (up to Rs 350, at most 4 discounted tickets a month) and 25% off Cinepolis tickets (up to Rs 100).",
+      "source": 0
+    },
+    {
+      "type": "other",
+      "description": "Access to one free online event a quarter and 1 paid offline event a quarter (offline events in Mumbai, Delhi, Bangalore and Hyderabad only).",
+      "source": 0
+    },
+    {
+      "type": "emi",
+      "description": "Pay in Parts: transactions or the outstanding can be converted to EMI in PayZapp; converted purchases lose their points.",
+      "source": 0
+    }
+  ],
+  "eligibility": {
+    "min_income_salaried_monthly_inr": 12000,
+    "min_itr_self_employed_annual_inr": 600000,
+    "invite_only": false,
+    "note": "Gross monthly income above Rs 12,000 (salaried, age 21-60) or ITR above Rs 6 lakh (self-employed, age 21-65). Applied for in the PayZapp app. Holders of any other HDFC Bank credit card or another PIXEL card cannot apply, and anyone who closed a PIXEL card cannot reapply."
+  },
+  "sources": [
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/pdf/pixel-times-cards-faqs.pdf",
+      "title": "HDFC Bank PIXEL Times Credit Card FAQs (updated 6 Nov 2026)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+      "title": "HDFC Bank Key Fact Statement cum Most Important Terms & Conditions for Credit Cards (updated 26 Nov 2026)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "Status rests on the FAQ (applications through PayZapp) and the current MITC, which prices both variants; the bank has no product page for PIXEL Times in its card listing or sitemap. Issued on RuPay only and linkable to UPI. The 10X/5X brand-pack and SmartBuy multipliers come only from the FAQ, which gives no caps or base-inclusion detail other than the 2,000-point SmartBuy monthly cap; those rules are indicative. No lounge access or insurance is listed in either document. No card-specific T&C document was found. No community notes were gathered."
+}

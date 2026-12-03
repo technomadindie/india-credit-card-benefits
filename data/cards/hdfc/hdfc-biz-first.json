@@ -1,0 +1,600 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "hdfc-biz-first",
+  "issuer": "hdfc",
+  "name": "HDFC Bank BizFirst Credit Card",
+  "status": "active",
+  "networks": [
+    "visa",
+    "mastercard",
+    "rupay"
+  ],
+  "tier": "entry",
+  "cobrand_partner": null,
+  "upi_enabled": true,
+  "summary": "Entry business card: 3 CashPoints per ₹100 on EMI purchases, 2 on utilities, electronics and PayZapp/SmartPay, 1 on everything else including UPI, each with a small monthly cap; CashPoints are worth ₹0.10 as statement credit.",
+  "fees": {
+    "joining": {
+      "amount_inr": 500,
+      "gst_extra": true,
+      "note": "The product page says the first-year fee is billed 120 days after the card is issued."
+    },
+    "annual": {
+      "amount_inr": 500,
+      "gst_extra": true
+    },
+    "annual_waiver": {
+      "spend_inr": 50000,
+      "period": "card_year",
+      "note": "Spend ₹50,000 in the 12 billing cycles of the anniversary year (product page and MITC). The MITC excludes cash-on-call, balance transfer and cash withdrawals; it does not say whether fuel, rent or other non-earning spends count."
+    },
+    "forex_markup_pct": null,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 45,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 500
+    },
+    "late_payment": [
+      {
+        "due_from_inr": 0,
+        "due_to_inr": 100,
+        "fee_inr": 0
+      },
+      {
+        "due_from_inr": 101,
+        "due_to_inr": 500,
+        "fee_inr": 100
+      },
+      {
+        "due_from_inr": 501,
+        "due_to_inr": 1000,
+        "fee_inr": 500
+      },
+      {
+        "due_from_inr": 1001,
+        "due_to_inr": 5000,
+        "fee_inr": 600
+      },
+      {
+        "due_from_inr": 5001,
+        "due_to_inr": 10000,
+        "fee_inr": 750
+      },
+      {
+        "due_from_inr": 10001,
+        "due_to_inr": 25000,
+        "fee_inr": 900
+      },
+      {
+        "due_from_inr": 25001,
+        "due_to_inr": 50000,
+        "fee_inr": 1100
+      },
+      {
+        "due_from_inr": 50001,
+        "due_to_inr": null,
+        "fee_inr": 1300
+      }
+    ],
+    "reward_redemption_fee_inr": 50,
+    "note": "The forex markup is left null: the MITC fee-table column could not be read for the BizFirst row, and no BizFirst document read states it (BizGrow's own fees page gives 3.5%). Interest is the MITC rate for \"all other variants\"; interest-free credit on this card runs 25 to 55 days. The MITC levies late fees on business cards only after a 3-day grace date past the due date. The ₹50 + GST fee is per statement-credit (cashback) redemption request under the MITC; catalogue redemptions cost ₹99 + GST per request. (The card's 2024 CashPoints T&C said statement-credit redemption was free; the later MITC is followed.) Over-limit fee 2.5% of the over-limit amount (minimum ₹550), payment return 2% (minimum ₹450), card reissue ₹199, add-on cards free. From 15 May 2026 a 1.75% markup applies to rupee transactions abroad or with overseas-registered merchants in India; the schema cannot match on billed currency.",
+    "source": 2
+  },
+  "reward_currency": {
+    "type": "points",
+    "name": "CashPoints",
+    "default_value_inr": 0.1,
+    "default_value_basis": "Statement credit (₹0.10 per CashPoint from 1 Nov 2025; minimum 2,500 CashPoints; ₹50 + GST per request)",
+    "redemption_options": [
+      {
+        "route": "Statement credit (cashback)",
+        "value_inr": 0.1,
+        "note": "Minimum 2,500 CashPoints per the product page; at most 50,000 a calendar month."
+      },
+      {
+        "route": "Flights and hotels via SmartBuy",
+        "value_inr": 0.15,
+        "value_is_max": true,
+        "note": "CashPoints can cover at most 50% of the booking."
+      },
+      {
+        "route": "Product catalogue (NetBanking / SmartBuy)",
+        "value_inr": 0.15,
+        "value_is_max": true,
+        "note": "Up to 70% of select products/vouchers; ₹99 + GST per request."
+      },
+      {
+        "route": "Business catalogue (NetBanking / SmartBuy)",
+        "value_inr": 0.2,
+        "value_is_max": true
+      }
+    ],
+    "expiry_months": 24,
+    "never_expires": false,
+    "note": "The bank calls the rates \"3%\", \"2%\" and \"1%\" but they are CashPoints per ₹100, each worth ₹0.10 as statement credit, so the cash value is a tenth of the headline. CashPoints for a calendar month post in the first week of the next month. They lapse if the card is unused for 365 days; on a closed card they can be redeemed for 30 days, products/vouchers only. Earning is capped at 15,000 CashPoints per statement cycle (MITC)."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "All other spends including UPI: 1 CashPoint per ₹100",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 1,
+        "per_inr": 100,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 500,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month; covers card and UPI spends together."
+        }
+      ],
+      "min_transaction_inr": 100,
+      "conditions": [
+        "Earned on complete ₹100 blocks (MITC). The 15 May 2026 change to ₹200 blocks does not apply to BizFirst.",
+        "UPI payments made by linking the RuPay variant to a UPI app earn at this rate inside the same 500-point monthly limit.",
+        "Government-related payments still earn on BizFirst (the MITC exempts it from the bank-wide government exclusion)."
+      ],
+      "source": 1
+    },
+    {
+      "id": "emi",
+      "label": "Merchant, aggregator and brand EMI purchases: 3 CashPoints per ₹100 of principal",
+      "match": {
+        "categories": [
+          "emi"
+        ],
+        "detail": "Merchant/EasyEMI, aggregator EMI and brand EMI; principal only (interest, processing fee and GST excluded)."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 3,
+        "per_inr": 100,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 1000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month."
+        }
+      ],
+      "min_transaction_inr": 100,
+      "conditions": [
+        "Points are reversed on cancellation or refund; on pre-closure the remaining principal earns 3%.",
+        "Purchases converted to SmartEMI after the fact are not in this list and have their points reversed under the MITC."
+      ],
+      "source": 1
+    },
+    {
+      "id": "utilities_electronics",
+      "label": "Utility bills and electronics: 2 CashPoints per ₹100",
+      "match": {
+        "categories": [
+          "utilities",
+          "electronics"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 100,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 500,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month; one limit for utilities, electronics, SmartPay and PayZapp.",
+          "shared_with": [
+            "payzapp_smartpay"
+          ]
+        }
+      ],
+      "min_transaction_inr": 100,
+      "source": 1
+    },
+    {
+      "id": "payzapp_smartpay",
+      "label": "PayZapp and SmartPay transactions: 2 CashPoints per ₹100",
+      "match": {
+        "all_spend": true,
+        "via": {
+          "type": "issuer_portal",
+          "name": "HDFC PayZapp / SmartPay"
+        },
+        "detail": "All PayZapp transactions except clubs, housing, rent, hospital, education, donations, mutual funds, loans, credit card payments and wallet loads."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 100,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 500,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month; one limit for utilities, electronics, SmartPay and PayZapp.",
+          "shared_with": [
+            "utilities_electronics"
+          ]
+        }
+      ],
+      "min_transaction_inr": 100,
+      "source": 1
+    },
+    {
+      "id": "smartbuy_5pct",
+      "label": "Myntra, MakeMyTrip and Apple (Imagine Tresor) on SmartBuy: 5% cashback on top (indicative)",
+      "match": {
+        "merchants": [
+          "myntra",
+          "makemytrip",
+          "apple"
+        ],
+        "via": {
+          "type": "issuer_portal",
+          "name": "HDFC SmartBuy"
+        },
+        "detail": "Apple products bought from Imagine Tresor through SmartBuy."
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 5
+      },
+      "includes_base": false,
+      "caps": [
+        {
+          "amount": 1000,
+          "unit": "inr",
+          "period": "month",
+          "beyond_cap": "base_rate",
+          "note": "Product page: capped at ₹1,000 a month."
+        }
+      ],
+      "conditions": [
+        "Stated on the product page only; the SmartBuy offer terms could not be read (the offers site is not fetched), so treat as indicative.",
+        "The page also mentions 5% cashback on Amazon, Swiggy, Reliance Digital and other instant vouchers bought on SmartBuy, without a separate cap."
+      ],
+      "source": 0
+    }
+  ],
+  "overall_earn_caps": [
+    {
+      "amount": 15000,
+      "unit": "reward_units",
+      "period": "statement_cycle",
+      "note": "Fair-usage ceiling on CashPoints per statement cycle (MITC); the monthly rule caps bind first.",
+      "source": 2
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Fuel",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": false,
+      "source": 1
+    },
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": false,
+      "source": 1
+    },
+    {
+      "label": "Education payments",
+      "match": {
+        "categories": [
+          "education"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Wallet, gift card and prepaid card loads",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Voucher purchases",
+      "match": {
+        "categories": [
+          "brand_vouchers"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Online skill-based gaming",
+      "match": {
+        "categories": [
+          "gaming"
+        ],
+        "detail": "From 1 Jul 2025."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    },
+    {
+      "label": "Cash advances",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ]
+      },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": null,
+      "source": 1
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Fuel transactions above ₹30,000 (business-card threshold)",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": 30000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Utility payments above ₹75,000 in a calendar month (business-card threshold)",
+      "match": {
+        "categories": [
+          "utilities"
+        ],
+        "detail": "Insurance is not treated as a utility for this fee."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": 75000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "max_fee_basis": "per_month",
+      "note": "Charged on the month's total utility spend once it crosses ₹75,000; the ₹4,999 cap is per calendar month. The card's 2024 T&C described a per-transaction threshold and a ₹3,000 cap; the Nov 2026 MITC is followed.",
+      "source": 2
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps (CRED, PhonePe, Cheq, MobiKwik and similar)"
+        },
+        "detail": "No fee on payments made directly on the school/college website or POS, or on international education payments."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Online skill-based gaming above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "max_fee_basis": "per_month",
+      "note": "Charged on the month's total gaming spend once it crosses the threshold; the ₹4,999 cap is per calendar month.",
+      "source": 2
+    },
+    {
+      "label": "Wallet loads above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "Loads to HDFC's own PayZapp wallet are exempt."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "max_fee_basis": "per_month",
+      "note": "Charged on the month's total wallet-load spend once it crosses the threshold; the ₹4,999 cap is per calendar month.",
+      "source": 2
+    },
+    {
+      "label": "Railway ticket purchases",
+      "match": {
+        "merchants": [
+          "irctc"
+        ],
+        "detail": "Railway ticket bookings."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": 400,
+    "max_txn_inr": 5000,
+    "cap_inr": 250,
+    "cap_period": "statement_cycle",
+    "note": "GST on the surcharge is not refunded. Fuel transactions above ₹30,000 attract the 1% business-card fuel charge.",
+    "source": 0
+  },
+  "milestones": [
+    {
+      "spend_inr": 75000,
+      "period": "quarter",
+      "benefit": "2,000 bonus CashPoints each calendar quarter (fuel and rent spends do not count)",
+      "reward_units": 2000,
+      "value_inr": null,
+      "source": 1
+    }
+  ],
+  "welcome_benefits": [
+    {
+      "benefit": "₹250 gift voucher (Amazon, Swiggy and other brands)",
+      "reward_units": null,
+      "value_inr": 250,
+      "condition": "One transaction within 37 days of card issuance.",
+      "source": 0
+    },
+    {
+      "benefit": "₹500 petrol or Amazon voucher (limited-period offer)",
+      "reward_units": null,
+      "value_inr": 500,
+      "condition": "Six transactions within 90 days of card set-up; only for cards set up from 1 Oct 2026 to 31 Dec 2026.",
+      "source": 0
+    }
+  ],
+  "other_benefits": [
+    {
+      "type": "dining_program",
+      "description": "Swiggy Dineout discount on restaurant bills paid through the Swiggy app (the page variously says flat 10% extra and up to 20%; the FAQ says up to 7.5%).",
+      "source": 0
+    },
+    {
+      "type": "insurance",
+      "description": "Optional business insurance package bought separately, from ₹3,785 a year including GST (shop fire and burglary up to ₹5 lakh, cash in safe/transit ₹25,000, electronic equipment ₹50,000, hospital cash ₹1,000 a day), with higher plans available. Credit liability cover of ₹3 lakh is included with the card.",
+      "source": 0
+    },
+    {
+      "type": "travel",
+      "description": "SmartBuy BizDeals: discounted business travel through MakeMyTrip MyBiz (page says 4% off flights and hotels) and discounts on business software (Google Workspace, Tally Prime, AWS, Microsoft Azure and others) through Nuclei, with GST invoices for input tax credit.",
+      "source": 0
+    },
+    {
+      "type": "other",
+      "description": "SmartPay (automatic bill payment): assured cashback of up to ₹1,800 in the first year and e-vouchers worth up to ₹800 for registering two or more bills.",
+      "source": 0
+    },
+    {
+      "type": "emi",
+      "description": "EasyEMI at the point of sale and SmartEMI conversion after purchase; insta and jumbo loans on the card. Points on a purchase are reversed if it is converted to SmartEMI (MITC).",
+      "source": 0
+    },
+    {
+      "type": "other",
+      "description": "Up to 55 days interest-free credit, contactless payments, GST number can be linked to the card, and zero liability for fraudulent use after a lost card is reported.",
+      "source": 0
+    }
+  ],
+  "eligibility": {
+    "min_income_salaried_monthly_inr": null,
+    "min_itr_self_employed_annual_inr": 600000,
+    "invite_only": false,
+    "note": "Self-employed Indian citizens aged 21 to 65 with annual ITR above ₹6 lakh; ITR, GST returns, bank statements or merchant payment reports accepted. Not offered to salaried applicants."
+  },
+  "sources": [
+    {
+      "url": "https://www.hdfc.bank.in/business-credit-cards/biz-first-credit-card",
+      "title": "BizFirst Credit Card product page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/business-credit-cards/biz-first/bizfirst-tnc.pdf",
+      "title": "BizFirst Credit Card CashPoints Program terms and conditions (published 30 Jul 2024)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+      "title": "HDFC Bank Key Fact Statement cum Most Important Terms & Conditions for Credit Cards (updated 26 Nov 2026)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/generic-mailer-tnc.pdf",
+      "title": "Updates on your credit card rewards, fees and charges, effective 15 May 2026",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/business-credit-cards/biz-first/faq-biz-first.pdf",
+      "title": "BizFirst Credit Card FAQ",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "Where documents disagree the most recent is followed: the Nov 2026 MITC (₹0.10 statement value, ₹4,999 spend-charge caps with a monthly utility threshold, ₹50 statement-credit fee) over the Jul 2024 card T&C. The 15 May 2026 notice says BizFirst CashPoint accrual is unchanged. RuPay is confirmed by the product page (UPI on the RuPay BizFirst card); Visa and Mastercard are taken from the card page's network-offers section and are not otherwise confirmed. Telecom bills are not named in the 2% list and are left at the base rate. Business software via SmartBuy BizDeals and MMT MyBiz bookings earn no extra CashPoints on this card per the documents read. No lounge access, insurance cover beyond credit liability, or renewal benefit was found."
+}

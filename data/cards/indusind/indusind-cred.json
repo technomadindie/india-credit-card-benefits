@@ -1,0 +1,670 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "indusind-cred",
+  "issuer": "indusind",
+  "name": "CRED IndusInd Bank RuPay Credit Card",
+  "status": "active",
+  "networks": [
+    "rupay"
+  ],
+  "tier": "entry",
+  "cobrand_partner": "cred",
+  "upi_enabled": true,
+  "summary": "RuPay co-brand with CRED that earns CRED Reward Points: 5 per ₹100 on online spends and inside the CRED app (up to 5,000 points a statement cycle), 1 per ₹100 on CRED UPI Scan & Pay and other spends. Points are worth ₹1 on CRED Pay, Store and Travel, ₹0.50 on bill payments.",
+  "fees": {
+    "joining": {
+      "amount_inr": 0,
+      "gst_extra": null
+    },
+    "annual": {
+      "amount_inr": 499,
+      "gst_extra": true,
+      "note": "The MITC marks this fee as not applicable during targeted lifetime-free promotions. Third-party pages and a forum thread say it is charged from the second year; the MITC does not say when it starts."
+    },
+    "annual_waiver": null,
+    "forex_markup_pct": 3.5,
+    "interest_monthly_pct": 3.95,
+    "interest_annual_pct": 47.4,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 300
+    },
+    "late_payment": [
+      {
+        "due_from_inr": 0,
+        "due_to_inr": 100,
+        "fee_inr": 0
+      },
+      {
+        "due_from_inr": 100,
+        "due_to_inr": 500,
+        "fee_inr": 100
+      },
+      {
+        "due_from_inr": 500,
+        "due_to_inr": 1000,
+        "fee_inr": 500
+      },
+      {
+        "due_from_inr": 1000,
+        "due_to_inr": 5000,
+        "fee_inr": 600
+      },
+      {
+        "due_from_inr": 5000,
+        "due_to_inr": 10000,
+        "fee_inr": 750
+      },
+      {
+        "due_from_inr": 10000,
+        "due_to_inr": 25000,
+        "fee_inr": 900
+      },
+      {
+        "due_from_inr": 25000,
+        "due_to_inr": 50000,
+        "fee_inr": 1100
+      },
+      {
+        "due_from_inr": 50000,
+        "due_to_inr": null,
+        "fee_inr": 1300
+      }
+    ],
+    "reward_redemption_fee_inr": 0,
+    "note": "All figures are from the bank-wide premium-cards MITC (sources[1]), which names this card in its fee table, interest table and several exemption lists. The MITC gives joining fee nil, annual fee ₹499 and 'NA' for a spend-based waiver, so there is no waiver (the null is not a gap). Interest is the initial rate for the group that includes this card, and the bank can change it for individual cardholders. Late-payment slabs are those in force from 15 Jun 2026 and are 'above X up to Y'. Over-limit fee is 2.5% of the excess (minimum ₹500). Forex markup is the MITC's 3.5% default for cards not listed with a lower rate, before GST. From 15 Jun 2026 a 2% fee plus GST applies to rupee-billed transactions abroad or with overseas-registered merchants (dynamic currency conversion). The MITC exempts this card from the bank's reward redemption fees; redemption happens in the CRED app under CRED's terms. GST applies to all fees and interest. Add-on cards are free.",
+    "source": 1
+  },
+  "reward_currency": {
+    "type": "points",
+    "name": "CRED Reward Points",
+    "default_value_inr": 1,
+    "default_value_basis": "1 point = ₹1 when spent on flights and hotels booked on CRED, CRED Store purchases or eligible CRED Pay merchants, for up to 70% of a transaction's value",
+    "redemption_options": [
+      {
+        "route": "Flights and hotels on CRED, CRED Store and eligible CRED Pay merchants",
+        "value_inr": 1,
+        "note": "Points can cover at most 70% of each transaction; the rest is paid by other means."
+      },
+      {
+        "route": "Credit card bill payments (CRED Cashback) and utility bill payments in the CRED app",
+        "value_inr": 0.5,
+        "note": "Points can cover up to 100% of the payment."
+      }
+    ],
+    "expiry_months": 24,
+    "never_expires": false,
+    "note": "Points earned in a billing cycle are moved to the CRED app within 2 to 3 days of the statement date and are then governed by CRED's terms. They expire 24 months from issue. The bank's press release and CRED's newsroom describe every point as worth a rupee; the issuer page gives the ₹0.50 rate for bill payments. The ₹1 route is used as the default because it covers several hundred CRED Pay merchants, but each use is limited to 70% of the bill, and the ₹0.50 route is the only one usable for the whole amount."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "1 CRED Reward Point per ₹100 on other eligible spend, including international",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 1,
+        "per_inr": 100,
+        "whole_blocks_only": null
+      },
+      "min_transaction_inr": 100,
+      "below_minimum": "no_reward",
+      "conditions": [
+        "Transactions under ₹100 earn nothing.",
+        "International transactions earn 1%.",
+        "The issuer quotes rates as a percentage 'back as CRED Reward Points'; at ₹1 a point, 1% is 1 point per ₹100. The documents read do not say how part-hundreds are rounded.",
+        "No overall earning ceiling is stated for the 1% rate."
+      ],
+      "source": 0
+    },
+    {
+      "id": "online",
+      "label": "5 CRED Reward Points per ₹100 on online (e-commerce) spend",
+      "match": {
+        "all_spend": true,
+        "modes": [
+          "online"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 5,
+        "per_inr": 100,
+        "whole_blocks_only": null
+      },
+      "caps": [
+        {
+          "amount": 5000,
+          "unit": "reward_units",
+          "period": "statement_cycle",
+          "shared_with": [
+            "cred_app_travel_gift_cards"
+          ],
+          "beyond_cap": null,
+          "note": "At most 5,000 points a statement cycle can be earned at the 5% rate, across online spends, spends inside CRED and CRED UPI online. The issuer does not say what is earned beyond that; third-party coverage assumes the 1% rate."
+        }
+      ],
+      "min_transaction_inr": 100,
+      "below_minimum": "no_reward",
+      "conditions": [
+        "Travel and gift cards bought outside CRED earn only 1%, so they have their own rule.",
+        "Utilities and insurance paid outside CRED earn nothing, even online.",
+        "UPI payments at online checkouts made through CRED UPI also earn 5% within the same cap; UPI through other apps earns nothing."
+      ],
+      "source": 0
+    },
+    {
+      "id": "travel_gift_cards_outside_cred",
+      "label": "1 point per ₹100 on travel and gift cards bought outside CRED",
+      "match": {
+        "categories": [
+          "flights",
+          "hotels",
+          "brand_vouchers"
+        ],
+        "detail": "The issuer says gift cards and travel bought outside CRED earn 1%. It does not define travel; flights and hotels are recorded because those are the travel products CRED sells. Whether travel agencies or holiday packages are also held to 1% is not stated."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 1,
+        "per_inr": 100,
+        "whole_blocks_only": null
+      },
+      "min_transaction_inr": 100,
+      "below_minimum": "no_reward",
+      "source": 0
+    },
+    {
+      "id": "cred_upi",
+      "label": "1 point per ₹100 on CRED UPI Scan & Pay (no cap)",
+      "match": {
+        "all_spend": true,
+        "modes": [
+          "upi"
+        ],
+        "detail": "UPI payments made with this card through the CRED app."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 1,
+        "per_inr": 100,
+        "whole_blocks_only": null
+      },
+      "min_transaction_inr": 100,
+      "below_minimum": "no_reward",
+      "conditions": [
+        "Only UPI payments made through CRED earn points; the issuer's exclusion list says UPI transactions through other apps earn nothing outside the CRED app.",
+        "Scan & Pay (merchant QR) through CRED earns 1% with no cap from '11th Aug' (no year given; third-party coverage dates it 2026 and says the earlier cap was 500 points a cycle).",
+        "UPI payments at online checkouts through CRED UPI earn 5%, within the shared 5,000-point cycle cap. A UPI rule cannot tell online from in-store payments, so the lower in-store rate is recorded here."
+      ],
+      "source": 0
+    },
+    {
+      "id": "cred_app_travel_gift_cards",
+      "label": "5 points per ₹100 on flights, hotels and gift cards bought in the CRED app",
+      "match": {
+        "categories": [
+          "flights",
+          "hotels",
+          "brand_vouchers"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "CRED app (CRED Travel, gift cards on CRED)"
+        },
+        "detail": "The issuer gives 5% on CRED Pay, CRED Travel, CRED Store and gift cards on CRED. CRED Pay and CRED Store purchases are online spends and already earn 5% under the online rule; this rule records the CRED route for travel and gift cards, which earn only 1% elsewhere."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 5,
+        "per_inr": 100,
+        "whole_blocks_only": null
+      },
+      "caps": [
+        {
+          "amount": 5000,
+          "unit": "reward_units",
+          "period": "statement_cycle",
+          "shared_with": [
+            "online"
+          ],
+          "beyond_cap": null,
+          "note": "Shared 5,000-point cycle cap on all 5% earning. What is earned beyond it is not stated."
+        }
+      ],
+      "min_transaction_inr": 100,
+      "below_minimum": "no_reward",
+      "source": 0
+    },
+    {
+      "id": "cred_app_bills",
+      "label": "1 point per ₹100 on utility and insurance bills paid in the CRED app",
+      "match": {
+        "categories": [
+          "utilities",
+          "telecom",
+          "insurance"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "CRED app bill payments"
+        },
+        "detail": "The issuer says utilities and insurance earn 1% when paid through CRED and nothing outside it. Telecom is included because the excluded utility MCCs include 4812 and 4814."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 1,
+        "per_inr": 100,
+        "whole_blocks_only": null
+      },
+      "min_transaction_inr": 100,
+      "below_minimum": "no_reward",
+      "conditions": [
+        "Utility spends above ₹25,000 in a statement cycle attract a 1% fee on the whole cycle's utility spend."
+      ],
+      "source": 0
+    },
+    {
+      "id": "cred_merchant_bills",
+      "label": "1 point per ₹100 on bills paid through CRED",
+      "match": {
+        "merchants": [
+          "cred"
+        ],
+        "detail": "Payments where CRED itself is the merchant, such as utility and insurance bills paid in the app. Rent and education paid through CRED earn nothing, because those exclusions apply inside the CRED app too."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 1,
+        "per_inr": 100,
+        "whole_blocks_only": null
+      },
+      "min_transaction_inr": 100,
+      "below_minimum": "no_reward",
+      "source": 0
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Utilities and telecom paid outside CRED",
+      "match": {
+        "categories": [
+          "utilities",
+          "telecom"
+        ],
+        "detail": "MCC 4900, 4812, 4814, 4815, 4816, 4899, 9399. These earn 1% when paid in the CRED app."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    },
+    {
+      "label": "Insurance paid outside CRED",
+      "match": {
+        "categories": [
+          "insurance"
+        ],
+        "detail": "MCC 5960, 6300, 6381, 6399. These earn 1% when paid in the CRED app."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    },
+    {
+      "label": "Fuel",
+      "match": {
+        "categories": [
+          "fuel"
+        ],
+        "detail": "MCC 5983, 5172, 5542, 5541."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    },
+    {
+      "label": "Rent",
+      "match": {
+        "categories": [
+          "rent"
+        ],
+        "detail": "MCC 6513, 6012, 6051, inside or outside the CRED app."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    },
+    {
+      "label": "Wallet loads",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "MCC 6540, 6541, 8999, 6538."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    },
+    {
+      "label": "School and educational services",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "detail": "MCC 8211, 8220, 8241, 8244, 8249, 8299, 8351, and also 5111, 5192 and 5943 (stationery, books and periodicals), inside or outside the CRED app. The product page's shorter list says 'online education payments'."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    },
+    {
+      "label": "Government institutions and services",
+      "match": {
+        "categories": [
+          "government"
+        ],
+        "detail": "MCC 9211, 9222, 9232, 9311, 9399, 9402, 8931."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    },
+    {
+      "label": "Jewellery",
+      "match": {
+        "categories": [
+          "jewellery"
+        ],
+        "detail": "MCC 5944, 5094, 5051."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    },
+    {
+      "label": "Tolls and FASTag",
+      "match": {
+        "categories": [
+          "tolls"
+        ],
+        "detail": "MCC 9399, 4784. The product page's list says 'transportation and tolls'; the MCC list names only tolls and FASTag."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    },
+    {
+      "label": "Loans and EMI",
+      "match": {
+        "categories": [
+          "emi"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 0
+    },
+    {
+      "label": "Forex retail and quasi-cash",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ],
+        "detail": "MCC 6010, 6011, 6012, 6051."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent paid through third-party merchants",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on every rent transaction; this card is not in the MITC's list of exempt cards.",
+      "source": 1
+    },
+    {
+      "label": "Utility payments above ₹25,000 in a statement cycle",
+      "match": {
+        "categories": [
+          "utilities",
+          "telecom"
+        ],
+        "detail": "MCC 4814, 4815, 4816, 4899 and 4900, so telecom and cable/broadband bills count towards the same threshold."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 25000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Once the cycle's total crosses the threshold the 1% applies to the whole of that cycle's spend in the category, not just the excess. Refunds are not netted off. Applies whether or not the bill is paid through CRED.",
+      "source": 4
+    },
+    {
+      "label": "Wallet loads above ₹20,000 in a statement cycle",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "MCC 6538 and 6540."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 20000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Once the cycle's total crosses the threshold the 1% applies to the whole of that cycle's spend in the category, not just the excess. Refunds are not netted off.",
+      "source": 4
+    },
+    {
+      "label": "Education payments through third-party apps above ₹45,000 in a statement cycle",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party websites and apps (CRED, PhonePe, Paytm, NoBroker and similar)"
+        },
+        "detail": "MCC 8211, 8220, 8241, 8244, 8249, 8299 when paid through a third party. The bank's notice names CRED among the third parties."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 45000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Once the cycle's total crosses the threshold the 1% applies to the whole of that cycle's spend in the category, not just the excess. Refunds are not netted off.",
+      "source": 5
+    },
+    {
+      "label": "Fuel above ₹30,000 in a statement cycle",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 30000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Threshold from 15 Jun 2026; it was ₹50,000 before. The MITC charges the 1% on the cumulative cycle spend once the threshold is crossed.",
+      "source": 1
+    },
+    {
+      "label": "Non-air transport above ₹40,000 in a statement cycle",
+      "match": {
+        "categories": [
+          "rail_bus",
+          "tolls"
+        ],
+        "detail": "MCC 4111, 4112, 4131 and 4784 (local and commuter transport, passenger rail, bus lines, tolls and bridge fees). Whether the fee is on the whole amount or only the excess is not spelled out, so fee_on is left null."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 40000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": null,
+      "gst_extra": true,
+      "source": 1,
+      "effective_from": "2026-06-15"
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": 500,
+    "max_txn_inr": 5000,
+    "cap_inr": 300,
+    "cap_period": "statement_cycle",
+    "note": "For fuel transactions of ₹500 to ₹5,000, up to ₹300 a billing cycle, per the bank's fuel surcharge table, which has a row for this card. GST on the surcharge is not refunded.",
+    "source": 3
+  },
+  "other_benefits": [
+    {
+      "type": "insurance",
+      "description": "'Total Protect' cover up to the credit limit for unauthorised use (from 48 hours before the loss is reported) and counterfeit fraud, including add-on cards.",
+      "source": 0
+    },
+    {
+      "type": "other",
+      "description": "Works on UPI through CRED or other UPI apps; biometric UPI approval is available for payments up to ₹10,000. Only UPI payments made through CRED earn points.",
+      "source": 0
+    }
+  ],
+  "eligibility": {
+    "min_income_salaried_monthly_inr": null,
+    "min_itr_self_employed_annual_inr": null,
+    "invite_only": null,
+    "note": "No income or age criteria are published on the pages read. The bank's product page shows a 'Get started' button to its generic online application, and the bank's and CRED's launch releases describe a two-minute digital application with no mention of invitations. A third-party card site (updated Nov 2026) instead says the card is invitation-only through a waitlist in the CRED app, and forum users report applying in the CRED app, with some unable to find the option. Whether a given CRED member can apply is therefore unconfirmed."
+  },
+  "community_notes": [
+    {
+      "type": "hidden_benefit",
+      "note": "Several applicants report being offered the card lifetime free during a launch-period promotion, mainly those without an existing IndusInd card; one said the bank asked them to close an existing IndusInd card first.",
+      "source": 11,
+      "reported": null,
+      "issuer_confirmed": null
+    },
+    {
+      "type": "gotcha",
+      "note": "Users say the 1:1 point value is hard to use in full: points cover only part of a CRED Pay or Store purchase, some CRED Pay merchants failed to accept them, and turning points into bill payments halves their value.",
+      "source": 11,
+      "reported": null,
+      "issuer_confirmed": true
+    },
+    {
+      "type": "service_issue",
+      "note": "Early cardholders report confusion over which spends showed 5% versus 1%, gift card purchases on CRED failing, and points not appearing until after the statement. The bank says points move to CRED 2 to 3 days after the statement.",
+      "source": 11,
+      "reported": null,
+      "issuer_confirmed": null
+    },
+    {
+      "type": "gotcha",
+      "note": "Commenters note that many merchants block RuPay credit cards on UPI, which limits where the UPI earning can be used.",
+      "source": 11,
+      "reported": null,
+      "issuer_confirmed": null
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/CRED-IndusInd-Bank-ruPay-credit-card.html",
+      "title": "IndusInd Bank CRED IndusInd Bank RuPay Credit Card product page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.indusind.bank.in/content/dam/indusind-corporate/credit-cards/MITC_Premium.pdf",
+      "title": "IndusInd Bank Credit Cards Most Important Terms & Conditions (premium cards), revised Oct 2026",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.indusind.bank.in/in/en/personal/other/cred-reward-points.html",
+      "title": "IndusInd Bank: CRED Reward Points excluded merchant categories and MCCs",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.indusind.bank.in/content/dam/indusind-corporate/Other/Fuel_Surcharge_Waiver.pdf",
+      "title": "Fuel surcharge waiver limits by card",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.indusind.bank.in/content/dam/indusind-corporate/Other/TC_1percent_Fee_on_Utility_and_Wallet_Load.pdf",
+      "title": "1% fee on utility payments and wallet loads",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.indusind.bank.in/content/dam/indusind-corporate/Other/Information-on-Education-Payments.pdf",
+      "title": "1% fee on education payments via third parties",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.indusind.bank.in/in/en/personal/credit-card-related/important-updates.html",
+      "title": "Important updates on IndusInd Bank credit cards",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.indusind.bank.in/iblogs/pressrelease/launch-of-cred-indusind-bank-rupay-credit-card/",
+      "title": "IndusInd Bank press release: launch of CRED IndusInd Bank RuPay Credit Card (15 Sep 2025)",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://newsroom.cred.club/cred-indusind-bank-rupay-credit-card-unconstrained-rewards-experience-across-all-e-commerce/",
+      "title": "CRED newsroom: CRED IndusInd Bank RuPay credit card launch (15 Sep 2025)",
+      "kind": "partner_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://cardadvisor.in/cards/indusind-cred",
+      "title": "CardAdvisor: CRED IndusInd Bank RuPay card page (updated 13 Nov 2026)",
+      "kind": "third_party",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://indianstartupnews.com/news/cred-launches-invite-only-18-karat-gold-credit-card-with-indusind-bank-check-out-the-benefits-10468749",
+      "title": "Indian Startup News: CRED launches invite-only Sovereign card and IndusInd RuPay card (16 Sep 2025)",
+      "kind": "third_party",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.desidime.com/discussions/cred-indusind-bank-rupay-credit-2119107",
+      "title": "DesiDime discussion: CRED IndusInd Bank RuPay Credit Card",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "Status is active: the bank's product page offers an application and the MITC lists the card's fees, but whether it is open to every applicant or only to CRED members invited in the app is unconfirmed (see eligibility). CRED also announced an invitation-only 'Sovereign' card with IndusInd in Sep 2025; no IndusInd or CRED terms for it were found, so it is not in this dataset. The bank's 'CRED IndusInd Bank card benefits guide' PDF exceeds the fetch tool's size limit and could not be read; lounge access, welcome benefits and milestones are therefore omitted rather than recorded as none. None of the pages read mentions any. The '11 Aug' date for uncapped Scan & Pay earning has no year on the issuer page; 2026 and the earlier 500-point cap come from CardAdvisor. Digital gold (listed under MCC 5412) and CBDC (MCC 7411) also earn nothing but have no category id here. The product page's exclusion list says 'transportation and tolls' while the bank's MCC list names only tolls and FASTag, so rail, bus and cabs are not excluded here. The MITC has no fee row for online gaming. The bank's important-updates page says air accident insurance was discontinued on 21 Dec 2025. Tier is our own classification."
+}

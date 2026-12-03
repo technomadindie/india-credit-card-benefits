@@ -1,0 +1,577 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "hdfc-doctors-regalia",
+  "issuer": "hdfc",
+  "name": "HDFC Bank Doctor's Regalia Credit Card",
+  "status": "closed_to_new",
+  "networks": [],
+  "tier": "premium",
+  "cobrand_partner": null,
+  "upi_enabled": null,
+  "summary": "Closed to new applicants: a Regalia variant for doctors with 4 points per ₹150 (₹0.50 each on SmartBuy travel), annual spend bonuses, lounge access and professional indemnity cover.",
+  "fees": {
+    "joining": {
+      "amount_inr": 2500,
+      "gst_extra": true
+    },
+    "annual": {
+      "amount_inr": 2500,
+      "gst_extra": true
+    },
+    "annual_waiver": {
+      "spend_inr": 300000,
+      "period": "card_year",
+      "note": "Spend ₹3 lakh in 12 months to have the next renewal fee waived (product page; MITC row for Regalia / Regalia Activ / Doctor's Regalia). The MITC says cash-on-call, balance transfer and cash withdrawal do not count."
+    },
+    "forex_markup_pct": 2,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 45,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 500
+    },
+    "late_payment": [
+      {
+        "due_from_inr": 0,
+        "due_to_inr": 100,
+        "fee_inr": 0
+      },
+      {
+        "due_from_inr": 101,
+        "due_to_inr": 500,
+        "fee_inr": 100
+      },
+      {
+        "due_from_inr": 501,
+        "due_to_inr": 1000,
+        "fee_inr": 500
+      },
+      {
+        "due_from_inr": 1001,
+        "due_to_inr": 5000,
+        "fee_inr": 600
+      },
+      {
+        "due_from_inr": 5001,
+        "due_to_inr": 10000,
+        "fee_inr": 750
+      },
+      {
+        "due_from_inr": 10001,
+        "due_to_inr": 25000,
+        "fee_inr": 900
+      },
+      {
+        "due_from_inr": 25001,
+        "due_to_inr": 50000,
+        "fee_inr": 1100
+      },
+      {
+        "due_from_inr": 50001,
+        "due_to_inr": null,
+        "fee_inr": 1300
+      }
+    ],
+    "reward_redemption_fee_inr": 99,
+    "note": "Interest (3.75% a month, 45% a year), cash advance fee, late-payment slabs and the ₹99 + GST catalogue redemption fee are the MITC v4.20 figures for \"all other variants\"; statement-credit requests cost ₹50 + GST. From 15 May 2026 a 1.75% markup applies to transactions billed in rupees abroad or by overseas-registered merchants in India, which the schema cannot match on. Over-limit fee 2.5% of the over-limit amount (minimum ₹550), payment return 2% (minimum ₹450, capped at ₹4,999), card reissue ₹199, add-on cards free. Forex markup of 2% is from the product page only; the MITC fee-table cell is merged across several cards and the Regalia page says 3.5%, so treat it as unconfirmed.",
+    "source": 1
+  },
+  "reward_currency": {
+    "type": "points",
+    "name": "Reward Points",
+    "default_value_inr": 0.5,
+    "default_value_basis": "Flight and hotel bookings on the Regalia SmartBuy portal (1 point = ₹0.50, points can cover at most 70% of the booking)",
+    "redemption_options": [
+      {
+        "route": "Flights and hotels via SmartBuy",
+        "value_inr": 0.5,
+        "note": "Points can pay for up to 70% of the booking; limit of 50,000 points per calendar month (MITC)."
+      },
+      {
+        "route": "Premium products, vouchers and curated experiences",
+        "value_inr": null
+      }
+    ],
+    "expiry_months": 24,
+    "never_expires": false,
+    "note": "All points lapse if the card is unused for more than 365 days. Statement-credit (cashback) redemption is not listed for this card in the MITC's cashback-eligible variants."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "All eligible retail spend: 4 points per ₹150",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 4,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "min_transaction_inr": 150,
+      "conditions": [
+        "Rate as stated on the product page. Doctor's Regalia is not in the 15 May 2026 change notice, but MITC v4.20 says points now accrue on complete ₹200 blocks for all cards it does not list as exceptions, so the per-₹150 figure may be out of date; no current card-specific terms were found.",
+        "The page says insurance, utilities, education and rent earn; rent and government payments have earned nothing on all HDFC cards since 1 Jan 2023 (MITC), and education through third-party apps since 1 Sep 2024.",
+        "Points are reversed if the purchase is later converted to SmartEMI or was made with an HDFC instant discount/cashback offer (MITC).",
+        "No statement-cycle ceiling is stated for this card by name; the MITC lists a 15,000-point ceiling for \"doctors\" cards without saying which."
+      ],
+      "cap_unmodelled": true,
+      "source": 0
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance premiums: base rate, capped at 2,000 points a month",
+      "match": {
+        "categories": [
+          "insurance"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 4,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "From 1 Jul 2025 (MITC); the product page still shows the older 2,000-a-day limit."
+        }
+      ],
+      "min_transaction_inr": 150,
+      "source": 1
+    },
+    {
+      "id": "grocery",
+      "label": "Groceries: base rate, capped at 1,000 points a month",
+      "match": {
+        "categories": [
+          "groceries"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 4,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 1000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month. MITC: 1,000 for cards not in its 2,000 list, which does not name Doctor's Regalia."
+        }
+      ],
+      "min_transaction_inr": 150,
+      "source": 1
+    },
+    {
+      "id": "utilities",
+      "label": "Utility bills: base rate, capped at 2,000 points a month",
+      "match": {
+        "categories": [
+          "utilities"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 4,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month."
+        }
+      ],
+      "min_transaction_inr": 150,
+      "source": 1
+    },
+    {
+      "id": "telecom",
+      "label": "Telecom: base rate, capped at 2,000 points a month",
+      "match": {
+        "categories": [
+          "telecom"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 4,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month; separate from the utilities cap."
+        }
+      ],
+      "min_transaction_inr": 150,
+      "source": 1
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Fuel",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 0
+    },
+    {
+      "label": "Wallet loads",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 0
+    },
+    {
+      "label": "EasyEMI purchases and spends converted to SmartEMI",
+      "match": {
+        "categories": [
+          "emi"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "Points on a purchase later converted to SmartEMI are reversed.",
+      "source": 0
+    },
+    {
+      "label": "Rent and property management services",
+      "match": {
+        "categories": [
+          "rent",
+          "real_estate"
+        ],
+        "detail": "Rental payments and property management services such as maintenance and packers and movers."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Government and tax payments",
+      "match": {
+        "categories": [
+          "government"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps (CRED, Cheq, MobiKwik and similar)"
+        },
+        "detail": "Education fees paid directly on the school/college website or at their POS still earn."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Online skill-based gaming",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "From 1 Jul 2025.",
+      "source": 1
+    },
+    {
+      "label": "Cash withdrawals",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ]
+      },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": null,
+      "note": "The MITC says cash withdrawal, cash-on-call and balance transfer do not count towards the fee waiver.",
+      "source": 1
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Older card reward terms describe the rent fee as starting from the second rent transaction of a month; the MITC v4.20 wording (every rent transaction, capped at ₹4,999) is used.",
+      "source": 1
+    },
+    {
+      "label": "Fuel transactions above ₹15,000",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": 15000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Utility payments above ₹50,000 in a calendar month",
+      "match": {
+        "categories": [
+          "utilities"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 50000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total utility spend once it crosses the threshold; the ₹4,999 cap is per calendar month.",
+      "source": 1
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps (CRED, NoBroker, Cheq and similar)"
+        },
+        "detail": "No fee on payments made directly on the school/college website or POS, or on international education payments."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Online skill-based gaming above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total gaming spend once it crosses the threshold; the ₹4,999 cap is per calendar month.",
+      "source": 1
+    },
+    {
+      "label": "Wallet loads above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "Loads to HDFC's own PayZapp wallet are exempt."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total wallet-load spend once it crosses the threshold; the ₹4,999 cap is per calendar month.",
+      "source": 1
+    },
+    {
+      "label": "Railway ticket purchases",
+      "match": {
+        "merchants": [
+          "irctc"
+        ],
+        "detail": "Railway ticket bookings."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": 400,
+    "max_txn_inr": 5000,
+    "cap_inr": 500,
+    "cap_period": "statement_cycle",
+    "note": "Product page gives the ₹400 to ₹5,000 range; the ₹500 cap per cycle is from the MITC row for Regalia / Regalia Activ / Doctor's Regalia. GST on the surcharge is not refunded.",
+    "source": 1
+  },
+  "welcome_benefits": [
+    {
+      "benefit": "2,500 Reward Points",
+      "reward_units": 2500,
+      "value_inr": null,
+      "condition": "After the joining fee is realised; not given when the fee is waived.",
+      "source": 0
+    }
+  ],
+  "renewal_benefits": [
+    {
+      "benefit": "2,500 Reward Points",
+      "reward_units": 2500,
+      "value_inr": null,
+      "condition": "After the renewal fee is realised; not given when the fee is waived.",
+      "source": 0
+    }
+  ],
+  "milestones": [
+    {
+      "spend_inr": 500000,
+      "period": "card_year",
+      "benefit": "10,000 bonus Reward Points",
+      "reward_units": 10000,
+      "value_inr": null,
+      "source": 2
+    },
+    {
+      "spend_inr": 800000,
+      "period": "card_year",
+      "benefit": "A further 5,000 bonus Reward Points",
+      "reward_units": 5000,
+      "value_inr": null,
+      "source": 2
+    }
+  ],
+  "lounge_access": [
+    {
+      "type": "domestic_airport",
+      "visits": 12,
+      "unlimited": false,
+      "period": "calendar_year",
+      "program": "Visa/Mastercard lounge programme (card swipe)",
+      "spend_condition_inr": null,
+      "spend_condition_period": null,
+      "guest_visits": 0,
+      "note": "Within India, at domestic and international terminals; visits above the quota are charged by the lounge. A page FAQ claims unlimited access, which conflicts with the stated 12. Other Regalia variants have moved to spend-linked lounge access, so this may be out of date.",
+      "source": 0
+    },
+    {
+      "type": "international_airport",
+      "visits": 6,
+      "unlimited": false,
+      "period": "calendar_year",
+      "program": "Priority Pass",
+      "spend_condition_inr": null,
+      "spend_condition_period": null,
+      "guest_visits": 0,
+      "note": "Shared between primary and add-on holders; issued on request after at least 4 retail transactions. Extra visits and any use in India cost US$27 plus GST each.",
+      "source": 3
+    }
+  ],
+  "other_benefits": [
+    {
+      "type": "insurance",
+      "description": "Professional indemnity cover for the doctor of up to ₹20 lakh in aggregate (₹4 lakh any one incident, ₹25,000 deductible per claim). The policy document linked from the page covers 3 Sep 2022 to 2 Sep 2023; a current policy was not found.",
+      "source": 4
+    },
+    {
+      "type": "insurance",
+      "description": "Air accident death cover of ₹1 crore, emergency overseas hospitalisation up to ₹15 lakh and credit liability cover up to ₹9 lakh.",
+      "source": 0
+    },
+    {
+      "type": "concierge",
+      "description": "24x7 travel concierge.",
+      "source": 0
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.hdfc.bank.in/credit-cards/doctors-regalia-credit-card",
+      "title": "HDFC Bank Doctor's Regalia Credit Card product page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+      "title": "HDFC Bank Key Fact Statement cum Most Important Terms & Conditions for Credit Cards, version 4.20 (updated 26 Nov 2026)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/doctors-regalia-credit-card/pdfs/milestone-benefits.pdf",
+      "title": "Doctor's Regalia reward points programme and annual spends benefit terms",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/doctors-regalia-credit-card/pdfs/priority-pass.pdf",
+      "title": "Regalia Priority Pass terms",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/doctors-regalia-credit-card/pdfs/lounge.pdf",
+      "title": "Professional indemnity insurance for Doctor's Superia/Regalia cardholders (policy 2022-23)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "The bank says sourcing has stopped; existing holders keep the features. The product page is largely out of date (it still shows insurance capped per day, rent and education earning, a 2021 dining offer and an unlimited-lounge FAQ) and no current card-specific reward terms were found. The card is not named in the 15 May 2026 change notice or in most MITC clauses; the MITC does name it in the fee table (₹2,500, ₹3 lakh waiver, fuel waiver) and the Priority Pass charges, and its bank-wide reward exclusions, insurance/utility/telecom caps, block rule and spend charges are applied. Earn rate, forex markup and lounge access are from the product page only and may have changed. No SmartBuy accelerated rules are recorded. The HDFC offer pages for hotels (10X), flights (5X) and Gyftr vouchers (5X) name only the \"REGALIA/Diners Privilege\" tier and do not mention this variant, and the SmartBuy terms page (offers.smartbuy.hdfc.bank.in) refuses automated access. No community discussion specific to this card was checked."
+}

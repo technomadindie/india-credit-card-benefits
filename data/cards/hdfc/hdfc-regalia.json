@@ -1,0 +1,790 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "hdfc-regalia",
+  "issuer": "hdfc",
+  "name": "HDFC Bank Regalia Credit Card",
+  "status": "closed_to_new",
+  "networks": [],
+  "tier": "premium",
+  "cobrand_partner": null,
+  "upi_enabled": null,
+  "summary": "The original Regalia, no longer issued: 4 points per ₹200 (₹0.50 each on SmartBuy travel), SmartBuy multipliers on hotels, flights and vouchers, spend-linked domestic lounge vouchers, 6 Priority Pass visits a year and annual spend bonuses.",
+  "fees": {
+    "joining": {
+      "amount_inr": 2500,
+      "gst_extra": true
+    },
+    "annual": {
+      "amount_inr": 2500,
+      "gst_extra": true
+    },
+    "annual_waiver": {
+      "spend_inr": 300000,
+      "period": "card_year",
+      "note": "From the MITC fee table (Regalia row). The MITC says cash-on-call, balance transfer and cash withdrawal do not count; it does not say whether fuel, rent, wallet or other non-earning spends count."
+    },
+    "forex_markup_pct": 3.5,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 45,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 500
+    },
+    "late_payment": [
+      {
+        "due_from_inr": 0,
+        "due_to_inr": 100,
+        "fee_inr": 0
+      },
+      {
+        "due_from_inr": 101,
+        "due_to_inr": 500,
+        "fee_inr": 100
+      },
+      {
+        "due_from_inr": 501,
+        "due_to_inr": 1000,
+        "fee_inr": 500
+      },
+      {
+        "due_from_inr": 1001,
+        "due_to_inr": 5000,
+        "fee_inr": 600
+      },
+      {
+        "due_from_inr": 5001,
+        "due_to_inr": 10000,
+        "fee_inr": 750
+      },
+      {
+        "due_from_inr": 10001,
+        "due_to_inr": 25000,
+        "fee_inr": 900
+      },
+      {
+        "due_from_inr": 25001,
+        "due_to_inr": 50000,
+        "fee_inr": 1100
+      },
+      {
+        "due_from_inr": 50001,
+        "due_to_inr": null,
+        "fee_inr": 1300
+      }
+    ],
+    "reward_redemption_fee_inr": 99,
+    "note": "The ₹99 + GST fee is per catalogue redemption request; statement-credit requests cost ₹50 + GST. Forex markup of 3.5% is stated on the product page; the MITC fee table cell is merged across several cards. From 15 May 2026 a 1.75% markup applies to transactions billed in rupees abroad or by overseas-registered merchants in India. Priority Pass visits in India, visits beyond the free quota and guests are billed at US$27 plus taxes. Over-limit fee 2.5% (minimum ₹550), payment return 2% (minimum ₹450), card reissue ₹199, add-on cards free.",
+    "source": 1
+  },
+  "reward_currency": {
+    "type": "points",
+    "name": "Reward Points",
+    "default_value_inr": 0.5,
+    "default_value_basis": "Flight and hotel bookings on the SmartBuy portal (1 point = ₹0.50, points can cover at most 70% of the booking)",
+    "redemption_options": [
+      {
+        "route": "Flights and hotels via SmartBuy",
+        "value_inr": 0.5,
+        "note": "Points can pay for up to 70% of the booking; limit of 50,000 points per calendar month."
+      },
+      {
+        "route": "Airmiles conversion",
+        "value_inr": null,
+        "note": "Up to 0.5 airmile per point; rupee value depends on the programme."
+      },
+      {
+        "route": "Products and vouchers catalogue",
+        "value_inr": 0.35,
+        "value_is_max": true,
+        "note": "Points can pay for up to 70% of select items."
+      },
+      {
+        "route": "Statement credit (cashback)",
+        "value_inr": 0.15,
+        "value_is_max": true,
+        "note": "Limit of 50,000 points per calendar month; minimum 500 points (MITC)."
+      }
+    ],
+    "expiry_months": 24,
+    "never_expires": false,
+    "note": "All points lapse if the card is unused for more than 365 days."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "All eligible retail spend: 4 points per ₹200",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 4,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 50000,
+          "unit": "reward_units",
+          "period": "statement_cycle",
+          "beyond_cap": "no_reward",
+          "note": "Ceiling on all points earned on the card in a statement cycle, from 1 Oct 2023."
+        }
+      ],
+      "min_transaction_inr": 200,
+      "conditions": [
+        "From 15 May 2026 points accrue on ₹200 blocks instead of ₹150; the change notice lists Regalia at 4 points per ₹200 (previously 4 per ₹150).",
+        "Points accrue only on complete ₹200 blocks of each transaction (MITC).",
+        "Points are reversed if the purchase is later converted to SmartEMI; EasyEMI earns nothing."
+      ],
+      "effective_from": "2026-05-15",
+      "source": 2
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance premiums: base rate, capped at 2,000 points a month",
+      "match": {
+        "categories": [
+          "insurance"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 4,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward"
+        }
+      ],
+      "min_transaction_inr": 200,
+      "source": 3
+    },
+    {
+      "id": "grocery",
+      "label": "Groceries: base rate, capped at 2,000 points a month",
+      "match": {
+        "categories": [
+          "groceries"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 4,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month, from 1 Jan 2023."
+        }
+      ],
+      "min_transaction_inr": 200,
+      "source": 3
+    },
+    {
+      "id": "utilities",
+      "label": "Utility bills: base rate, capped at 2,000 points a month",
+      "match": {
+        "categories": [
+          "utilities"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 4,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month, from 1 Sep 2024 (MITC)."
+        }
+      ],
+      "min_transaction_inr": 200,
+      "source": 1
+    },
+    {
+      "id": "telecom",
+      "label": "Telecom: base rate, capped at 2,000 points a month",
+      "match": {
+        "categories": [
+          "telecom"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 4,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month, separate from the utilities cap, from 1 Sep 2024 (MITC)."
+        }
+      ],
+      "min_transaction_inr": 200,
+      "source": 1
+    },
+    {
+      "id": "smartbuy_hotels",
+      "label": "Hotels via SmartBuy: 10X (36 bonus points per ₹200 on top of base)",
+      "match": {
+        "categories": [
+          "hotels"
+        ],
+        "via": {
+          "type": "issuer_portal",
+          "name": "HDFC SmartBuy"
+        },
+        "detail": "Hotel bookings started from SmartBuy's 'Compare & Stay' section (Cleartrip, Yatra, MakeMyTrip)."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 36,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "includes_base": false,
+      "caps": [
+        {
+          "amount": 4000,
+          "unit": "reward_units",
+          "period": "month",
+          "shared_with": [
+            "smartbuy_flights",
+            "smartbuy_vouchers"
+          ],
+          "beyond_cap": "base_rate",
+          "note": "Calendar month; counts bonus points only, pooled across SmartBuy categories. Third-party figure (sources[8]), which groups the original Regalia with Regalia Gold and Diners Privilege."
+        },
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "day",
+          "shared_with": [
+            "smartbuy_flights",
+            "smartbuy_vouchers"
+          ],
+          "beyond_cap": "base_rate",
+          "note": "Third-party figure (sources[8])."
+        }
+      ],
+      "conditions": [
+        "The HDFC offer page names the 'REGALIA/Diners Privilege' tier and splits 10X as 1X card points plus 9X SmartBuy points. The caps are on the SmartBuy terms page (offers.smartbuy.hdfc.bank.in), which refuses automated access, so they come from a third-party guide and are indicative.",
+        "Bonus points per ₹200 are derived as 9 × the card's 4-point base; the issuer states only the multiplier.",
+        "The offer page shows validity to 30 Jun 2027; the bank has been renewing these offers."
+      ],
+      "effective_to": "2027-06-30",
+      "renewed_periodically": true,
+      "source": 5
+    },
+    {
+      "id": "smartbuy_flights",
+      "label": "Flights via SmartBuy: 5X (16 bonus points per ₹200 on top of base)",
+      "match": {
+        "categories": [
+          "flights"
+        ],
+        "via": {
+          "type": "issuer_portal",
+          "name": "HDFC SmartBuy"
+        },
+        "detail": "Flight bookings started from SmartBuy's flight comparison section."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 16,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "includes_base": false,
+      "caps": [
+        {
+          "amount": 4000,
+          "unit": "reward_units",
+          "period": "month",
+          "shared_with": [
+            "smartbuy_hotels",
+            "smartbuy_vouchers"
+          ],
+          "beyond_cap": "base_rate",
+          "note": "Calendar month; counts bonus points only, pooled across SmartBuy categories. Third-party figure (sources[8])."
+        },
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "day",
+          "shared_with": [
+            "smartbuy_hotels",
+            "smartbuy_vouchers"
+          ],
+          "beyond_cap": "base_rate",
+          "note": "Third-party figure (sources[8])."
+        }
+      ],
+      "conditions": [
+        "The HDFC offer page names the 'REGALIA/Diners Privilege' tier and splits 5X as 1X card points plus 4X SmartBuy points; caps are indicative (see smartbuy_hotels).",
+        "Bonus points per ₹200 are derived as 4 × the card's 4-point base.",
+        "The offer page shows validity to 30 Jun 2027; the bank has been renewing these offers."
+      ],
+      "effective_to": "2027-06-30",
+      "renewed_periodically": true,
+      "source": 6
+    },
+    {
+      "id": "smartbuy_vouchers",
+      "label": "Brand vouchers (Gyftr) via SmartBuy: 5X (16 bonus points per ₹200 on top of base)",
+      "match": {
+        "categories": [
+          "brand_vouchers"
+        ],
+        "merchants": [
+          "gyftr"
+        ],
+        "via": {
+          "type": "voucher_portal",
+          "name": "SmartBuy Instant Vouchers (Gyftr)"
+        },
+        "detail": "E-vouchers bought on Gyftr through SmartBuy."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 16,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "includes_base": false,
+      "caps": [
+        {
+          "amount": 3000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "base_rate",
+          "note": "Voucher sub-cap per calendar month from 1 Jul 2026, inside the pooled SmartBuy cap. Third-party figure (sources[8])."
+        },
+        {
+          "amount": 4000,
+          "unit": "reward_units",
+          "period": "month",
+          "shared_with": [
+            "smartbuy_hotels",
+            "smartbuy_flights"
+          ],
+          "beyond_cap": "base_rate",
+          "note": "Calendar month; counts bonus points only, pooled across SmartBuy categories. Third-party figure (sources[8])."
+        },
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "day",
+          "shared_with": [
+            "smartbuy_hotels",
+            "smartbuy_flights"
+          ],
+          "beyond_cap": "base_rate",
+          "note": "Third-party figure (sources[8])."
+        }
+      ],
+      "conditions": [
+        "The HDFC offer page names the 'Regalia/Diners Privilege' tier and splits 5X as 1X card points plus 4X SmartBuy points; caps are indicative (see smartbuy_hotels).",
+        "The offer page shows validity to 30 Jun 2027; the bank has been renewing these offers."
+      ],
+      "effective_to": "2027-06-30",
+      "renewed_periodically": true,
+      "source": 7
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Fuel",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 3
+    },
+    {
+      "label": "Wallet loads",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 3
+    },
+    {
+      "label": "Rent and property management (maintenance, packers and movers)",
+      "match": {
+        "categories": [
+          "rent",
+          "real_estate"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 3
+    },
+    {
+      "label": "Government transactions",
+      "match": {
+        "categories": [
+          "government"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 3
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps (CRED, Cheq, MobiKwik and similar)"
+        },
+        "detail": "Education fees paid directly to the school or college still earn."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Online skill-based gaming",
+      "match": {
+        "categories": [
+          "gaming"
+        ],
+        "detail": "From 1 Jul 2025."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "EasyEMI transactions",
+      "match": {
+        "categories": [
+          "emi"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 3
+    },
+    {
+      "label": "Cash withdrawals",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ]
+      },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": null,
+      "source": 1
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "The card's reward terms still describe the older rule (fee from the second rent payment in a month); the MITC charges every rent transaction from 1 Aug 2024 and is followed.",
+      "source": 1
+    },
+    {
+      "label": "Fuel transactions above ₹15,000",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": 15000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Utility payments above ₹50,000 in a calendar month",
+      "match": {
+        "categories": [
+          "utilities"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 50000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total utility spend once it crosses the threshold.",
+      "source": 1
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps (CRED, NoBroker, Cheq and similar)"
+        },
+        "detail": "No fee on payments made directly on the school/college website or POS, or on international education payments."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Online skill-based gaming above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Wallet loads above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "Loads to HDFC's own PayZapp wallet are exempt."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Railway ticket purchases",
+      "match": {
+        "merchants": [
+          "irctc"
+        ],
+        "detail": "Railway ticket bookings."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": 400,
+    "max_txn_inr": 5000,
+    "cap_inr": 500,
+    "cap_period": "statement_cycle",
+    "note": "From the MITC fee table (Regalia row). GST on the surcharge is not refunded.",
+    "source": 1
+  },
+  "welcome_benefits": [
+    {
+      "benefit": "2,500 reward points",
+      "reward_units": 2500,
+      "value_inr": null,
+      "condition": "Listed on the product page under fees; the card is no longer issued.",
+      "source": 0
+    }
+  ],
+  "renewal_benefits": [
+    {
+      "benefit": "2,500 reward points",
+      "reward_units": 2500,
+      "value_inr": null,
+      "condition": "Only after the renewal fee is paid; not when the fee is waived.",
+      "source": 0
+    }
+  ],
+  "milestones": [
+    {
+      "spend_inr": 500000,
+      "period": "card_year",
+      "benefit": "10,000 bonus reward points",
+      "reward_units": 10000,
+      "value_inr": null,
+      "source": 3
+    },
+    {
+      "spend_inr": 800000,
+      "period": "card_year",
+      "benefit": "5,000 more bonus reward points (15,000 in all with the ₹5 lakh milestone)",
+      "reward_units": 5000,
+      "value_inr": null,
+      "source": 3
+    }
+  ],
+  "lounge_access": [
+    {
+      "type": "domestic_airport",
+      "visits": 2,
+      "unlimited": false,
+      "period": "quarter",
+      "program": "Lounge access vouchers",
+      "spend_condition_inr": 100000,
+      "spend_condition_period": "quarter",
+      "guest_visits": null,
+      "note": "Up to 2 vouchers a calendar quarter for the primary and add-on cardholders after spending at least ₹1 lakh in the quarter (product page).",
+      "source": 0
+    },
+    {
+      "type": "international_airport",
+      "visits": 6,
+      "unlimited": false,
+      "period": null,
+      "program": "Priority Pass",
+      "spend_condition_inr": null,
+      "spend_condition_period": null,
+      "guest_visits": 0,
+      "note": "Up to 6 visits a year outside India for primary and add-on cardholders; Priority Pass can be requested after 4 transactions on the card. The page says 'per year' without a basis. Visits beyond 6, visits in India and guests cost US$27 plus GST each.",
+      "source": 4
+    }
+  ],
+  "other_benefits": [
+    {
+      "type": "insurance",
+      "description": "Air accident death cover ₹1 crore, overseas emergency hospitalisation up to ₹15 lakh and lost-card liability up to ₹9 lakh, for the primary cardholder; travel cover is for international trips up to 30 days.",
+      "source": 0
+    },
+    {
+      "type": "dining_program",
+      "description": "Good Food Trail: up to 7.5% off at partner restaurants through Swiggy Dineout.",
+      "source": 0
+    },
+    {
+      "type": "concierge",
+      "description": "24x7 concierge.",
+      "source": 0
+    },
+    {
+      "type": "other",
+      "description": "Optional Global Value Program (₹199 + GST a year, auto-renewed): 1% cashback on foreign currency transactions up to ₹1,000 a statement cycle, 500 bonus points on the first international transaction and a ₹2,000 travel voucher on ₹1.5 lakh of international spend in a year.",
+      "source": 0
+    }
+  ],
+  "eligibility": null,
+  "sources": [
+    {
+      "url": "https://www.hdfc.bank.in/credit-cards/regalia-credit-card",
+      "title": "HDFC Bank Regalia Credit Card product page (sourcing stopped)",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+      "title": "HDFC Bank Key Fact Statement cum Most Important Terms & Conditions for Credit Cards, version 4.20 (updated 26 Nov 2026)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/generic-mailer-tnc.pdf",
+      "title": "HDFC Bank notice of reward, fee and charge changes effective 15 May 2026 (linked from the Regalia page)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/regalia-credit-card/pdfs/rp-regalia.pdf",
+      "title": "Regalia reward points programme and annual spends benefit terms",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/regalia-credit-card/pdfs/t-c.pdf",
+      "title": "Regalia Priority Pass terms",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/ps/offers/cleartrip-10x-reward-points-on-hotel-booking-912645",
+      "title": "HDFC Bank offer page: 10X reward points on hotel bookings via SmartBuy for Regalia / Diners Privilege",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/ps/offers/ease-my-trip-5x-reward-points-on-flights-booking-912635",
+      "title": "HDFC Bank offer page: 5X reward points on flight bookings via SmartBuy for Regalia / Diners Privilege",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/ps/offers/cleartrip-5x-reward-points-on-e-voucher-purchase-915209",
+      "title": "HDFC Bank offer page: 5X reward points on Gyftr e-vouchers via SmartBuy for Regalia / Diners Privilege",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://cardadvisor.in/articles/hdfc-smartbuy-guide",
+      "title": "CardAdvisor: HDFC SmartBuy guide (updated 13 Nov 2026), used for SmartBuy caps",
+      "kind": "third_party",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "The product page says sourcing has stopped and existing holders keep their benefits; no successor card is named. The page's own earn text (4 points per ₹200) matches the 15 May 2026 change notice; the page's FAQ still says 4 per ₹200 'with effect from' older dates and some 2021 offer text. Network is not stated in any document read. Interest, late fee slabs, waiver threshold, fuel waiver and spend charges come from MITC v4.20, which names Regalia in its fee table. SmartBuy multipliers are from HDFC offer pages naming the Regalia tier; the caps are a third-party reading of the SmartBuy terms, which could not be fetched. Eligibility is omitted because the card is not issued. No community sources were checked for this card."
+}

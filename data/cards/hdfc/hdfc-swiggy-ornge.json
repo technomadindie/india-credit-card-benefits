@@ -1,0 +1,593 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "hdfc-swiggy-ornge",
+  "issuer": "hdfc",
+  "name": "Swiggy Ornge HDFC Bank Credit Card",
+  "status": "active",
+  "networks": [
+    "mastercard"
+  ],
+  "tier": "entry",
+  "cobrand_partner": "swiggy",
+  "upi_enabled": null,
+  "summary": "Swiggy co-brand paying 5% on Swiggy food, Instamart and Dineout and at listed online merchants (one Rs 1,500 cap per cycle) and 1% elsewhere up to Rs 1,000; Rs 500 fee or lifetime free via Swiggy.",
+  "fees": {
+    "joining": {
+      "amount_inr": 500,
+      "gst_extra": true,
+      "note": "No spend-based joining fee waiver is stated. Applications through the Swiggy portal from 1 Jul 2026 are lifetime free, and some corporate applications through bank channels are lifetime free; a first-year-free offer ran for bank-channel applications from 15 Apr to 10 Sep 2026."
+    },
+    "annual": {
+      "amount_inr": 500,
+      "gst_extra": true,
+      "note": "Charged from the second year."
+    },
+    "annual_waiver": {
+      "spend_inr": 150000,
+      "period": "card_year",
+      "note": "Spend in the year before the renewal date. Cash on Call, balance transfer and cash withdrawal do not count; nothing else is named."
+    },
+    "forex_markup_pct": 3.5,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 45,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 500
+    },
+    "late_payment": [
+      {
+        "due_from_inr": 0,
+        "due_to_inr": 100,
+        "fee_inr": 0
+      },
+      {
+        "due_from_inr": 101,
+        "due_to_inr": 500,
+        "fee_inr": 100
+      },
+      {
+        "due_from_inr": 501,
+        "due_to_inr": 1000,
+        "fee_inr": 500
+      },
+      {
+        "due_from_inr": 1001,
+        "due_to_inr": 5000,
+        "fee_inr": 600
+      },
+      {
+        "due_from_inr": 5001,
+        "due_to_inr": 10000,
+        "fee_inr": 750
+      },
+      {
+        "due_from_inr": 10001,
+        "due_to_inr": 25000,
+        "fee_inr": 900
+      },
+      {
+        "due_from_inr": 25001,
+        "due_to_inr": 50000,
+        "fee_inr": 1100
+      },
+      {
+        "due_from_inr": 50001,
+        "due_to_inr": null,
+        "fee_inr": 1300
+      }
+    ],
+    "reward_redemption_fee_inr": null,
+    "note": "Forex markup is not printed against this card in the MITC fee table (the 3.5% figure sits in a merged cell for neighbouring rows); 3.5% plus GST is taken from a third-party review (source 5). Interest is the MITC rate for all other variants. Cashback is credited automatically, so no redemption fee applies in practice. Over-limit fee 2.5% of the over-limit amount (minimum Rs 550), payment return 2% (minimum Rs 450), card reissue Rs 199, add-on cards free. From 15 May 2026 the MITC adds a 1.75% markup on rupee-billed transactions made abroad or with overseas-registered merchants in India; the schema cannot match on billed currency.",
+    "source": 3
+  },
+  "reward_currency": {
+    "type": "cashback",
+    "name": "Cashback",
+    "default_value_inr": 1,
+    "default_value_basis": "Cashback is credited against the card outstanding each cycle",
+    "redemption_options": [
+      {
+        "route": "Automatic credit to card outstanding",
+        "value_inr": 1,
+        "note": "Not adjusted against finance charges."
+      }
+    ],
+    "expiry_months": null,
+    "never_expires": null,
+    "note": "Cashback for a cycle is auto-redeemed against the outstanding; pending cashback lapses if the card is cancelled or the minimum due is missed."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "Other eligible spends: 1% cashback",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 1
+      },
+      "caps": [
+        {
+          "amount": 1000,
+          "unit": "inr",
+          "period": "statement_cycle",
+          "beyond_cap": "no_reward"
+        }
+      ],
+      "min_transaction_inr": 100,
+      "below_minimum": "no_reward",
+      "conditions": [
+        "Cashback is worked out on the cycle's eligible spend net of refunds and posts by posting date."
+      ],
+      "source": 1
+    },
+    {
+      "id": "swiggy_app",
+      "label": "Swiggy food delivery, Instamart and Dineout: 5% cashback",
+      "match": {
+        "merchants": [
+          "swiggy",
+          "swiggy_instamart",
+          "swiggy_dineout"
+        ],
+        "detail": "Food delivery, Instamart and Dineout on the Swiggy app, identified by merchant and terminal ids Swiggy shares with the bank. Other Swiggy services, Swiggy Liquor and payments from the Swiggy Money wallet are excluded."
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 5
+      },
+      "caps": [
+        {
+          "amount": 1500,
+          "unit": "inr",
+          "period": "statement_cycle",
+          "beyond_cap": "no_reward",
+          "shared_with": [
+            "online_select"
+          ],
+          "note": "One Rs 1,500 limit covers both 5% categories; the MITC caps total Ornge cashback at Rs 2,500 a statement cycle (1,500 + 1,000)."
+        }
+      ],
+      "min_transaction_inr": 249,
+      "below_minimum": "no_reward",
+      "conditions": [
+        "Transactions under Rs 249 on Swiggy earn nothing (the T&C's worked example)."
+      ],
+      "source": 1
+    },
+    {
+      "id": "online_select",
+      "label": "Selected online merchants and categories: 5% cashback",
+      "match": {
+        "categories": [
+          "fashion",
+          "healthcare",
+          "pets",
+          "personal_care"
+        ],
+        "merchants": [
+          "amazon",
+          "flipkart",
+          "myntra",
+          "nykaa",
+          "cleartrip",
+          "ajio",
+          "netflix",
+          "hotstar",
+          "bookmyshow",
+          "meesho",
+          "ola",
+          "uber",
+          "croma",
+          "reliance_retail",
+          "easemytrip",
+          "ixigo",
+          "yatra",
+          "goibibo"
+        ],
+        "modes": [
+          "online"
+        ],
+        "detail": "Online only, by MCC, and only select merchants within each MCC qualify. Apparel 5137, 5139, 5611, 5621, 5631, 5641, 5651, 5655, 5661, 5691, 5697, 5699, 5948; pharmacies 5122, 5912, 5975, 8042, 8043; pet stores 5192, 5733, 5735, 5941, 5942, 5945, 5995, 7829, 7941; personal care 5977, 7230, 7297, 7298; Ola, Zoom and Uber on 4111, 4121, 5511, 5521, 7512; Reliance Retail, Vijay Sales and Croma on electronics MCCs 1731, 5045, 5046, 5065, 5099, 5722, 5732, 5734, 5946, 7372, 7622, 7623, 7629, 7631; Paytm Travel, EaseMyTrip, Ixigo, Yatra and Ibibo on 4111, 4112, 4121, 4131, 4722, 7011; Amazon, Flipkart, Myntra, Nykaa, Cleartrip, Ajio, Netflix, Hotstar, BookMyShow and Meesho on any online MCC other than the excluded ones. Zoom, Vijay Sales and Paytm Travel have no merchant id here."
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 5
+      },
+      "caps": [
+        {
+          "amount": 1500,
+          "unit": "inr",
+          "period": "statement_cycle",
+          "beyond_cap": "no_reward",
+          "shared_with": [
+            "swiggy_app"
+          ],
+          "note": "Shared with the Swiggy 5% rule (one Rs 1,500 limit)."
+        }
+      ],
+      "min_transaction_inr": 249,
+      "below_minimum": "no_reward",
+      "conditions": [
+        "The bank does not credit cashback if the merchant captures a different MCC.",
+        "The T&C sets a Rs 249 minimum for all 5% cashback on this card and Rs 100 for 1%."
+      ],
+      "source": 1
+    }
+  ],
+  "overall_earn_caps": [
+    {
+      "amount": 2500,
+      "unit": "inr",
+      "period": "statement_cycle",
+      "note": "MITC fair-usage limit; equals the sum of the per-category caps.",
+      "source": 3
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Fuel",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "MCCs 5172, 5541, 5542, 5983.",
+      "source": 1
+    },
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "MCC 6513.",
+      "source": 1
+    },
+    {
+      "label": "Government-related transactions",
+      "match": {
+        "categories": [
+          "government"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "MCCs 9211, 9222, 9223, 9311, 9399, 9402, 9405, 9950.",
+      "source": 1
+    },
+    {
+      "label": "Wallet loads, prepaid cards and gift cards",
+      "match": {
+        "categories": [
+          "wallet_load",
+          "brand_vouchers"
+        ],
+        "detail": "Wallet MCC 6540 and gift card MCC 5947."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Jewellery",
+      "match": {
+        "categories": [
+          "jewellery"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "MCCs 5094, 5944.",
+      "source": 1
+    },
+    {
+      "label": "EMI transactions of every type",
+      "match": {
+        "categories": [
+          "emi"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "Cashback on a purchase later converted to EMI is reversed in the next statement, even if the EMI is foreclosed.",
+      "source": 1
+    },
+    {
+      "label": "Education",
+      "match": {
+        "categories": [
+          "education"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "MCCs 8211, 8220, 8241, 8244, 8249, 8299, whether paid directly or through an app.",
+      "source": 1
+    },
+    {
+      "label": "Online gaming",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "MCC 5816.",
+      "source": 1
+    },
+    {
+      "label": "Cash advances, travellers' cheques and foreign currency purchases",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ],
+        "detail": "Also purchase of travellers' cheques, foreign currency and fees."
+      },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": null,
+      "note": "Cash withdrawal, Cash on Call and balance transfer are the only spends the product page excludes from the renewal waiver.",
+      "source": 1
+    },
+    {
+      "label": "Purchases through SmartBuy and payments through SmartPay",
+      "match": {
+        "all_spend": true,
+        "via": {
+          "type": "issuer_portal",
+          "name": "HDFC Bank SmartBuy / SmartPay"
+        }
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 3
+    },
+    {
+      "label": "Fuel transactions above Rs 15,000",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": 15000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 3
+    },
+    {
+      "label": "Utility spends above Rs 50,000 in a calendar month",
+      "match": {
+        "categories": [
+          "utilities"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 50000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total utility spend once it crosses the threshold; the Rs 4,999 cap is per calendar month.",
+      "source": 3
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps (CRED, NoBroker, Cheq and similar)"
+        },
+        "detail": "Not charged when paid on the institution's own website or card machine, or for international education payments."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 3
+    },
+    {
+      "label": "Online skill-based gaming above Rs 10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total gaming spend once it crosses the threshold; the Rs 4,999 cap is per calendar month.",
+      "source": 3
+    },
+    {
+      "label": "Wallet loads above Rs 10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "Loads to HDFC Bank's PayZapp wallet are exempt."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total wallet-load spend once it crosses the threshold; the Rs 4,999 cap is per calendar month.",
+      "source": 3
+    },
+    {
+      "label": "Railway ticket purchases",
+      "match": {
+        "merchants": [
+          "irctc"
+        ],
+        "detail": "Railway ticket bookings."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 3
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 0,
+    "min_txn_inr": null,
+    "max_txn_inr": null,
+    "cap_inr": null,
+    "cap_period": null,
+    "note": "No waiver is listed in the T&C or on the product page; the MITC fee table shows 'not applicable' in a merged cell that appears to cover the Swiggy rows, and a third-party review lists none.",
+    "source": 3
+  },
+  "welcome_benefits": [
+    {
+      "benefit": "Swiggy One membership for 12 months (added after expiry for existing members)",
+      "reward_units": null,
+      "value_inr": null,
+      "condition": "Card activated within 37 days of issuance (first transaction, PIN set, or card controls enabled), then claimed in the Swiggy app. Not given again on a switch between Ornge and BLCK if the other card's membership was already redeemed.",
+      "source": 1
+    }
+  ],
+  "lounge_access": [],
+  "other_benefits": [
+    {
+      "type": "golf",
+      "description": "Mastercard World golf programme: 4 complimentary green-fee rounds per calendar year, 12 free lessons a year and half-price green fees beyond the complimentary rounds.",
+      "source": 0
+    },
+    {
+      "type": "dining_program",
+      "description": "Birthday week: an extra 10% off on Swiggy Dineout, up to Rs 500, on a bill of at least Rs 3,000 with a coupon code, from 3 days before to 3 days after the birthday on bank records; once per cardholder and only if the card was activated more than 30 days earlier.",
+      "source": 1
+    },
+    {
+      "type": "travel",
+      "description": "Limited-period instant discounts with a coupon code on Cleartrip (6.35% on flights, 20% on hotels) on top of the 5% cashback, and 5% instant discount on Nykaa (orders of Rs 1,000 or more, up to Rs 100 per order, two orders a month).",
+      "source": 1
+    },
+    {
+      "type": "emi",
+      "description": "Purchases can be converted to SmartEMI after the transaction; converted purchases lose their cashback.",
+      "source": 0
+    },
+    {
+      "type": "other",
+      "description": "Zero liability for fraudulent use after a lost card is reported promptly.",
+      "source": 0
+    }
+  ],
+  "eligibility": {
+    "min_income_salaried_monthly_inr": 20000,
+    "min_itr_self_employed_annual_inr": 600000,
+    "invite_only": false,
+    "note": "Net monthly income above Rs 20,000 (salaried, age 21-60) or ITR above Rs 6 lakh (self-employed, age 21-65). The bank also weighs credit profile and location when choosing the variant."
+  },
+  "community_notes": [
+    {
+      "type": "gotcha",
+      "note": "On the launch thread several members singled out the Rs 249 minimum order for the Swiggy cashback rate as the main drawback for small orders, and some read the new terms as a cut compared with the old Swiggy card. Members also asked, without a clear answer, which online merchants actually qualify for 5%.",
+      "source": 7,
+      "reported": null,
+      "issuer_confirmed": true
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.hdfc.bank.in/credit-cards/swiggy-ornge-hdfc-bank-credit-card",
+      "title": "Swiggy Ornge HDFC Bank Credit Card product page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/swiggy-ornge-hdfc-bank-credit-card/pdf/tncs-swiggy-ornge-hdfc-bank-credit-card-15102026.pdf",
+      "title": "Terms and Conditions - Swiggy Ornge HDFC Bank Credit Card (published 15 Oct 2026)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/swiggy-ornge-hdfc-bank-credit-card/pdf/combined-tncs-ornge-and-blck-1211.pdf",
+      "title": "Combined Terms and Conditions - Swiggy BLCK and Swiggy Ornge HDFC Bank Credit Cards (published 12 Nov 2026)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+      "title": "HDFC Bank Key Fact Statement cum Most Important Terms & Conditions for Credit Cards (updated 26 Nov 2026)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/pdf/swiggy-ornge-and-blck-product-features.pdf",
+      "title": "Product features - Swiggy Ornge and Swiggy BLCK HDFC Bank Credit Cards",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://cardinsider.com/hdfc-bank/swiggy-ornge-hdfc-bank-credit-card/",
+      "title": "Card Insider: Swiggy Ornge HDFC Bank Credit Card (updated 12 May 2026)",
+      "kind": "third_party",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/swiggy-ornge-hdfc-bank-credit-card/pdf/fyf-offer-tncs.pdf",
+      "title": "First Year Free and Lifetime Free offer terms - Swiggy Ornge HDFC Bank Credit Card (published 12 Aug 2026)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.desidime.com/discussions/hdfc-swiggy-ornge-blck-credit-cards-up-to-4000-cashback-month-10-swiggy-cashback-full-benefits-much-more",
+      "title": "DesiDime thread: HDFC Swiggy ORNGE & BLCK Credit Cards",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "Launched as one of two successors to the Swiggy HDFC Bank Credit Card (hdfc-swiggy), whose holders are being migrated. The 15 Oct 2026 card T&C and the 12 Nov 2026 combined T&C give the same rates and caps; the combined document repeats the Ornge lifetime-free offer. The T&C says the Swiggy cards are issued only on Mastercard World; no document read says whether the card can be linked to UPI, so upi_enabled is null. Electronics MCCs earn 5% only at Reliance Retail, Vijay Sales and Croma, so the electronics category is not matched as a whole. No lounge access is listed in the bank's documents or the third-party review. The 5% online rule lists categories and named merchants, but only select merchants within the MCCs qualify, so a category match is indicative. No community notes were gathered for this card."
+}

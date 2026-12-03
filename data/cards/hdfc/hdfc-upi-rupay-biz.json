@@ -1,0 +1,257 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "hdfc-upi-rupay-biz",
+  "issuer": "hdfc",
+  "name": "HDFC Bank UPI RuPay Biz Credit Card",
+  "status": "active",
+  "networks": ["rupay"],
+  "tier": "entry",
+  "cobrand_partner": null,
+  "upi_enabled": true,
+  "summary": "Virtual RuPay business card issued only as an add-on to an existing HDFC card. It earns 3% as CashPoints on groceries, dining and PayZapp, 2% on utilities and 1% elsewhere, on UPI and card payments alike. A CashPoint is worth ₹0.25, so 0.75%, 0.5% and 0.25% in rupees.",
+  "fees": {
+    "joining": {
+      "amount_inr": 99,
+      "gst_extra": true,
+      "note": "The MITC (26 Nov 2026) and the product page give ₹99, the page calling it a festive season offer. The card's fees page and FAQ PDF say ₹250. The most recent document, the MITC, is followed."
+    },
+    "annual": {
+      "amount_inr": 99,
+      "gst_extra": true,
+      "note": "Same conflict as the joining fee: ₹99 in the MITC and product page, ₹250 on the fees page and in the FAQ PDF."
+    },
+    "annual_waiver": {
+      "spend_inr": 25000,
+      "period": "card_year",
+      "note": "Retail spends in the year before renewal, from the second year. Cash advances, balance payments, fees and all EMI transactions do not count (T&C)."
+    },
+    "forex_markup_pct": 3.5,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 45,
+    "cash_advance": { "pct": 2.5, "min_inr": 500 },
+    "late_payment": [
+      { "due_from_inr": 0, "due_to_inr": 100, "fee_inr": 0 },
+      { "due_from_inr": 101, "due_to_inr": 500, "fee_inr": 100 },
+      { "due_from_inr": 501, "due_to_inr": 1000, "fee_inr": 500 },
+      { "due_from_inr": 1001, "due_to_inr": 5000, "fee_inr": 600 },
+      { "due_from_inr": 5001, "due_to_inr": 10000, "fee_inr": 750 },
+      { "due_from_inr": 10001, "due_to_inr": 25000, "fee_inr": 900 },
+      { "due_from_inr": 25001, "due_to_inr": 50000, "fee_inr": 1100 },
+      { "due_from_inr": 50001, "due_to_inr": null, "fee_inr": 1300 }
+    ],
+    "reward_redemption_fee_inr": 50,
+    "note": "The forex markup of 3.5% is from the card's fees page. Interest is the MITC's rate for all other variants (the lower 1.99% rate applies only to the UPI RuPay Mega Saver, not to Biz). Cash advance fee: 2.5%, minimum ₹500 (MITC). Late fees are before GST. Redemption fees: the T&C (Mar 2025) charges nothing for statement cashback and ₹99 + GST for catalogue redemptions; the later MITC charges ₹50 + GST per cashback request, exempting only Biz Black and the premium cards, so ₹50 is recorded. Fees page: card reissue ₹100; balance transfer 1% or ₹250, whichever is higher. From 15 May 2026 a 1.75% markup applies to rupee transactions abroad or with merchants registered overseas.",
+    "source": 3
+  },
+  "reward_currency": {
+    "type": "points",
+    "name": "CashPoints",
+    "default_value_inr": 0.25,
+    "default_value_basis": "Cashback against the statement balance (1 CashPoint = ₹0.25)",
+    "redemption_options": [
+      {
+        "route": "Cashback against statement balance",
+        "value_inr": 0.25,
+        "note": "Minimum 2,000 CashPoints (₹500) per the T&C and FAQ PDF, at most 50,000 points a calendar month. The product page's own FAQ says 500 CashPoints."
+      },
+      {
+        "route": "Flights and hotels on SmartBuy",
+        "value_inr": 0.25,
+        "note": "Up to 50% of the booking value; flight and hotel redemptions are capped at 50,000 points a calendar month."
+      },
+      {
+        "route": "SmartBuy rewards catalogue",
+        "value_inr": 0.25,
+        "note": "₹99 + GST per request; up to 70% of the value of selected products or vouchers."
+      }
+    ],
+    "expiry_months": 24,
+    "never_expires": false,
+    "note": "CashPoints are posted as reward points in the first week of the month after the spend month and lapse 2 years after accrual."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "Other eligible spends (UPI or card): 1% as CashPoints",
+      "match": { "all_spend": true },
+      "rate": { "type": "per_spend", "units": 1, "per_inr": 100 },
+      "caps": [
+        { "amount": 500, "unit": "reward_units", "period": "month", "beyond_cap": "no_reward", "note": "Calendar month, by settlement date." }
+      ],
+      "min_transaction_inr": 100,
+      "below_minimum": "no_reward",
+      "conditions": [
+        "1% means 1 CashPoint per ₹100, which at ₹0.25 a point is 0.25% in rupees (T&C worked example: 1% on ₹2,000 = 20 CashPoints).",
+        "Earned on UPI and card payments alike. The MITC separately says card purchases via UPI earn at most 500 points a calendar month, but it lets the product's own caps continue for BIZ UPI, so that limit is not applied across these three rules.",
+        "Spends through SmartBuy earn no CashPoints.",
+        "Points are worked out on spends in the calendar month less refunds in that month."
+      ],
+      "source": 1
+    },
+    {
+      "id": "grocery_dining",
+      "label": "Groceries, supermarkets and dining: 3% as CashPoints",
+      "match": {
+        "categories": ["groceries", "dining"],
+        "detail": "MCC 5411 (grocery and supermarket) and 5812, 5814 (dining) only, as classified by RuPay; other MCCs, including grocery or food apps coded differently, get 1%."
+      },
+      "rate": { "type": "per_spend", "units": 3, "per_inr": 100 },
+      "caps": [
+        {
+          "amount": 500,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "One 500-point calendar-month cap for the whole 3% feature.",
+          "shared_with": ["payzapp", "pharmacy"]
+        }
+      ],
+      "min_transaction_inr": 100,
+      "below_minimum": "no_reward",
+      "conditions": [
+        "MCC 6540 (prepaid, gift card and wallet loads) never earns, even at these merchants."
+      ],
+      "source": 1
+    },
+    {
+      "id": "payzapp",
+      "label": "All PayZapp transactions: 3% as CashPoints (until 31 Dec 2026)",
+      "match": { "merchants": ["payzapp"] },
+      "rate": { "type": "per_spend", "units": 3, "per_inr": 100 },
+      "caps": [
+        {
+          "amount": 500,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Shares the 500-point 3% cap.",
+          "shared_with": ["grocery_dining", "pharmacy"]
+        }
+      ],
+      "min_transaction_inr": 100,
+      "below_minimum": "no_reward",
+      "conditions": [
+        "The T&C says extra CashPoints for eligible PayZapp transactions are credited as PayZapp CashPoints, without saying how much.",
+        "From 1 Jan 2027 PayZapp drops out of the 3% feature and pharmacy is added (T&C)."
+      ],
+      "effective_to": "2026-12-31",
+      "source": 1
+    },
+    {
+      "id": "pharmacy",
+      "label": "Pharmacy: 3% as CashPoints (from 1 Jan 2027)",
+      "match": {
+        "categories": ["healthcare"],
+        "detail": "Pharmacies (MCC 5912) only; hospitals and diagnostics stay at 1%."
+      },
+      "rate": { "type": "per_spend", "units": 3, "per_inr": 100 },
+      "caps": [
+        {
+          "amount": 500,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Shares the 500-point 3% cap.",
+          "shared_with": ["grocery_dining", "payzapp"]
+        }
+      ],
+      "min_transaction_inr": 100,
+      "below_minimum": "no_reward",
+      "conditions": [
+        "The T&C linked from the Biz page is the consumer UPI RuPay T&C; the Biz FAQ PDF does not yet mention the 2027 change."
+      ],
+      "effective_from": "2027-01-01",
+      "source": 1
+    },
+    {
+      "id": "utilities",
+      "label": "Utility bills: 2% as CashPoints",
+      "match": {
+        "categories": ["utilities"],
+        "detail": "MCC 4900 only, as classified by RuPay."
+      },
+      "rate": { "type": "per_spend", "units": 2, "per_inr": 100 },
+      "caps": [
+        { "amount": 500, "unit": "reward_units", "period": "month", "beyond_cap": "no_reward", "note": "Calendar month." }
+      ],
+      "min_transaction_inr": 100,
+      "below_minimum": "no_reward",
+      "source": 1
+    }
+  ],
+  "exclusions": [
+    { "label": "Fuel", "match": { "categories": ["fuel"] }, "counts_towards_fee_waiver": null, "counts_towards_milestones": null, "source": 1 },
+    { "label": "Rent payments", "match": { "categories": ["rent"] }, "counts_towards_fee_waiver": null, "counts_towards_milestones": null, "source": 1 },
+    { "label": "EMI transactions", "match": { "categories": ["emi"] }, "counts_towards_fee_waiver": false, "counts_towards_milestones": null, "source": 1 },
+    { "label": "Insurance premiums", "match": { "categories": ["insurance"] }, "counts_towards_fee_waiver": null, "counts_towards_milestones": null, "note": "Excluded by the product page and the T&C; the Biz FAQ PDF's exclusion list leaves it out.", "source": 1 },
+    { "label": "Government and tax payments", "match": { "categories": ["government"], "detail": "Includes GST and income-tax payments." }, "counts_towards_fee_waiver": null, "counts_towards_milestones": null, "note": "Excluded by the product page, the T&C and the MITC (UPI RuPay Biz is not on the MITC's list of business cards that still earn on government spends); the Biz FAQ PDF's list leaves it out.", "source": 1 },
+    { "label": "Education payments", "match": { "categories": ["education"] }, "counts_towards_fee_waiver": null, "counts_towards_milestones": null, "source": 1 },
+    { "label": "Wallet loads, gift or prepaid card loads", "match": { "categories": ["wallet_load"], "detail": "MCC 6540." }, "counts_towards_fee_waiver": null, "counts_towards_milestones": null, "source": 1 },
+    { "label": "Voucher purchases", "match": { "categories": ["brand_vouchers"] }, "counts_towards_fee_waiver": null, "counts_towards_milestones": null, "source": 1 },
+    { "label": "Online skill-based gaming", "match": { "categories": ["gaming"], "detail": "From 1 Jul 2025, all HDFC cards." }, "counts_towards_fee_waiver": null, "counts_towards_milestones": null, "source": 3 },
+    { "label": "Cash advances", "match": { "categories": ["cash_withdrawal"] }, "counts_towards_fee_waiver": false, "counts_towards_milestones": null, "source": 1 },
+    { "label": "Spends through SmartBuy", "match": { "all_spend": true, "via": { "type": "issuer_portal", "name": "HDFC Bank SmartBuy" } }, "counts_towards_fee_waiver": null, "counts_towards_milestones": null, "source": 2 }
+  ],
+  "spend_charges": [
+    { "label": "Rent payments", "match": { "categories": ["rent"] }, "fee_pct": 1, "fee_fixed_inr": null, "max_fee_inr": 4999, "threshold_inr": null, "threshold_basis": null, "fee_on": "full_amount", "gst_extra": true, "source": 3 },
+    { "label": "Fuel transactions above ₹30,000 (business-card threshold)", "match": { "categories": ["fuel"] }, "fee_pct": 1, "fee_fixed_inr": null, "max_fee_inr": 4999, "threshold_inr": 30000, "threshold_basis": "per_transaction", "fee_on": "full_amount", "gst_extra": true, "note": "The MITC sets ₹30,000 for business cards. The product page's FAQ, apparently copied from the consumer UPI card, says ₹15,000 from 1 Oct 2025.", "source": 3 },
+    { "label": "Utility payments above ₹75,000 in a calendar month (business-card threshold)", "match": { "categories": ["utilities"] }, "fee_pct": 1, "fee_fixed_inr": null, "max_fee_inr": 4999, "max_fee_basis": "per_month", "threshold_inr": 75000, "threshold_basis": "per_month", "fee_on": "full_amount", "gst_extra": true, "note": "Charged on the month's total utility spend once it crosses the threshold.", "source": 3 },
+    { "label": "Education fees paid through third-party apps", "match": { "categories": ["education"], "via": { "type": "partner_app", "name": "Third-party payment apps (CRED, NoBroker, Cheq and similar)" }, "detail": "No fee when paying directly on the school or college website or at its POS, or on international education payments." }, "fee_pct": 1, "fee_fixed_inr": null, "max_fee_inr": 4999, "threshold_inr": null, "threshold_basis": null, "fee_on": "full_amount", "gst_extra": true, "source": 3 },
+    { "label": "Online skill-based gaming above ₹10,000 in a calendar month", "match": { "categories": ["gaming"] }, "fee_pct": 1, "fee_fixed_inr": null, "max_fee_inr": 4999, "max_fee_basis": "per_month", "threshold_inr": 10000, "threshold_basis": "per_month", "fee_on": "full_amount", "gst_extra": true, "source": 3 },
+    { "label": "Wallet loads above ₹10,000 in a calendar month", "match": { "categories": ["wallet_load"], "detail": "Loads to PayZapp are exempt." }, "fee_pct": 1, "fee_fixed_inr": null, "max_fee_inr": 4999, "max_fee_basis": "per_month", "threshold_inr": 10000, "threshold_basis": "per_month", "fee_on": "full_amount", "gst_extra": true, "source": 3 },
+    { "label": "Railway ticket purchases", "match": { "merchants": ["irctc"], "detail": "Railway ticket bookings." }, "fee_pct": 1, "fee_fixed_inr": null, "max_fee_inr": null, "threshold_inr": null, "threshold_basis": null, "fee_on": "full_amount", "gst_extra": true, "source": 3 }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 0,
+    "min_txn_inr": null,
+    "max_txn_inr": null,
+    "cap_inr": null,
+    "cap_period": null,
+    "note": "The MITC says no fuel surcharge waiver applies to this card. The FAQ says UPI fuel payments carry no surcharge in the first place.",
+    "source": 3
+  },
+  "welcome_benefits": [],
+  "other_benefits": [
+    { "type": "other", "description": "Virtual-only card shown in the MyCards platform; no physical card is issued. It can be linked to any UPI app (PayZapp, GPay, PhonePe, Paytm, BHIM and others) for UPI payments on credit, and is also usable for normal online card payments.", "source": 0 }
+  ],
+  "eligibility": {
+    "min_income_salaried_monthly_inr": null,
+    "min_itr_self_employed_annual_inr": null,
+    "invite_only": false,
+    "note": "Issued only as an additional floater card on an existing HDFC Bank credit card, never on its own. Existing cardholders apply through MyCards or PayZapp; new customers first apply for a Visa, Mastercard or Diners HDFC card and ask for this card with it. No documents are needed. The bank publishes no income criteria for this card."
+  },
+  "sources": [
+    {
+      "url": "https://www.hdfc.bank.in/business-credit-cards/hdfc-bank-upi-rupay-biz-credit-card",
+      "title": "HDFC Bank UPI RuPay Biz Credit Card product page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/hdfc-bank-upi-rupay-credit-card/Terms-and-Conditions-HDFC-Bank-UPI-RuPay-Credit-Card-27032025.pdf",
+      "title": "Terms & Conditions – HDFC Bank UPI RuPay Credit Card, linked from the Biz product page as its detailed T&C (includes changes from 1 Jan 2027)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/business-credit-cards/hdfc-bank-upi-rupay-biz-credit-card/pdfs/faq.pdf",
+      "title": "HDFC Bank UPI RuPay Biz Credit Card FAQ",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+      "title": "HDFC Bank Key Fact Statement cum Most Important Terms & Conditions for Credit Cards (updated 26 Nov 2026)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/business-credit-cards/hdfc-bank-upi-rupay-biz-credit-card/fees-and-charges",
+      "title": "UPI RuPay Biz Credit Card fees and charges page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "The detailed T&C linked from the Biz page is the consumer UPI RuPay card's T&C. Its earn structure matches the Biz FAQ, so it is used for the Biz card, including the 1 Jan 2027 change that swaps PayZapp for pharmacy in the 3% group. The documents disagree on several points. Fee: ₹99 in the MITC and on the product page (called a festive offer), ₹250 on the fees page and in the FAQ PDF; the MITC is followed. Exclusions: the product page and T&C exclude insurance and government payments, which the Biz FAQ PDF's list leaves out. Fuel spend charge: the MITC's business-card threshold of ₹30,000 is used over the page FAQ's ₹15,000. Statement-credit minimum: 2,000 CashPoints in the T&C and FAQ PDF, against 500 in the page FAQ. Rates are stored as CashPoints per ₹100 (3%, 2%, 1% of spend), worth 0.75%, 0.5% and 0.25% at ₹0.25 a point. The primary HDFC card this one is issued alongside carries its own fees. Welcome benefits are recorded as none because the product page lists none; no lounge or milestone benefit was found."
+}

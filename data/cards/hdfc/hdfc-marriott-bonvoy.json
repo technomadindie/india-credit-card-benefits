@@ -1,0 +1,659 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "hdfc-marriott-bonvoy",
+  "issuer": "hdfc",
+  "name": "Marriott Bonvoy HDFC Bank Credit Card",
+  "status": "active",
+  "networks": [
+    "diners"
+  ],
+  "tier": "premium",
+  "cobrand_partner": "marriott",
+  "upi_enabled": null,
+  "summary": "Diners Club hotel co-brand earning Marriott Bonvoy points (8 per ₹150 at Marriott hotels, 4 on travel, dining and entertainment, 2 elsewhere), with a Free Night Award, Silver Elite status and 10 Elite Night Credits each year the fee is charged.",
+  "fees": {
+    "joining": {
+      "amount_inr": 3000,
+      "gst_extra": true,
+      "note": "Levied on the 45th day after issuance for cards issued from 1 Dec 2023."
+    },
+    "annual": {
+      "amount_inr": 3000,
+      "gst_extra": true,
+      "note": "Levied in the first month of each anniversary year; it triggers the yearly Free Night Award, Elite Night Credits and Silver Elite renewal."
+    },
+    "annual_waiver": null,
+    "forex_markup_pct": 3.5,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 45,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 500
+    },
+    "late_payment": [
+      {
+        "due_from_inr": 0,
+        "due_to_inr": 100,
+        "fee_inr": 0
+      },
+      {
+        "due_from_inr": 101,
+        "due_to_inr": 500,
+        "fee_inr": 100
+      },
+      {
+        "due_from_inr": 501,
+        "due_to_inr": 1000,
+        "fee_inr": 500
+      },
+      {
+        "due_from_inr": 1001,
+        "due_to_inr": 5000,
+        "fee_inr": 600
+      },
+      {
+        "due_from_inr": 5001,
+        "due_to_inr": 10000,
+        "fee_inr": 750
+      },
+      {
+        "due_from_inr": 10001,
+        "due_to_inr": 25000,
+        "fee_inr": 900
+      },
+      {
+        "due_from_inr": 25001,
+        "due_to_inr": 50000,
+        "fee_inr": 1100
+      },
+      {
+        "due_from_inr": 50001,
+        "due_to_inr": null,
+        "fee_inr": 1300
+      }
+    ],
+    "reward_redemption_fee_inr": null,
+    "note": "There is no fee waiver: the bank's FAQ says the card is not eligible for one, and a lifetime-free or first-year-free card gets no Free Night Award or Elite Night Credits. The MITC fee table shows 'NA' for the waiver. Interest is the MITC's 'all other variants' rate of 3.75% a month; the product page and FAQ (Sep 2026) still say 3.6%, and the later MITC (26 Nov 2026) is followed. Forex markup of 3.5% is from the product FAQ; the MITC table cell for this card is merged. Points are redeemed with Marriott, so the bank's redemption fee does not apply. From 15 May 2026 a 1.75% markup applies to transactions billed in rupees abroad or by overseas-registered merchants in India. Over-limit fee 2.5% (minimum ₹550), payment return 2% (minimum ₹450), card reissue ₹199, add-on cards free.",
+    "source": 2
+  },
+  "reward_currency": {
+    "type": "points",
+    "name": "Marriott Bonvoy Points",
+    "default_value_inr": 0.6,
+    "default_value_basis": "Planning value of about ₹0.60 a point for award stays, from a third-party guide (sources[7]). Neither HDFC nor Marriott publishes a rupee value; award prices vary by hotel and date.",
+    "redemption_options": [
+      {
+        "route": "Award stays at hotels participating in Marriott Bonvoy",
+        "value_inr": null,
+        "note": "Value depends on the hotel, dates and season. Points cannot be redeemed for cash or statement credit."
+      },
+      {
+        "route": "Marriott Bonvoy Moments experiences, flights and merchandise",
+        "value_inr": null,
+        "note": "Per the Marriott Bonvoy Program Rules; card-earned points may not qualify for some award types."
+      }
+    ],
+    "expiry_months": null,
+    "never_expires": false,
+    "note": "Points are transferred to the primary cardholder's Marriott Bonvoy account after each billing cycle (allow up to 12 weeks) and are governed by Marriott's rules: they do not expire while the account has earning or redemption activity at least once every 24 months. Add-on card spend is credited to the primary member's account."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "All other eligible spends: 2 Marriott Bonvoy points per ₹150",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "conditions": [
+        "The T&C worked example (₹15,250 at a Marriott hotel earning 808 points) shows points accrue on complete ₹150 blocks.",
+        "EMI purchases earn only on the down payment; EMI instalments, interest, processing fees and GST earn nothing.",
+        "Points are posted against the settlement date and adjusted for returns and refunds in the same statement period."
+      ],
+      "source": 1
+    },
+    {
+      "id": "marriott_hotels",
+      "label": "Marriott Bonvoy hotels and Marriott-owned stores: 8 points per ₹150",
+      "match": {
+        "merchants": [
+          "marriott"
+        ],
+        "detail": "Charged directly at hotels participating in Marriott Bonvoy (not Homes & Villas by Marriott Bonvoy), and at standalone Marriott-branded shops and online stores owned or managed by Marriott International."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 8,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 1000000,
+          "unit": "spend_inr",
+          "period": "month",
+          "beyond_cap": "base_rate",
+          "note": "₹10 lakh of eligible spend a month (at most 53,335 points); spend above earns 2 points per ₹150. The threshold resets each month."
+        }
+      ],
+      "conditions": [
+        "Non-EMI spends only.",
+        "Restaurants and shops inside a Marriott hotel that are run by third parties may earn only 4 points per ₹150; third-party services such as car rentals, transport, golf, activities and tours do not get 8 points.",
+        "Spend that earns 8 points does not also earn the 4-point travel, dining and entertainment rate.",
+        "Points earned on stays under the Marriott Bonvoy programme itself are separate and follow Marriott's rules."
+      ],
+      "source": 1
+    },
+    {
+      "id": "travel_dining_entertainment",
+      "label": "Travel, dining and entertainment: 4 points per ₹150",
+      "match": {
+        "categories": [
+          "dining",
+          "entertainment",
+          "travel_agencies",
+          "ride_hailing",
+          "tolls"
+        ],
+        "detail": "MCCs on the bank's travel, dining and entertainment list (published 11 Feb 2025): restaurants, bars, caterers and fast food (5811-5814); cinemas, theatre, attractions, clubs and similar (7832, 7922, 7991, 7997, 7999 and others); travel agencies (4722), taxis (4121), buses (4131), car rental, tolls (4784), parking and cruise lines; and hotel chains other than Marriott that have their own MCC."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 4,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 500000,
+          "unit": "spend_inr",
+          "period": "month",
+          "beyond_cap": "base_rate",
+          "note": "₹5 lakh of eligible spend a month (at most 13,335 points); spend above earns 2 points per ₹150. The threshold resets each month."
+        }
+      ],
+      "conditions": [
+        "Non-EMI spends only.",
+        "The MCC list read does not include airlines (3000-3299, 4511), railways (4112) or the generic hotel code 7011, so direct airline, rail and most independent hotel bookings are left at the base rate here; branded hotel chains with their own MCC are on the list (flagged as dining) but cannot be expressed by category.",
+        "The list also includes cable and pay TV (4899), florists and liquor stores, which this rule does not capture."
+      ],
+      "source": 4
+    },
+    {
+      "id": "grocery",
+      "label": "Grocery stores: base rate on up to ₹1.5 lakh a month",
+      "match": {
+        "categories": [
+          "groceries"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 150000,
+          "unit": "spend_inr",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "₹1.5 lakh of grocery spend a month (at most 2,000 points); grocery spend above that earns nothing for the rest of the month."
+        }
+      ],
+      "source": 1
+    },
+    {
+      "id": "utilities",
+      "label": "Utility bills: base rate, capped at 2,000 points a month",
+      "match": {
+        "categories": [
+          "utilities"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "From the MITC's card-wide utility cap (from 1 Sep 2024), which does not exempt this card; the card's own T&C does not mention it."
+        }
+      ],
+      "source": 2
+    },
+    {
+      "id": "telecom",
+      "label": "Telecom: base rate, capped at 2,000 points a month",
+      "match": {
+        "categories": [
+          "telecom"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "From the MITC's card-wide telecom cap (from 1 Sep 2024), which does not exempt this card; the card's own T&C does not mention it."
+        }
+      ],
+      "source": 2
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Fuel",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": false,
+      "source": 1
+    },
+    {
+      "label": "Wallet loads, gift or prepaid card loads and voucher purchases",
+      "match": {
+        "categories": [
+          "wallet_load",
+          "brand_vouchers"
+        ],
+        "detail": "MCC 6540 on any network."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": false,
+      "source": 1
+    },
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": false,
+      "source": 1
+    },
+    {
+      "label": "Government transactions",
+      "match": {
+        "categories": [
+          "government"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": false,
+      "source": 1
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps (CRED, Cheq, MobiKwik and similar)"
+        },
+        "detail": "From 1 Sep 2024 (MITC, all cards). Education fees paid directly to the school or college are not excluded by the card T&C."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    },
+    {
+      "label": "Online gaming",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "EMI instalments",
+      "match": {
+        "categories": [
+          "emi"
+        ],
+        "detail": "Only the down payment of an EMI purchase earns; SmartEMI and Dial-an-EMI conversions earn nothing."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": false,
+      "source": 1
+    },
+    {
+      "label": "Cash advances",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": false,
+      "source": 1
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Fuel transactions above ₹15,000",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": 15000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Utility payments above ₹50,000 in a calendar month",
+      "match": {
+        "categories": [
+          "utilities"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 50000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total utility spend once it crosses the threshold.",
+      "source": 2
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps (CRED, NoBroker, Cheq and similar)"
+        },
+        "detail": "No fee on payments made directly on the school/college website or POS, or on international education payments."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Online skill-based gaming above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Wallet loads above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "Loads to HDFC's own PayZapp wallet are exempt."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Railway ticket purchases",
+      "match": {
+        "merchants": [
+          "irctc"
+        ],
+        "detail": "Railway ticket bookings."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    }
+  ],
+  "fuel_surcharge_waiver": null,
+  "welcome_benefits": [
+    {
+      "benefit": "1 Free Night Award (up to 15,000 points a night), 10 Elite Night Credits and Marriott Bonvoy Silver Elite status",
+      "reward_units": null,
+      "value_inr": null,
+      "condition": "For cards opened from 1 Oct 2026, the Free Night Award and Elite Night Credits are credited within 6 weeks of the joining fee being charged; earlier cards got them on a ₹500 eligible transaction within 90 days or the fee, whichever came first. Silver Elite is applied within about 8 weeks of approval. Not given on lifetime-free or first-year-free cards. Primary cardholder only.",
+      "source": 1
+    }
+  ],
+  "renewal_benefits": [
+    {
+      "benefit": "1 Free Night Award (up to 15,000 points a night), 10 Elite Night Credits and continued Silver Elite status",
+      "reward_units": null,
+      "value_inr": null,
+      "condition": "Credited within 6 weeks of the annual fee being charged each anniversary year. Elite Night Credits expire on 31 December of the year they post; only one card's annual Elite Night Credits count per member per year.",
+      "source": 1
+    }
+  ],
+  "milestones": [
+    {
+      "spend_inr": 600000,
+      "period": "card_year",
+      "benefit": "1 Free Night Award (up to 15,000 points a night, valid 12 months)",
+      "reward_units": null,
+      "value_inr": null,
+      "source": 1
+    },
+    {
+      "spend_inr": 900000,
+      "period": "card_year",
+      "benefit": "1 additional Free Night Award (up to 15,000 points a night, valid 12 months)",
+      "reward_units": null,
+      "value_inr": null,
+      "source": 1
+    },
+    {
+      "spend_inr": 1500000,
+      "period": "card_year",
+      "benefit": "1 additional Free Night Award (up to 15,000 points a night, valid 12 months)",
+      "reward_units": null,
+      "value_inr": null,
+      "source": 1
+    }
+  ],
+  "lounge_access": [
+    {
+      "type": "domestic_airport",
+      "visits": 12,
+      "unlimited": false,
+      "period": null,
+      "program": "Diners Club lounges in India (card swipe)",
+      "spend_condition_inr": null,
+      "spend_condition_period": null,
+      "guest_visits": 0,
+      "note": "12 a year at domestic and international terminals in India; the documents say 'each year' without saying whether that is a calendar or card year. Primary and add-on cardholders each present their own card; guests are not covered. A nominal validation charge is swiped at entry.",
+      "source": 5
+    },
+    {
+      "type": "international_airport",
+      "visits": 12,
+      "unlimited": false,
+      "period": null,
+      "program": "Diners Club lounges outside India (list in the Diners Club travel tool app)",
+      "spend_condition_inr": null,
+      "spend_condition_period": null,
+      "guest_visits": 0,
+      "note": "12 a year outside India; year basis not stated. Primary and add-on cardholders; guests are not covered.",
+      "source": 1
+    }
+  ],
+  "other_benefits": [
+    {
+      "type": "membership",
+      "description": "Complimentary Marriott Bonvoy Silver Elite status for the primary cardholder while the card is in good standing, plus 10 Elite Night Credits a year toward higher tiers.",
+      "source": 1
+    },
+    {
+      "type": "golf",
+      "description": "2 complimentary golf lessons and 2 complimentary green-fee rounds a quarter at select courses in India and abroad, with golf concierge assistance.",
+      "source": 0
+    },
+    {
+      "type": "insurance",
+      "description": "Air accident cover US$12,500; overseas emergency medical US$18,750; baggage delay, baggage or travel document loss and flight delay up to US$250 each; credit shield ₹1 lakh; lost-card liability ₹9 lakh. Primary cardholder only, travel covers need tickets bought on the card, and the cover is stated as valid to 22 Jul 2027.",
+      "source": 6
+    },
+    {
+      "type": "concierge",
+      "description": "Concierge service 9 am to 9 pm.",
+      "source": 0
+    }
+  ],
+  "eligibility": {
+    "min_income_salaried_monthly_inr": 100000,
+    "min_itr_self_employed_annual_inr": 1500000,
+    "invite_only": false,
+    "note": "Net monthly income above ₹1 lakh for salaried applicants aged 21 to 60; ITR above ₹15 lakh for self-employed applicants aged 21 to 65. Existing HDFC cardholders get it as a floater card sharing the existing limit, which must be at least ₹1 lakh."
+  },
+  "sources": [
+    {
+      "url": "https://www.hdfc.bank.in/credit-cards/marriott-bonvoy-credit-card",
+      "title": "Marriott Bonvoy HDFC Bank Credit Card product page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/marriott-bonvoy-credit/terms-and-condition.pdf",
+      "title": "Marriott Bonvoy HDFC Bank Credit Card terms and conditions (published 19 Oct 2026)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+      "title": "HDFC Bank Key Fact Statement cum Most Important Terms & Conditions for Credit Cards, version 4.20 (updated 26 Nov 2026)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/marriott-bonvoy-credit/product-feature-related-queries.pdf",
+      "title": "Marriott Bonvoy HDFC Bank Credit Card product FAQ (published 28 Sep 2026)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/pdf/MCC.pdf",
+      "title": "HDFC Bank list of travel, dining and entertainment MCCs (published 11 Feb 2025)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/marriott-bonvoy-credit/lounge-terms-and-condition.pdf",
+      "title": "Marriott Bonvoy HDFC Bank Credit Card lounge access terms (published 6 Oct 2025)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/marriott-bonvoy-credit/pdfs/Marriott-Bonvoy-HDFC-Bank-Final.pdf",
+      "title": "Marriott Bonvoy HDFC Bank Credit Card insurance covers",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://cardadvisor.in/programs/marriott-bonvoy",
+      "title": "CardAdvisor: Marriott Bonvoy programme guide (updated 21 Nov 2026), used for the point valuation",
+      "kind": "third_party",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.cardexpert.in/?p=15650",
+      "title": "CardExpert: HDFC Bank Marriott Bonvoy Credit Card Review - reader comments (2025 to 2026)",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "community_notes": [
+    {
+      "type": "gotcha",
+      "note": "Applicants who already have a Marriott Bonvoy account report being issued a second membership number with the card, so card points land in a new account. The fix reported is merging the two accounts through Marriott, which the bank allows after 30 days.",
+      "source": 8,
+      "reported": "2026-03-01",
+      "issuer_confirmed": true
+    },
+    {
+      "type": "tip",
+      "note": "Cardholders report the 10 Elite Night Credits being credited again on renewal, alongside the yearly Free Night Award.",
+      "source": 8,
+      "reported": "2025-12-01",
+      "issuer_confirmed": true
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "Network is Diners Club: the FAQ cites Diners network dispute rules, lounge access is through Diners lounges and the product page describes Diners contactless rules; no Visa or Mastercard variant is mentioned. The 'Anniversary Special Offer 2026' (15,000 points on ₹1.5 lakh or 30,000 on ₹2.5 lakh of spend between 1 Oct and 30 Nov 2026, enrolment by 10 Nov) has ended and is not recorded as a rule. The FAQ says the card earns 'up to 5% cashback' on SmartBuy but gives no terms, and the SmartBuy offer pages refuse automated access, so no SmartBuy rule is recorded. Insurance premiums are explicitly uncapped on this card (MITC); the MITC's general utility and telecom caps are applied because the card is not exempted from them. No fuel surcharge waiver is mentioned for this card in any document read (the field is null, not 'none'); the MITC says fuel earns no points on it. The point value used by the calculator is a third-party planning figure. Community notes rest on a thin set of CardExpert reader comments; DesiDime had no relevant thread in search results."
+}

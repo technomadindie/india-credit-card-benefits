@@ -1,0 +1,195 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "hdfc-6e-rewards-xl-indigo",
+  "issuer": "hdfc",
+  "name": "6E Rewards XL - IndiGo HDFC Bank Credit Card",
+  "status": "discontinued",
+  "networks": [],
+  "tier": "mid",
+  "cobrand_partner": "indigo",
+  "upi_enabled": null,
+  "summary": "Discontinued higher-tier IndiGo co-brand. Until 31 Oct 2025 it earned 6E Rewards (₹1 each on IndiGo): 2% on groceries, dining and entertainment and 1% elsewhere, with 8 domestic lounge visits a year. All features have ended and holders were moved to other HDFC cards.",
+  "fees": {
+    "joining": {
+      "amount_inr": 1500,
+      "gst_extra": true,
+      "note": "For cards issued from 7 Nov 2022 (product page; the fees page says 7 Sep 2022)."
+    },
+    "annual": {
+      "amount_inr": 1500,
+      "gst_extra": true
+    },
+    "annual_waiver": null,
+    "forex_markup_pct": 2.5,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 45,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 500
+    },
+    "late_payment": null,
+    "reward_redemption_fee_inr": 99,
+    "note": "Historical terms. The MITC fee table shows ₹1,500, no fee waiver ('NA'), no fuel surcharge waiver and a 2.5% forex markup. The fees page gives the ₹99 + GST redemption fee for exchanging 6E Rewards. Interest and cash advance are the MITC's 'all other variants' figures. The 6E Rewards membership lapsed if the fee was unpaid for 90 days.",
+    "source": 1
+  },
+  "reward_currency": {
+    "type": "points",
+    "name": "6E Rewards",
+    "default_value_inr": 1,
+    "default_value_basis": "IndiGo flight bookings and 6E add-ons on the IndiGo website or app (1 6E Reward = ₹1), as stated on the product page while the programme ran",
+    "redemption_options": [
+      {
+        "route": "IndiGo flights and 6E add-ons",
+        "value_inr": 1,
+        "note": "Redeemable until 31 Oct 2025. Unused balances were converted 1:1 to IndiGo BluChips on 1 Nov 2025, whose value varies by route and booking time."
+      }
+    ],
+    "expiry_months": 24,
+    "never_expires": false,
+    "note": "6E Rewards were transferred to the cardholder's IndiGo account at the end of each month. The programme ended on 1 Nov 2025; balances did not move to the replacement HDFC card."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "All other spends: 1% as 6E Rewards (ended 31 Oct 2025)",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 1,
+        "per_inr": 100
+      },
+      "conditions": [
+        "The bank stopped all card features from 1 Nov 2025 (product page; the MITC gives 1 Dec 2025)."
+      ],
+      "effective_to": "2025-10-31",
+      "source": 0
+    },
+    {
+      "id": "grocery_dining_entertainment",
+      "label": "Groceries, dining and entertainment: 2% as 6E Rewards (ended 31 Oct 2025)",
+      "match": {
+        "categories": [
+          "groceries",
+          "dining",
+          "entertainment"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 100
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "From 1 Apr 2023 the MITC capped points on grocery transactions at 2,000 a month for this card (stated in the Jan 2025 MITC); no cap on dining or entertainment was found."
+        }
+      ],
+      "effective_to": "2025-10-31",
+      "source": 0
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Fuel",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Government transactions",
+      "match": {
+        "categories": [
+          "government"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Cash withdrawals",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    }
+  ],
+  "welcome_benefits": [
+    {
+      "benefit": "Complimentary IndiGo flight ticket worth ₹1,500 and a 6E Prime add-on (priority check-in, seat choice or meal)",
+      "reward_units": null,
+      "value_inr": 1500,
+      "condition": "Historical; conditions were not stated on the page read.",
+      "source": 0
+    }
+  ],
+  "lounge_access": [
+    {
+      "type": "domestic_airport",
+      "visits": 2,
+      "unlimited": false,
+      "period": "quarter",
+      "program": null,
+      "spend_condition_inr": null,
+      "spend_condition_period": null,
+      "guest_visits": null,
+      "note": "8 a year, 2 a quarter (historical; ended with the card's features).",
+      "source": 0
+    }
+  ],
+  "eligibility": null,
+  "sources": [
+    {
+      "url": "https://www.hdfc.bank.in/credit-cards/6e-rewards-xl-indigo-credit-card",
+      "title": "6E Rewards XL - IndiGo HDFC Bank Credit Card product page (discontinued notice and legacy features)",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+      "title": "HDFC Bank Key Fact Statement cum Most Important Terms & Conditions for Credit Cards, version 4.20 (updated 26 Nov 2026)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/credit-cards/6e-rewards-xl-indigo-credit-card/fees-and-charges",
+      "title": "6E Rewards XL - IndiGo HDFC Bank Credit Card fees and charges page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/6e-rewards-indigo-credit-card/eligibility-criteria/indigo1.pdf",
+      "title": "HDFC Bank MITC version 2.3 (6 Jan 2025), linked from the 6E card pages",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "Recorded for reference only. The bank stopped new applications, migrated holders to other HDFC cards after notices in Aug 2025, Sep 2025 and Feb 2026, and ended all features (1 Nov 2025 per the product page, 1 Dec 2025 per MITC v4.20). Every earn rule carries effective_to 2025-10-31, so the calculator treats the card as earning nothing today. The pages read do not state the card's earn rate on IndiGo bookings, so no IndiGo rule is recorded and IndiGo spend falls to the 1% base. No replacement card is named; the migration FAQ linked from the page (v.hdfcbank.com) refused automated access. Network is not stated in the documents read. The grocery cap rule source is MITC v2.3 (sources[3])."
+}

@@ -1,0 +1,619 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "hdfc-hog-diners-club",
+  "issuer": "hdfc",
+  "name": "HDFC Bank H.O.G Diners Club Credit Card",
+  "status": "closed_to_new",
+  "networks": [
+    "diners"
+  ],
+  "tier": "super_premium",
+  "cobrand_partner": "harley_davidson",
+  "upi_enabled": null,
+  "summary": "Harley Owners Group co-brand on Diners Club, no longer issued: 5 points per ₹150 (₹1 each on SmartBuy flights and hotels), 10X at Harley-Davidson dealers, unlimited airport lounge access worldwide and 6 golf games a quarter.",
+  "fees": {
+    "joining": {
+      "amount_inr": 10000,
+      "gst_extra": true
+    },
+    "annual": {
+      "amount_inr": 10000,
+      "gst_extra": true
+    },
+    "annual_waiver": {
+      "spend_inr": 500000,
+      "period": "card_year",
+      "note": "Spend in the card anniversary year. EMI principal, interest and wallet loads do not count (benefit terms)."
+    },
+    "forex_markup_pct": 2,
+    "interest_monthly_pct": null,
+    "interest_annual_pct": null,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 500
+    },
+    "late_payment": [
+      {
+        "due_from_inr": 0,
+        "due_to_inr": 100,
+        "fee_inr": 0
+      },
+      {
+        "due_from_inr": 101,
+        "due_to_inr": 500,
+        "fee_inr": 100
+      },
+      {
+        "due_from_inr": 501,
+        "due_to_inr": 1000,
+        "fee_inr": 500
+      },
+      {
+        "due_from_inr": 1001,
+        "due_to_inr": 5000,
+        "fee_inr": 600
+      },
+      {
+        "due_from_inr": 5001,
+        "due_to_inr": 10000,
+        "fee_inr": 750
+      },
+      {
+        "due_from_inr": 10001,
+        "due_to_inr": 25000,
+        "fee_inr": 900
+      },
+      {
+        "due_from_inr": 25001,
+        "due_to_inr": 50000,
+        "fee_inr": 1100
+      },
+      {
+        "due_from_inr": 50001,
+        "due_to_inr": null,
+        "fee_inr": 1300
+      }
+    ],
+    "reward_redemption_fee_inr": null,
+    "note": "The current MITC (v4.20, 26 Nov 2026) no longer names the H.O.G card. The fee schedule linked from the card’s own fees page is an older MITC (v2.5, 17 Mar 2025, sources[6]) that groups H.O.G with Diners Black: 1.99% a month interest and no redemption fee. Under the current MITC an unnamed card would fall in ‘all other variants’ (3.75% a month, ₹99 redemption fee). Because the two documents point different ways, interest and the redemption fee are left null. Cash advance fee (2.5%, minimum ₹500) and late fee slabs are the same in both. The 2% forex markup is from the product and fees pages. The fees page gives a ₹100 card reissue charge; the current MITC gives ₹199 for non-metal cards from 15 May 2026. Balance transfer 1% or ₹250, whichever is higher (fees page). The card’s reward terms mention a 1% markup on rupee transactions abroad; the current MITC sets it at 1.75% from 15 May 2026.",
+    "source": 1
+  },
+  "reward_currency": {
+    "type": "points",
+    "name": "Reward Points",
+    "default_value_inr": 1,
+    "default_value_basis": "Flight and hotel bookings on the SmartBuy portal (1 point = ₹1, points can cover at most 70% of the booking)",
+    "redemption_options": [
+      {
+        "route": "Flights and hotels via SmartBuy",
+        "value_inr": 1,
+        "note": "Points can pay for up to 70% of the booking; limit of 75,000 points per calendar month (card reward terms)."
+      },
+      {
+        "route": "Airline and hotel loyalty transfers",
+        "value_inr": null,
+        "note": "From 15 Jan 2024, 2 points convert to up to 1 loyalty point for Turkish Airlines Miles&Smiles, Accor and Avianca LifeMiles; other partners and ratios are not listed in the documents read."
+      },
+      {
+        "route": "H.O.G Diners Club rewards catalogue",
+        "value_inr": null,
+        "note": "Catalogue value per point not stated."
+      },
+      {
+        "route": "Statement credit (cashback)",
+        "value_inr": null,
+        "note": "Limit of 50,000 points per calendar month from 1 Feb 2023; value per point not stated."
+      }
+    ],
+    "expiry_months": 36,
+    "never_expires": false,
+    "note": "Points are valid 3 years from accrual (card reward terms). The MITC adds that all points lapse if the card is unused for more than 365 days."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "All eligible retail spend: 5 points per ₹150",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 5,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 75000,
+          "unit": "reward_units",
+          "period": "statement_cycle",
+          "beyond_cap": "no_reward",
+          "note": "The H.O.G reward terms state a 75,000-point ceiling per statement cycle from October 2023 (worded for Diners Black)."
+        }
+      ],
+      "min_transaction_inr": 150,
+      "conditions": [
+        "The rate is from the product page. The MITC applies ₹200 blocks to every card it does not list separately and does not name H.O.G; the ₹150 block is assumed from the stated rate and the card's Diners Black-style terms.",
+        "Weekend dining earns double (10 points per ₹150) at standalone restaurants, paid directly with the card, not through a wallet and not on EMI; the extra points are capped at 1,000 a day and post within 90 days after the month. The schema has no day-of-week field, so this is not a separate rule.",
+        "Points are reversed if the purchase is later converted to SmartEMI; EasyEMI earns nothing."
+      ],
+      "source": 0
+    },
+    {
+      "id": "harley_davidson",
+      "label": "Harley-Davidson merchandise and services at authorised dealers: 10X (50 points per ₹150)",
+      "match": {
+        "merchants": [
+          "harley_davidson"
+        ],
+        "detail": "Purchases of Harley-Davidson merchandise and services at authorised Harley-Davidson dealers."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 50,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "min_transaction_inr": 150,
+      "conditions": [
+        "The issuer states only '10X'; 50 points per ₹150 is derived as 10 × the 5-point base.",
+        "No cap or dealer list is given in the documents read."
+      ],
+      "source": 0
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance premiums: base rate, capped at 2,000 points a month",
+      "match": {
+        "categories": [
+          "insurance"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 5,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "The card’s reward terms still give an older 5,000-a-day cap, and MITC v2.5 grouped H.O.G with Diners Black for that cap. From 1 Jul 2025 the current MITC caps insurance at 5,000 a month for Diners Black and 2,000 a month for cards it does not name; H.O.G is no longer named, so 2,000 is used and may understate the cap."
+        }
+      ],
+      "min_transaction_inr": 150,
+      "source": 5
+    },
+    {
+      "id": "grocery",
+      "label": "Groceries: base rate, capped at 2,000 points a month",
+      "match": {
+        "categories": [
+          "groceries"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 5,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month, from 1 Jan 2023 (card reward terms)."
+        }
+      ],
+      "min_transaction_inr": 150,
+      "source": 2
+    },
+    {
+      "id": "utilities",
+      "label": "Utility bills: base rate, capped at 2,000 points a month",
+      "match": {
+        "categories": [
+          "utilities"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 5,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month, from 1 Sep 2024 (MITC)."
+        }
+      ],
+      "min_transaction_inr": 150,
+      "source": 5
+    },
+    {
+      "id": "telecom",
+      "label": "Telecom: base rate, capped at 2,000 points a month",
+      "match": {
+        "categories": [
+          "telecom"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 5,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month, separate from the utilities cap, from 1 Sep 2024 (MITC)."
+        }
+      ],
+      "min_transaction_inr": 150,
+      "source": 5
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Fuel",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    },
+    {
+      "label": "Wallet loads",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ]
+      },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": false,
+      "source": 2
+    },
+    {
+      "label": "EasyEMI transactions",
+      "match": {
+        "categories": [
+          "emi"
+        ]
+      },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": false,
+      "source": 2
+    },
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    },
+    {
+      "label": "Government transactions",
+      "match": {
+        "categories": [
+          "government"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps (CRED, Cheq, MobiKwik and similar)"
+        },
+        "detail": "Education fees paid directly to the school or college still earn."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 5
+    },
+    {
+      "label": "Online skill-based gaming",
+      "match": {
+        "categories": [
+          "gaming"
+        ],
+        "detail": "From 1 Jul 2025."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 5
+    },
+    {
+      "label": "Cash withdrawals",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ]
+      },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": null,
+      "source": 5
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "The card's reward terms still describe the older rule (fee from the second rent payment in a month); the MITC charges every rent transaction from 1 Aug 2024 and is followed.",
+      "source": 5
+    },
+    {
+      "label": "Fuel transactions above ₹15,000",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": 15000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 5
+    },
+    {
+      "label": "Utility payments above ₹50,000 in a calendar month",
+      "match": {
+        "categories": [
+          "utilities"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 50000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total utility spend once it crosses the threshold.",
+      "source": 5
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps (CRED, NoBroker, Cheq and similar)"
+        },
+        "detail": "No fee on payments made directly on the school/college website or POS, or on international education payments."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 5
+    },
+    {
+      "label": "Online skill-based gaming above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 5
+    },
+    {
+      "label": "Wallet loads above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "Loads to HDFC's own PayZapp wallet are exempt."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 5
+    },
+    {
+      "label": "Railway ticket purchases",
+      "match": {
+        "merchants": [
+          "irctc"
+        ],
+        "detail": "Railway ticket bookings."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 5
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": 400,
+    "max_txn_inr": null,
+    "cap_inr": 1000,
+    "cap_period": "statement_cycle",
+    "note": "Product and fees pages; no maximum transaction size is stated. GST on the surcharge is not refunded.",
+    "source": 1
+  },
+  "welcome_benefits": [
+    {
+      "benefit": "Annual Club Marriott, MakeMyTrip Black Gold, Amazon Prime and Forbes digital memberships, 3 months of Swiggy One and a ₹2,500 Harley-Davidson gift card",
+      "reward_units": null,
+      "value_inr": null,
+      "condition": "Spend ₹1.5 lakh within 90 days of issuance, or on payment of the joining fee. Codes are sent within 60 days and must be claimed within 60 days. EMI and wallet loads do not count toward the spend.",
+      "source": 3
+    }
+  ],
+  "milestones": [
+    {
+      "spend_inr": 80000,
+      "period": "month",
+      "benefit": "Choice of any two of: 1-month cult.fit Live membership, BookMyShow, Tata CLiQ or Ola vouchers, worth ₹500 (calendar month net spend)",
+      "reward_units": null,
+      "value_inr": null,
+      "source": 3
+    }
+  ],
+  "lounge_access": [
+    {
+      "type": "domestic_airport",
+      "visits": null,
+      "unlimited": true,
+      "period": null,
+      "program": "Diners Club participating lounges",
+      "spend_condition_inr": null,
+      "spend_condition_period": null,
+      "guest_visits": null,
+      "note": "Unlimited access for primary and add-on cardholders at 1,000+ lounges in India and abroad (product page). Guest terms not stated.",
+      "source": 0
+    },
+    {
+      "type": "international_airport",
+      "visits": null,
+      "unlimited": true,
+      "period": null,
+      "program": "Diners Club participating lounges",
+      "spend_condition_inr": null,
+      "spend_condition_period": null,
+      "guest_visits": null,
+      "note": "Unlimited access for primary and add-on cardholders (product page). Guest terms not stated.",
+      "source": 0
+    }
+  ],
+  "other_benefits": [
+    {
+      "type": "golf",
+      "description": "6 complimentary golf games a quarter at partner courses in India and abroad (international play needs a handicap certificate), with green-fee waivers.",
+      "source": 4
+    },
+    {
+      "type": "insurance",
+      "description": "Air accident death cover ₹2 crore, overseas emergency hospitalisation up to ₹50 lakh, baggage delay up to ₹55,000 (US$10 an hour for up to 8 hours) and credit liability cover of ₹9 lakh (product page).",
+      "source": 0
+    },
+    {
+      "type": "dining_program",
+      "description": "10% extra off at partner restaurants through Swiggy Dineout.",
+      "source": 0
+    },
+    {
+      "type": "concierge",
+      "description": "24x7 concierge.",
+      "source": 0
+    }
+  ],
+  "eligibility": {
+    "min_income_salaried_monthly_inr": 175000,
+    "min_itr_self_employed_annual_inr": 2100000,
+    "invite_only": false,
+    "note": "Published on the product page, though sourcing has stopped. Net monthly income above ₹1.75 lakh for salaried applicants aged 21 to 60; ITR above ₹21 lakh for self-employed applicants aged 21 to 65."
+  },
+  "sources": [
+    {
+      "url": "https://www.hdfc.bank.in/credit-cards/hog-diners-club-credit-card",
+      "title": "HDFC Bank H.O.G Diners Club Credit Card product page (sourcing stopped)",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/credit-cards/hog-diners-club-credit-card/fees-and-charges",
+      "title": "H.O.G Diners Club Credit Card fees and charges page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/hog-diners-club-credit-card/hog-reward-structure.pdf",
+      "title": "H.O.G Diners Club Credit Card reward points terms",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/hog-diners-club-credit-card/tnc-hog-benifit.pdf",
+      "title": "H.O.G Diners Club Credit Card benefits terms (welcome, monthly milestone, weekend dining, renewal waiver)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/hog-diners-club-credit-card/hdfc-diners-website-t-c-v2.pdf",
+      "title": "HDFC Diners golf programme terms and FAQ (linked from the H.O.G page)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+      "title": "HDFC Bank Key Fact Statement cum Most Important Terms & Conditions for Credit Cards, version 4.20 (updated 26 Nov 2026)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/hog-diners-club-credit-card/fees-and-charges/hog3.pdf",
+      "title": "HDFC Bank MITC version 2.5 (17 Mar 2025), linked as the H.O.G card’s detailed fees and charges",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "The product page says sourcing has stopped and existing holders keep their benefits; no successor is named. The card is not named in the current MITC (v4.20) but is named alongside Diners Black in the older MITC v2.5 that its fees page links; where the two differ the field is left null or the choice is explained (fees.note, insurance cap). The 75,000-point cycle ceiling and 3-year point validity appear in both the card terms and MITC v2.5. The page says 'up to 10X' via SmartBuy, but no HDFC offer page read names the H.O.G tier and the SmartBuy terms site refuses automated access, so no SmartBuy rules are recorded. The insurance policy PDF linked from the page covers 22 Jul 2023 to 21 Jul 2024 (US$250,000 air accident, US$62,500 medical) and differs from the page's current figures, which are used. No document read says whether the card can be linked to UPI, so upi_enabled is left null. The lower-tier sibling is recorded as hdfc-harley-davidson-diners-club. No community sources were checked for this card."
+}

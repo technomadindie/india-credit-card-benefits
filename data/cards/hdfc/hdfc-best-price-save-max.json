@@ -1,0 +1,548 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "hdfc-best-price-save-max",
+  "issuer": "hdfc",
+  "name": "Best Price Save Max HDFC Bank Credit Card",
+  "status": "closed_to_new",
+  "networks": [],
+  "tier": "entry",
+  "cobrand_partner": null,
+  "upi_enabled": false,
+  "summary": "Older business co-brand for Best Price (now Flipkart Wholesale) members, closed to new applicants: 2 reward points per ₹150, 4 on IRCTC, utilities and dining, 6 at Best Price, each point worth ₹0.30.",
+  "fees": {
+    "joining": {
+      "amount_inr": 1000,
+      "gst_extra": true,
+      "note": "First-year fee waived on spends of ₹30,000 or more within 90 days of card set-up (product page)."
+    },
+    "annual": {
+      "amount_inr": 1000,
+      "gst_extra": true
+    },
+    "annual_waiver": {
+      "spend_inr": 75000,
+      "period": "card_year",
+      "note": "Spend in the year before the renewal date (fees page and MITC v4.20). The MITC says cash-on-call, balance transfer and cash withdrawal do not count."
+    },
+    "forex_markup_pct": null,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 45,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 500
+    },
+    "late_payment": [
+      {
+        "due_from_inr": 0,
+        "due_to_inr": 100,
+        "fee_inr": 0
+      },
+      {
+        "due_from_inr": 101,
+        "due_to_inr": 500,
+        "fee_inr": 100
+      },
+      {
+        "due_from_inr": 501,
+        "due_to_inr": 1000,
+        "fee_inr": 500
+      },
+      {
+        "due_from_inr": 1001,
+        "due_to_inr": 5000,
+        "fee_inr": 600
+      },
+      {
+        "due_from_inr": 5001,
+        "due_to_inr": 10000,
+        "fee_inr": 750
+      },
+      {
+        "due_from_inr": 10001,
+        "due_to_inr": 25000,
+        "fee_inr": 900
+      },
+      {
+        "due_from_inr": 25001,
+        "due_to_inr": 50000,
+        "fee_inr": 1100
+      },
+      {
+        "due_from_inr": 50001,
+        "due_to_inr": null,
+        "fee_inr": 1300
+      }
+    ],
+    "reward_redemption_fee_inr": 99,
+    "note": "Fees from the product and fees pages. Interest is the MITC v4.20 'all other variants' rate; an older MITC (v1.68) linked from the card page gave 3.49% a month for Best Price cards, and the later document is followed. The forex markup could not be read: the MITC fee-table column for this row is a merged cell. Redemption fee is ₹99 + GST per catalogue request and ₹50 + GST per cashback redemption request (MITC). From 15 May 2026 a 1.75% markup applies to rupee transactions abroad or with overseas-registered merchants. Over-limit 2.5% (min ₹550), payment return 2% (min ₹450), reissue ₹199.",
+    "source": 0
+  },
+  "reward_currency": {
+    "type": "points",
+    "name": "Reward Points",
+    "default_value_inr": 0.3,
+    "default_value_basis": "Product page value of 1 Reward Point = ₹0.30",
+    "redemption_options": [
+      {
+        "route": "Value stated on the product page",
+        "value_inr": 0.3,
+        "note": "The page does not say which route this is. Cashback redemption against the statement needs a balance worth at least ₹500 (MITC table) and is capped at 50,000 points a calendar month."
+      }
+    ],
+    "expiry_months": 24,
+    "never_expires": false,
+    "note": "Points are valid 2 years from accrual and are nullified if the card is unused for 365 days (MITC). A Jan 2025 Flipkart Wholesale card FAQ said Best Price points would convert 1:1 to rupees for holders migrated to the Flipkart Wholesale card; that applied to the migration only."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "Other retail spends: 2 Reward Points per ₹150",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 15000,
+          "unit": "reward_units",
+          "period": "statement_cycle",
+          "beyond_cap": "no_reward",
+          "note": "MITC fair-usage ceiling for 'best price save max walmart' and others; it applies only to spend categories without their own fair-usage cap."
+        }
+      ],
+      "conditions": [
+        "The product page quotes earn per ₹150; the MITC's general rule is whole ₹200 blocks and does not list this card among the ₹150 exceptions. The card page is followed.",
+        "Government and tax payments earn: the MITC names Best Price Save Max among business cards excepted from the no-earn rule on government spends."
+      ],
+      "source": 0
+    },
+    {
+      "id": "irctc_dining",
+      "label": "IRCTC and dining: 4 Reward Points per ₹150",
+      "match": {
+        "categories": [
+          "dining"
+        ],
+        "merchants": [
+          "irctc"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 4,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "conditions": [
+        "Categories are identified by MCC."
+      ],
+      "source": 0
+    },
+    {
+      "id": "utilities",
+      "label": "Utility bills: 4 Reward Points per ₹150, capped at 2,000 points a month",
+      "match": {
+        "categories": [
+          "utilities"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 4,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "MITC cap on points from utility transactions, calendar month, from 1 Sep 2024."
+        }
+      ],
+      "conditions": [
+        "Categories are identified by MCC."
+      ],
+      "source": 0
+    },
+    {
+      "id": "telecom",
+      "label": "Telecom: base rate, capped at 2,000 Reward Points a month",
+      "match": {
+        "categories": [
+          "telecom"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month, from 1 Sep 2024 (MITC)."
+        }
+      ],
+      "source": 1
+    },
+    {
+      "id": "grocery",
+      "label": "Groceries: base rate, capped at 1,000 Reward Points a month",
+      "match": {
+        "categories": [
+          "groceries"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 1000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "MITC cap for cards outside the premium list, from 1 Jan 2023. Best Price purchases are categorised as Best Price spends, not grocery, on the card page."
+        }
+      ],
+      "source": 1
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance premiums: base rate, capped at 2,000 Reward Points a month",
+      "match": {
+        "categories": [
+          "insurance"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "From 1 Jul 2025 (MITC)."
+        }
+      ],
+      "source": 1
+    },
+    {
+      "id": "best_price",
+      "label": "Best Price (Flipkart Wholesale) spends: 6 Reward Points per ₹150",
+      "match": {
+        "merchants": [
+          "flipkart_wholesale"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 6,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "source": 0
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Wallet loads",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "EMI purchases (Easy EMI); points reversed on SmartEMI conversion",
+      "match": {
+        "categories": [
+          "emi"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Education payments",
+      "match": {
+        "categories": [
+          "education"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "The MITC names Best Price Save Max among cards on which education transactions earn nothing.",
+      "source": 1
+    },
+    {
+      "label": "Online skill-based gaming",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Cash withdrawals",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ]
+      },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": null,
+      "source": 1
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Fuel transactions above ₹30,000 (business cards)",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": 30000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Utility payments above ₹75,000 in a calendar month (business cards)",
+      "match": {
+        "categories": [
+          "utilities"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 75000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps (CRED, NoBroker, Cheq and similar)"
+        },
+        "detail": "No fee when paid directly on the school/college website or POS, or on international education payments."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Online skill-based gaming above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Wallet loads above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "PayZapp loads are exempt."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Railway ticket purchases",
+      "match": {
+        "merchants": [
+          "irctc"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": 400,
+    "max_txn_inr": 5000,
+    "cap_inr": 250,
+    "cap_period": "statement_cycle",
+    "note": "Read from the MITC v4.20 fee table, where the Best Price Save Max row shares a merged waiver cell (₹400 to ₹5,000, ₹250 per cycle) with neighbouring cards; the product page does not mention it. GST on the surcharge is not refunded.",
+    "source": 1
+  },
+  "milestones": [
+    {
+      "spend_inr": 150000,
+      "period": "quarter",
+      "benefit": "3,300 bonus Reward Points on spends of ₹1.5 lakh in a calendar quarter",
+      "reward_units": 3300,
+      "value_inr": null,
+      "source": 0
+    }
+  ],
+  "welcome_benefits": [
+    {
+      "benefit": "800 Reward Points for 4 or more purchases at Best Price within 90 days of card set-up",
+      "reward_units": 800,
+      "value_inr": null,
+      "condition": "Minimum cart value ₹150 each.",
+      "source": 0
+    }
+  ],
+  "other_benefits": [
+    {
+      "type": "insurance",
+      "description": "Air accident death cover of ₹50 lakh, emergency overseas hospitalisation up to ₹10 lakh, and flight delay and missed connecting flight cover up to ₹25,000 each for the primary cardholder.",
+      "source": 0
+    },
+    {
+      "type": "dining_program",
+      "description": "Up to 20% off restaurant bills paid through Dineout Pay.",
+      "source": 0
+    },
+    {
+      "type": "other",
+      "description": "SmartPay utility bill auto-pay offer of up to ₹1,800 cashback in the first year and e-vouchers worth up to ₹800 for adding 2 or more bills; access to the SmartBuy Business portal; EasyEMI offers on furniture, electronics and appliances for business buyers.",
+      "source": 0
+    },
+    {
+      "type": "travel",
+      "description": "Lounge access: the product page advertises up to 8 complimentary visits a calendar year to 700+ lounges worldwide, without naming a programme, a spend condition or a domestic/international split. The MITC lounge section does not mention this card, so it is not recorded as structured lounge access.",
+      "source": 0
+    }
+  ],
+  "eligibility": {
+    "min_income_salaried_monthly_inr": null,
+    "min_itr_self_employed_annual_inr": null,
+    "invite_only": null,
+    "note": "Not open for new applications; the bank publishes no current eligibility criteria."
+  },
+  "sources": [
+    {
+      "url": "https://www.hdfc.bank.in/business-credit-cards/best-price-save-max-credit-card",
+      "title": "Best Price Save Max HDFC Bank Credit Card product page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+      "title": "HDFC Bank Key Fact Statement cum Most Important Terms & Conditions for Credit Cards, version 4.20 (updated 26 Nov 2026)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/business-credit-cards/best-price-save-max-credit-card/fees-and-charges",
+      "title": "Best Price Save Max Credit Card fees and charges page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/business-credit-cards/best-price-save-max-credit-card/mitc-1-68.pdf",
+      "title": "HDFC Bank credit cards MITC, version 1.68 (older copy linked from the card page)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/flipkart-wholesale-credit-card/FAQ-flipkart-wholesale-card-03jan2025.pdf",
+      "title": "Flipkart Wholesale HDFC Bank Co-brand Credit Card FAQ (31 Jan 2025), Best Price migration answers",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "Status: the product page says sourcing has stopped and existing customers keep their benefits. A Jan 2025 Flipkart Wholesale FAQ said Best Price cardholders would be offered migration to the Flipkart Wholesale card, which is itself now being phased out; the Best Price pages do not mention migration, so closed_to_new is used and no successor is recorded. Best Price spends are matched with the flipkart_wholesale merchant id (Flipkart Wholesale runs the Best Price stores and app). No document read says whether fuel spends earn points (the MITC fuel no-earn list does not name this card), so fuel is not recorded as an exclusion. Network is not stated on any issuer page read, so networks is empty. The card-page 'MITC' link labelled pdfs/mitc.pdf actually serves a Pine Labs card FAQ and was not used. Where the old MITC v1.68 and v4.20 differ (interest), v4.20 (26 Nov 2026) is followed. Pages were fetched with curl after the site served WebFetch normally. Lounge access is described under other_benefits rather than lounge_access because no document names the programme or whether it is domestic or international."
+}

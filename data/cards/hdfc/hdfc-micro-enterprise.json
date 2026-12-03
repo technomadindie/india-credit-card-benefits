@@ -1,0 +1,206 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "hdfc-micro-enterprise",
+  "issuer": "hdfc",
+  "name": "HDFC Bank Micro Enterprise Business Credit Card",
+  "status": "active",
+  "networks": [],
+  "tier": "entry",
+  "cobrand_partner": null,
+  "upi_enabled": null,
+  "summary": "Low-interest business card for self-employed micro-enterprise owners: 2 CashPoints per ₹200 (worth ₹0.20 each, about 0.2%), double on fuel and bill payments once a cycle's spend reaches ₹10,000, and interest of 1.5% a month.",
+  "fees": {
+    "joining": {
+      "amount_inr": 0,
+      "gst_extra": null,
+      "note": "The product page's value chart says there is no joining fee."
+    },
+    "annual": {
+      "amount_inr": null,
+      "gst_extra": true,
+      "note": "Not stated on the product page. In the MITC fee table the Micro Enterprise row sits in a merged block that appears to carry a ₹500 fee, but the cell is shared with many cards and the product page names no renewal fee, so it is left unconfirmed."
+    },
+    "annual_waiver": {
+      "spend_inr": 100000,
+      "period": "card_year",
+      "note": "MITC fee table: ₹1 lakh a year. The MITC says cash-on-call, balance transfer and cash withdrawal do not count."
+    },
+    "forex_markup_pct": null,
+    "interest_monthly_pct": 1.5,
+    "interest_annual_pct": 18,
+    "cash_advance": null,
+    "late_payment": [
+      { "due_from_inr": 0, "due_to_inr": 100, "fee_inr": 0 },
+      { "due_from_inr": 101, "due_to_inr": 500, "fee_inr": 100 },
+      { "due_from_inr": 501, "due_to_inr": 1000, "fee_inr": 500 },
+      { "due_from_inr": 1001, "due_to_inr": 5000, "fee_inr": 600 },
+      { "due_from_inr": 5001, "due_to_inr": 10000, "fee_inr": 750 },
+      { "due_from_inr": 10001, "due_to_inr": 25000, "fee_inr": 900 },
+      { "due_from_inr": 25001, "due_to_inr": 50000, "fee_inr": 1100 },
+      { "due_from_inr": 50001, "due_to_inr": null, "fee_inr": 1300 }
+    ],
+    "reward_redemption_fee_inr": 50,
+    "note": "Interest of 1.5% a month (18% a year) is from both the product page and the MITC. Cash withdrawal is not allowed on this card, and the MITC says it gets no over-limit facility and no add-on cards. Late fees (before GST) follow the MITC slab table; the MITC's late-fee illustration for Biz cards, GIGA and Micro Enterprise uses the same ₹900 figure for a ₹25,000 balance. The ₹50 + GST fee is per cashback (statement credit) redemption request; catalogue redemptions cost ₹99 + GST per request. The interest-free period is 25 to 55 days. Payment return 2% (minimum ₹450), card reissue ₹199. From 15 May 2026 a 1.75% markup applies to rupee transactions abroad or with merchants registered overseas. No forex markup for this card was found.",
+    "source": 1
+  },
+  "reward_currency": {
+    "type": "points",
+    "name": "CashPoints",
+    "default_value_inr": 0.2,
+    "default_value_basis": "Cashback against the statement balance (1 CashPoint = ₹0.20, from 1 Nov 2025)",
+    "redemption_options": [
+      {
+        "route": "Cashback against statement balance",
+        "value_inr": 0.2,
+        "note": "₹50 + GST per redemption request. The MITC's minimum-redemption table puts this card in its ₹250 group."
+      },
+      {
+        "route": "Flights and hotels on SmartBuy",
+        "value_inr": null,
+        "note": "Up to 70% of the booking value can be paid with points (MITC); the rupee value per point by this route was not found."
+      },
+      {
+        "route": "Product and voucher catalogue",
+        "value_inr": null,
+        "note": "₹99 + GST per request; up to 70% of the value of selected products or vouchers can be paid with points."
+      }
+    ],
+    "expiry_months": 24,
+    "never_expires": false,
+    "note": "The MITC's general rule is that Reward Points and CashPoints are valid for 2 years from accrual; it names no exception for this card. Points can be redeemed for only 30 days after the card is closed, and cashback redemption is not allowed on closed cards."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "Other eligible spends: 2 CashPoints per ₹200",
+      "match": { "all_spend": true },
+      "rate": { "type": "per_spend", "units": 2, "per_inr": 200, "whole_blocks_only": true },
+      "caps": [
+        {
+          "amount": 5000,
+          "unit": "reward_units",
+          "period": "statement_cycle",
+          "beyond_cap": "no_reward",
+          "note": "The product page puts this cap on core earn; the MITC's fair-usage list makes 5,000 the most this card can earn in a statement cycle."
+        }
+      ],
+      "min_transaction_inr": 200,
+      "conditions": [
+        "Points accrue only on whole multiples of ₹200 (MITC).",
+        "Government-related transactions are not excluded on this card: the MITC lists Micro Enterprise among the cards that still earn on them. That presumably covers GST and income-tax payments, but no document names those portals for this card."
+      ],
+      "source": 0
+    },
+    {
+      "id": "fuel_bills_bonus",
+      "label": "Fuel and bill payments: 2X CashPoints (extra 2 per ₹200) once the billing cycle's spend reaches ₹10,000",
+      "match": {
+        "categories": ["fuel", "utilities", "telecom"],
+        "detail": "\"Bill payments\" is not defined further on the product page; utilities and telecom are assumed."
+      },
+      "rate": { "type": "per_spend", "units": 2, "per_inr": 200, "whole_blocks_only": true },
+      "includes_base": false,
+      "caps": [
+        {
+          "amount": 500,
+          "unit": "reward_units",
+          "period": "statement_cycle",
+          "beyond_cap": "base_rate",
+          "note": "500 CashPoints per billing cycle for the accelerated earn. The page does not say whether the 500 covers only the extra points or the whole doubled earn; it is applied here to the extra points."
+        }
+      ],
+      "min_transaction_inr": 200,
+      "conditions": [
+        "Applies only once total spend in the billing cycle reaches ₹10,000; the calculator cannot test that threshold.",
+        "Utility and telecom earnings are also each capped at 2,000 points a calendar month under the MITC's bank-wide caps, which this card is not exempted from."
+      ],
+      "source": 0,
+      "cap_unmodelled": true
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance premiums: base rate, capped at 2,000 CashPoints a month",
+      "match": { "categories": ["insurance"] },
+      "rate": { "type": "per_spend", "units": 2, "per_inr": 200, "whole_blocks_only": true },
+      "caps": [
+        { "amount": 2000, "unit": "reward_units", "period": "month", "beyond_cap": "no_reward", "note": "MITC bank-wide cap from 1 Jul 2025 for all cards other than the premium ones it names." }
+      ],
+      "min_transaction_inr": 200,
+      "source": 1
+    },
+    {
+      "id": "grocery",
+      "label": "Groceries: base rate, capped at 1,000 CashPoints a month",
+      "match": { "categories": ["groceries"] },
+      "rate": { "type": "per_spend", "units": 2, "per_inr": 200, "whole_blocks_only": true },
+      "caps": [
+        { "amount": 1000, "unit": "reward_units", "period": "month", "beyond_cap": "no_reward", "note": "MITC bank-wide grocery cap from 1 Jan 2023 for cards outside its 2,000-point list." }
+      ],
+      "min_transaction_inr": 200,
+      "source": 1
+    }
+  ],
+  "overall_earn_caps": [
+    { "amount": 5000, "unit": "reward_units", "period": "statement_cycle", "note": "MITC fair-usage limit for this card.", "source": 1 }
+  ],
+  "exclusions": [
+    { "label": "Rent payments", "match": { "categories": ["rent"] }, "counts_towards_fee_waiver": null, "counts_towards_milestones": null, "source": 0 },
+    { "label": "Wallet loads", "match": { "categories": ["wallet_load"] }, "counts_towards_fee_waiver": null, "counts_towards_milestones": null, "source": 0 },
+    { "label": "Education payments", "match": { "categories": ["education"] }, "counts_towards_fee_waiver": null, "counts_towards_milestones": null, "note": "The product page and the MITC both exclude education payments on this card, not only those made through apps.", "source": 0 },
+    { "label": "EMI transactions", "match": { "categories": ["emi"] }, "counts_towards_fee_waiver": null, "counts_towards_milestones": null, "source": 0 },
+    { "label": "Online skill-based gaming", "match": { "categories": ["gaming"], "detail": "From 1 Jul 2025, all HDFC cards." }, "counts_towards_fee_waiver": null, "counts_towards_milestones": null, "source": 1 }
+  ],
+  "spend_charges": [
+    { "label": "Rent payments", "match": { "categories": ["rent"] }, "fee_pct": 1, "fee_fixed_inr": null, "max_fee_inr": 4999, "threshold_inr": null, "threshold_basis": null, "fee_on": "full_amount", "gst_extra": true, "source": 1 },
+    { "label": "Fuel transactions above ₹30,000 (business-card threshold)", "match": { "categories": ["fuel"] }, "fee_pct": 1, "fee_fixed_inr": null, "max_fee_inr": 4999, "threshold_inr": 30000, "threshold_basis": "per_transaction", "fee_on": "full_amount", "gst_extra": true, "source": 1 },
+    { "label": "Utility payments above ₹75,000 in a calendar month (business-card threshold)", "match": { "categories": ["utilities"] }, "fee_pct": 1, "fee_fixed_inr": null, "max_fee_inr": 4999, "max_fee_basis": "per_month", "threshold_inr": 75000, "threshold_basis": "per_month", "fee_on": "full_amount", "gst_extra": true, "note": "Charged on the month's total utility spend once it crosses the threshold.", "source": 1 },
+    { "label": "Education fees paid through third-party apps", "match": { "categories": ["education"], "via": { "type": "partner_app", "name": "Third-party payment apps (CRED, NoBroker, Cheq and similar)" }, "detail": "No fee when paying directly on the school or college website or at its POS, or on international education payments." }, "fee_pct": 1, "fee_fixed_inr": null, "max_fee_inr": 4999, "threshold_inr": null, "threshold_basis": null, "fee_on": "full_amount", "gst_extra": true, "source": 1 },
+    { "label": "Online skill-based gaming above ₹10,000 in a calendar month", "match": { "categories": ["gaming"] }, "fee_pct": 1, "fee_fixed_inr": null, "max_fee_inr": 4999, "max_fee_basis": "per_month", "threshold_inr": 10000, "threshold_basis": "per_month", "fee_on": "full_amount", "gst_extra": true, "source": 1 },
+    { "label": "Wallet loads above ₹10,000 in a calendar month", "match": { "categories": ["wallet_load"], "detail": "Loads to PayZapp are exempt." }, "fee_pct": 1, "fee_fixed_inr": null, "max_fee_inr": 4999, "max_fee_basis": "per_month", "threshold_inr": 10000, "threshold_basis": "per_month", "fee_on": "full_amount", "gst_extra": true, "source": 1 },
+    { "label": "Railway ticket purchases", "match": { "merchants": ["irctc"], "detail": "Railway ticket bookings." }, "fee_pct": 1, "fee_fixed_inr": null, "max_fee_inr": null, "threshold_inr": null, "threshold_basis": null, "fee_on": "full_amount", "gst_extra": true, "source": 1 }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": 400,
+    "max_txn_inr": 5000,
+    "cap_inr": 250,
+    "cap_period": "statement_cycle",
+    "note": "The product page gives a 1% waiver; the limits come from the merged MITC fee-table cell that covers the BizGrow, BizFirst, Micro Enterprise and GIGA rows. GST on the surcharge is not refunded.",
+    "source": 1
+  },
+  "welcome_benefits": [
+    {
+      "benefit": "₹250 gift voucher",
+      "reward_units": null,
+      "value_inr": 250,
+      "condition": "First transaction within 37 days of card issue.",
+      "source": 0
+    }
+  ],
+  "other_benefits": [
+    { "type": "insurance", "description": "The product page offers optional business insurance; no premium or cover figures are given for this card.", "source": 0 },
+    { "type": "other", "description": "Interest of 1.5% a month (18% a year), against 3.75% a month on most HDFC cards, and up to 55 days interest-free.", "source": 0 }
+  ],
+  "eligibility": {
+    "min_income_salaried_monthly_inr": null,
+    "min_itr_self_employed_annual_inr": 600000,
+    "invite_only": false,
+    "note": "Self-employed Indian citizens aged 21 to 65 with annual ITR above ₹6 lakh. Applicants submit an ITR, GST returns or an Udyam registration number. The card is issued to the individual, not to a company."
+  },
+  "sources": [
+    {
+      "url": "https://www.hdfc.bank.in/business-credit-cards/micro-enterprise-credit-card",
+      "title": "Micro Enterprise Business Credit Card product page, with value chart and FAQ",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+      "title": "HDFC Bank Key Fact Statement cum Most Important Terms & Conditions for Credit Cards (updated 26 Nov 2026)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "The product page links no card-specific T&C, fee page or change notice (its fees-and-charges URL returns 404), so this file rests on the product page and the MITC. The card network is not named in either document, so networks is left empty and UPI support is unknown. Fees are not fully confirmed: the page says no joining fee, and the MITC gives a ₹1 lakh waiver threshold, which implies a renewal fee, but the fee cell is merged with other cards. The fuel/bill-payment 2X rule is modelled as an extra 2 points per ₹200 capped at 500 a cycle; the page does not say whether the 500 cap covers the whole doubled earn, and the ₹10,000 cycle threshold cannot be modelled. No lounge access, milestone or renewal benefit was found, and those fields are omitted rather than recorded as none."
+}

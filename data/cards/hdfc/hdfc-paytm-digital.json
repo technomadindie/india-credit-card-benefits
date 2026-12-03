@@ -1,0 +1,470 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "hdfc-paytm-digital",
+  "issuer": "hdfc",
+  "name": "Paytm HDFC Bank Digital Credit Card",
+  "status": "active",
+  "networks": [],
+  "tier": "entry",
+  "cobrand_partner": "paytm",
+  "upi_enabled": null,
+  "summary": "Low-fee digital Paytm card paying CashPoints worth ₹1: 2% on Paytm Scan & Pay at select merchants and on Swiggy and Uber, 1% elsewhere including Paytm, each capped monthly. No cash withdrawals.",
+  "fees": {
+    "joining": {
+      "amount_inr": 149,
+      "gst_extra": true,
+      "note": "First-year fee waived on ₹1,000 of non-EMI spends within the first 40 days."
+    },
+    "annual": {
+      "amount_inr": 149,
+      "gst_extra": true
+    },
+    "annual_waiver": {
+      "spend_inr": 25000,
+      "period": "card_year",
+      "note": "Non-EMI spends in the 12 months before renewal. Cash on call, balance transfer and cash withdrawal do not count (MITC)."
+    },
+    "forex_markup_pct": null,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 45,
+    "cash_advance": null,
+    "late_payment": [
+      {
+        "due_from_inr": 0,
+        "due_to_inr": 100,
+        "fee_inr": 0
+      },
+      {
+        "due_from_inr": 101,
+        "due_to_inr": 500,
+        "fee_inr": 100
+      },
+      {
+        "due_from_inr": 501,
+        "due_to_inr": 1000,
+        "fee_inr": 500
+      },
+      {
+        "due_from_inr": 1001,
+        "due_to_inr": 5000,
+        "fee_inr": 600
+      },
+      {
+        "due_from_inr": 5001,
+        "due_to_inr": 10000,
+        "fee_inr": 750
+      },
+      {
+        "due_from_inr": 10001,
+        "due_to_inr": 25000,
+        "fee_inr": 900
+      },
+      {
+        "due_from_inr": 25001,
+        "due_to_inr": 50000,
+        "fee_inr": 1100
+      },
+      {
+        "due_from_inr": 50001,
+        "due_to_inr": null,
+        "fee_inr": 1300
+      }
+    ],
+    "reward_redemption_fee_inr": 50,
+    "note": "Fees and waivers are from the product page and agree with the MITC fee table (₹1,000 within 40 days; the FAQ says 30 days). Cash withdrawal is not allowed on this card and no over-limit facility is offered (MITC). Forex markup is not stated on the product page or FAQ and the MITC cell for this card could not be read, so it is left null; from 15 May 2026 the MITC sets 1.75% on rupee transactions made abroad or with overseas-registered merchants. Interest is the MITC rate for all other variants (3.75% a month); the older FAQ gives a different figure. The ₹50 redemption fee is the MITC cashback-request fee; catalogue redemption costs ₹99 + GST.",
+    "source": 0
+  },
+  "reward_currency": {
+    "type": "points",
+    "name": "CashPoints",
+    "default_value_inr": 1,
+    "default_value_basis": "Statement credit (1 CashPoint = ₹1; minimum 500, at most 3,000 a calendar month)",
+    "redemption_options": [
+      {
+        "route": "Statement credit (cashback)",
+        "value_inr": 1,
+        "note": "On request, minimum 500 CashPoints; cashback redemption capped at 3,000 points a calendar month for Paytm cards (MITC). The 2022 CashPoints terms say no fee; the later MITC charges ₹50 + GST per cashback request for cards not on its exemption list."
+      },
+      {
+        "route": "Flights and hotels via SmartBuy",
+        "value_inr": 0.3,
+        "note": "Points can cover at most 50% of the booking; 50,000 points a month."
+      },
+      {
+        "route": "Airmiles",
+        "value_inr": 0.3
+      },
+      {
+        "route": "Rewards catalogue",
+        "value_inr": 0.3,
+        "note": "₹99 + GST per request; points can cover up to 70% of select products/vouchers."
+      }
+    ],
+    "expiry_months": 24,
+    "never_expires": false,
+    "note": "Cashback accrues as CashPoints for each calendar month and is posted in the first week of the next month (from 1 Apr 2023); it can be redeemed after the statement is generated."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "All other eligible spends, including Paytm: 1% as CashPoints",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 1
+      },
+      "caps": [
+        {
+          "amount": 500,
+          "unit": "inr",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month."
+        }
+      ],
+      "source": 0
+    },
+    {
+      "id": "paytm_scan_pay",
+      "label": "Scan & Pay in the Paytm app at select merchants: 2% as CashPoints",
+      "match": {
+        "all_spend": true,
+        "modes": [
+          "upi"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Paytm app (Scan & Pay, select merchants)"
+        },
+        "detail": "Only merchants on the bank's list of Paytm merchant/terminal IDs."
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 2
+      },
+      "caps": [
+        {
+          "amount": 250,
+          "unit": "inr",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month."
+        }
+      ],
+      "source": 0
+    },
+    {
+      "id": "swiggy_uber",
+      "label": "Swiggy and Uber: 2% as CashPoints",
+      "match": {
+        "merchants": [
+          "swiggy",
+          "uber"
+        ]
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 2
+      },
+      "caps": [
+        {
+          "amount": 250,
+          "unit": "inr",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month."
+        }
+      ],
+      "source": 0
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Wallet loads",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 0
+    },
+    {
+      "label": "Fuel",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 0
+    },
+    {
+      "label": "EMI transactions",
+      "match": {
+        "categories": [
+          "emi"
+        ]
+      },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": null,
+      "source": 0,
+      "note": "Fee-waiver spend thresholds count non-EMI spends only."
+    },
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 0
+    },
+    {
+      "label": "Government payments",
+      "match": {
+        "categories": [
+          "government"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 0
+    },
+    {
+      "label": "Education fees",
+      "match": {
+        "categories": [
+          "education"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2,
+      "note": "The FAQ excludes education spends from the base cashback; the product page does not mention them. Education payments through third-party apps earn nothing on any HDFC card (MITC)."
+    },
+    {
+      "label": "Online skill-based gaming",
+      "match": {
+        "categories": [
+          "gaming"
+        ],
+        "detail": "From 1 Jul 2025, all HDFC cards (MITC)."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 3
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 3
+    },
+    {
+      "label": "Fuel transactions above ₹15,000",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": 15000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 3
+    },
+    {
+      "label": "Utility payments above ₹50,000 in a calendar month",
+      "match": {
+        "categories": [
+          "utilities"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 50000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total utility spend once it crosses the threshold; the ₹4,999 cap is per calendar month.",
+      "source": 3
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps (CRED, NoBroker, Cheq and similar)"
+        },
+        "detail": "No fee on payments made directly on the school/college website or POS, or on international education payments."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 3
+    },
+    {
+      "label": "Online skill-based gaming above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total gaming spend once it crosses the threshold; the ₹4,999 cap is per calendar month.",
+      "source": 3
+    },
+    {
+      "label": "Wallet loads above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "Loads to HDFC's own PayZapp wallet are exempt."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total wallet-load spend once it crosses the threshold; the ₹4,999 cap is per calendar month.",
+      "source": 3
+    },
+    {
+      "label": "Railway ticket purchases",
+      "match": {
+        "merchants": [
+          "irctc"
+        ],
+        "detail": "Railway ticket bookings."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 3
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": 400,
+    "max_txn_inr": 5000,
+    "cap_inr": 250,
+    "cap_period": "statement_cycle",
+    "note": "Limits from the MITC fee table; the product page only says 1%.",
+    "source": 3
+  },
+  "milestones": [],
+  "welcome_benefits": [
+    {
+      "benefit": "Cashback up to ₹150 on the first 2 transactions",
+      "reward_units": null,
+      "value_inr": 150,
+      "condition": "Each transaction at least ₹250.",
+      "source": 0
+    }
+  ],
+  "lounge_access": [],
+  "other_benefits": [
+    {
+      "type": "other",
+      "description": "SmartEMI is not available on this card; no-cost and low-cost merchant EMI are.",
+      "source": 0
+    },
+    {
+      "type": "other",
+      "description": "Zero liability for fraudulent transactions after a lost card is reported.",
+      "source": 0
+    }
+  ],
+  "eligibility": {
+    "min_income_salaried_monthly_inr": 25000,
+    "min_itr_self_employed_annual_inr": 600000,
+    "invite_only": false,
+    "note": "Indian nationals; salaried 21–60, self-employed 21–65."
+  },
+  "sources": [
+    {
+      "url": "https://www.hdfc.bank.in/credit-cards/paytm-digital-credit-card",
+      "title": "Paytm HDFC Bank Digital Credit Card product page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/business-credit-cards/paytm-hdfc-bank-business-credit-card",
+      "title": "Paytm HDFC Bank Credit Cards: revised features and fees effective 1 Apr 2023 (bank notice page)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/paytm-credit-card/pdfs/frequently-asked-questions.pdf",
+      "title": "FAQs for Paytm HDFC Bank credit cards (all variants; undated)",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+      "title": "HDFC Bank Key Fact Statement cum Most Important Terms & Conditions for Credit Cards (updated 26 Nov 2026)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/paytm-select-credit-card/first.pdf",
+      "title": "Paytm product feature change T&Cs and FAQs: CashPoints (2022)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/paytm-digital-credit-card/mids-tids.pdf",
+      "title": "Paytm merchant/terminal IDs eligible for Paytm cashback",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "Status: the Paytm HDFC Bank Digital Credit Card product page still carries an apply button and no closure notice, so the card is recorded as active, but it does not appear in the bank's credit card catalogue page and could not be confirmed as open to new applicants. Network is not stated on the product page, FAQ or MITC, so networks is left empty and UPI linking is unconfirmed; the Scan & Pay rule is modelled as UPI through the Paytm app. Paytm cashback is recognised by the Paytm merchant/terminal IDs the bank lists, so the split between the Paytm rules is approximate. Where documents disagree, the most recently dated is followed (MITC 26 Nov 2026 for charges; the 1 Apr 2023 notice and the product page for earning). Applications are taken through the Paytm app. A DesiDime search found no recent thread about this card with usable cardholder reports (CardExpert was not checked), so community_notes is omitted."
+}

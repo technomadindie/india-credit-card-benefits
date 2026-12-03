@@ -1,0 +1,481 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "hdfc-business-regalia",
+  "issuer": "hdfc",
+  "name": "HDFC Bank Business Regalia Credit Card",
+  "status": "closed_to_new",
+  "networks": [],
+  "tier": "premium",
+  "cobrand_partner": null,
+  "upi_enabled": null,
+  "summary": "Older business rewards card, no longer issued, earning 4 Reward Points per ₹200 (about 1% when points go to SmartBuy flights and hotels) with milestone bonuses at ₹5 lakh and ₹8 lakh a year and spend-based domestic lounge vouchers.",
+  "fees": {
+    "joining": {
+      "amount_inr": 2500,
+      "gst_extra": true
+    },
+    "annual": {
+      "amount_inr": 2500,
+      "gst_extra": true
+    },
+    "annual_waiver": {
+      "spend_inr": 300000,
+      "period": "card_year",
+      "note": "The MITC gives ₹3 lakh a year for the Regalia group that includes Business Regalia; the fees page FAQ words it as a calendar year. Cash-on-call, balance transfer and cash withdrawal do not count."
+    },
+    "forex_markup_pct": 3.5,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 45,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 500
+    },
+    "late_payment": [
+      { "due_from_inr": 0, "due_to_inr": 100, "fee_inr": 0 },
+      { "due_from_inr": 101, "due_to_inr": 500, "fee_inr": 100 },
+      { "due_from_inr": 501, "due_to_inr": 1000, "fee_inr": 500 },
+      { "due_from_inr": 1001, "due_to_inr": 5000, "fee_inr": 600 },
+      { "due_from_inr": 5001, "due_to_inr": 10000, "fee_inr": 750 },
+      { "due_from_inr": 10001, "due_to_inr": 25000, "fee_inr": 900 },
+      { "due_from_inr": 25001, "due_to_inr": 50000, "fee_inr": 1100 },
+      { "due_from_inr": 50001, "due_to_inr": null, "fee_inr": 1300 }
+    ],
+    "reward_redemption_fee_inr": 99,
+    "note": "Fee, waiver and interest from the MITC v4.20 (26 Nov 2026); the fee also appears on the product and fees pages. The 3.5% forex markup is from the product page and fees page FAQ. From 15 May 2026 a 1.75% markup applies to rupee transactions abroad or with overseas-registered merchants in India. Catalogue redemptions cost ₹99 + GST per request and cashback redemptions ₹50 + GST. Over-limit 2.5% (minimum ₹550), payment return 2% (minimum ₹450), card reissue ₹199, add-on cards free.",
+    "source": 2
+  },
+  "reward_currency": {
+    "type": "points",
+    "name": "Reward Points",
+    "default_value_inr": 0.5,
+    "default_value_basis": "Flight and hotel bookings on SmartBuy (1 point = ₹0.50; points can pay for at most half the booking)",
+    "redemption_options": [
+      {
+        "route": "Flights and hotels via SmartBuy",
+        "value_inr": 0.5,
+        "note": "The MITC limits points to 50% of the booking value for cards outside its premium list (the older reward T&C said 70%), and to 50,000 points per calendar month."
+      },
+      {
+        "route": "Airmiles conversion",
+        "value_inr": null,
+        "note": "Up to 0.5 airmile per point; rupee value depends on the programme."
+      },
+      {
+        "route": "Products and vouchers via NetBanking or SmartBuy",
+        "value_inr": 0.35,
+        "value_is_max": true,
+        "note": "Points can pay for up to 70% of select products and vouchers; ₹99 + GST per request."
+      },
+      {
+        "route": "Statement credit (cashback)",
+        "value_inr": 0.15,
+        "note": "₹0.15 per point from 1 Nov 2025 (MITC and product page). Minimum ₹500 redemption per the MITC table; at most 50,000 points a calendar month."
+      }
+    ],
+    "expiry_months": 24,
+    "never_expires": false,
+    "note": "All points lapse if the card is unused for more than 365 days. On a closed card, points can be redeemed for 30 days and only for products or vouchers. From 1 Feb 2026 redemptions are limited to five a calendar month (stated on other HDFC business card pages; not confirmed for this card)."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "Retail spends: 4 Reward Points per ₹200",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 4,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 50000,
+          "unit": "reward_units",
+          "period": "statement_cycle",
+          "beyond_cap": "no_reward",
+          "note": "Fair-usage ceiling per statement cycle."
+        }
+      ],
+      "min_transaction_inr": 200,
+      "conditions": [
+        "From 15 May 2026 points accrue per ₹200 instead of per ₹150; residual amounts below a full ₹200 earn nothing.",
+        "Insurance and utility payments earn at this rate within their own monthly caps.",
+        "Government and tax payments still earn on this card: the MITC lists Business Regalia among the cards exempt from the government-spend exclusion.",
+        "Points are reversed if a purchase is converted to SmartEMI."
+      ],
+      "effective_from": "2026-05-15",
+      "source": 3
+    },
+    {
+      "id": "upi",
+      "label": "UPI payments (RuPay variant): base rate, capped at 500 points a month",
+      "match": {
+        "all_spend": true,
+        "modes": ["upi"]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 4,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 500,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month."
+        }
+      ],
+      "conditions": [
+        "Applies only if the card was issued on RuPay; the documents read do not say which networks this card was issued on."
+      ],
+      "source": 0
+    },
+    {
+      "id": "grocery",
+      "label": "Groceries: base rate, capped at 2,000 points a month",
+      "match": {
+        "categories": ["groceries"],
+        "modes": ["online", "offline", "international"]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 4,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        { "amount": 2000, "unit": "reward_units", "period": "month", "beyond_cap": "no_reward", "note": "Calendar month." }
+      ],
+      "source": 2
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance premiums: base rate, capped at 2,000 points a month",
+      "match": {
+        "categories": ["insurance"],
+        "modes": ["online", "offline", "international"]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 4,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month, from 1 Jul 2025 per the MITC; the older reward T&C gave 2,000 a day."
+        }
+      ],
+      "source": 2
+    },
+    {
+      "id": "utilities",
+      "label": "Utility bills: base rate, capped at 2,000 points a month",
+      "match": {
+        "categories": ["utilities"],
+        "modes": ["online", "offline", "international"]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 4,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        { "amount": 2000, "unit": "reward_units", "period": "month", "beyond_cap": "no_reward", "note": "Calendar month, from 1 Sep 2024." }
+      ],
+      "source": 2
+    },
+    {
+      "id": "telecom",
+      "label": "Telecom: base rate, capped at 2,000 points a month",
+      "match": {
+        "categories": ["telecom"],
+        "modes": ["online", "offline", "international"]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 4,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        { "amount": 2000, "unit": "reward_units", "period": "month", "beyond_cap": "no_reward", "note": "Calendar month, from 1 Sep 2024." }
+      ],
+      "source": 2
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Fuel",
+      "match": { "categories": ["fuel"] },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 4
+    },
+    {
+      "label": "Wallet loads",
+      "match": { "categories": ["wallet_load"] },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 4
+    },
+    {
+      "label": "EMI purchases (EasyEMI)",
+      "match": { "categories": ["emi"] },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 4
+    },
+    {
+      "label": "Rent and property management payments",
+      "match": { "categories": ["rent", "real_estate"], "detail": "Rent, maintenance, packers and movers and similar property services." },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 4
+    },
+    {
+      "label": "Education payments",
+      "match": { "categories": ["education"] },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "The MITC lists Business Regalia among the cards on which education transactions earn nothing.",
+      "source": 2
+    },
+    {
+      "label": "Online skill-based gaming",
+      "match": { "categories": ["gaming"] },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "effective_from": "2025-07-01",
+      "source": 2
+    },
+    {
+      "label": "Cash withdrawals",
+      "match": { "categories": ["cash_withdrawal"] },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": null,
+      "source": 2
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent payments",
+      "match": { "categories": ["rent"] },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Fuel transactions above ₹30,000 (business cards)",
+      "match": { "categories": ["fuel"] },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": 30000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Utility payments above ₹75,000 in a calendar month (business cards)",
+      "match": { "categories": ["utilities"] },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 75000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total utility spend once it crosses the threshold.",
+      "source": 2
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": ["education"],
+        "via": { "type": "partner_app", "name": "Third-party payment apps (CRED, NoBroker, Cheq and similar)" },
+        "detail": "No fee on payments made directly on the school or college website or POS, or on international education payments."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Online skill-based gaming above ₹10,000 in a calendar month",
+      "match": { "categories": ["gaming"] },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Wallet loads above ₹10,000 in a calendar month",
+      "match": { "categories": ["wallet_load"], "detail": "Loads to HDFC's own PayZapp wallet are exempt." },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Railway ticket purchases",
+      "match": { "merchants": ["irctc"], "detail": "Railway ticket bookings." },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": 400,
+    "max_txn_inr": 5000,
+    "cap_inr": 500,
+    "cap_period": "statement_cycle",
+    "note": "From the MITC row grouping Regalia, Regalia Activ and Business Regalia. GST on the surcharge is not refunded.",
+    "source": 2
+  },
+  "milestones": [
+    {
+      "spend_inr": 500000,
+      "period": "card_year",
+      "benefit": "10,000 bonus Reward Points",
+      "reward_units": 10000,
+      "value_inr": null,
+      "source": 4
+    },
+    {
+      "spend_inr": 800000,
+      "period": "card_year",
+      "benefit": "A further 5,000 bonus Reward Points (15,000 in all)",
+      "reward_units": 5000,
+      "value_inr": null,
+      "source": 4
+    }
+  ],
+  "lounge_access": [
+    {
+      "type": "domestic_airport",
+      "visits": 2,
+      "unlimited": false,
+      "period": "quarter",
+      "program": "Lounge vouchers sent by SMS/email",
+      "spend_condition_inr": 100000,
+      "spend_condition_period": "quarter",
+      "guest_visits": null,
+      "note": "Spend ₹1 lakh in a calendar quarter to get 2 visits in the next quarter. Since 5 Jan 2026 access is only by a claimed voucher, not by swiping the card. Net spends by posting date count; EMI purchases count only as the monthly principal is billed. The product page FAQ still mentions 12 domestic visits, which predates the April 2025 change.",
+      "source": 6
+    },
+    {
+      "type": "international_airport",
+      "visits": 6,
+      "unlimited": false,
+      "period": "calendar_year",
+      "program": "Priority Pass",
+      "spend_condition_inr": null,
+      "spend_condition_period": null,
+      "guest_visits": null,
+      "note": "Six visits a calendar year outside India, shared between the primary and add-on Priority Pass holders. Priority Pass is issued on request after at least 4 retail transactions. Visits beyond six, guest visits, and any Priority Pass use in India cost US$27 + GST each.",
+      "source": 0
+    }
+  ],
+  "other_benefits": [
+    {
+      "type": "dining_program",
+      "description": "Extra 10% off dining bills at partner restaurants when paying through Swiggy Dineout.",
+      "source": 0
+    },
+    {
+      "type": "other",
+      "description": "Up to 50 days interest-free credit on vendor, supplier and GST payments; zero liability on fraudulent use after a lost card is reported.",
+      "source": 0
+    },
+    {
+      "type": "insurance",
+      "description": "Air accident, overseas hospitalisation, flight delay and missed connection covers were withdrawn from 1 Apr 2025.",
+      "source": 5
+    }
+  ],
+  "eligibility": null,
+  "sources": [
+    {
+      "url": "https://www.hdfc.bank.in/business-credit-cards/business-regalia-credit-card",
+      "title": "Business Regalia Credit Card product page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/business-credit-cards/business-regalia-credit-card/fees-and-charges",
+      "title": "Business Regalia Credit Card fees and charges page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+      "title": "HDFC Bank Key Fact Statement cum Most Important Terms & Conditions for Credit Cards (updated 26 Nov 2026)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/generic-mailer-tnc.pdf",
+      "title": "Updates on your credit card rewards, fees and charges from 15 May 2026",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/business-credit-cards/business-regelia-credit-card/pdf/tnc.pdf",
+      "title": "Business Regalia Reward Points programme and annual spends benefit terms",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/business-credit-cards/business-regelia-credit-card/pdf/calendar-quarter.pdf",
+      "title": "Business Regalia feature changes from 1 Apr 2025 (lounge and insurance)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/business-credit-cards/business-regelia-credit-card/pdf/complimentary-domestic-lounge-visit.pdf",
+      "title": "Business Regalia domestic lounge access by voucher from 5 Jan 2026",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "The bank has stopped issuing this card; existing holders keep the benefits. Where documents disagree the most recent is followed: the 15 May 2026 notice moves earning to ₹200 blocks (the product page agrees; older FAQ text still says ₹150); the MITC v4.20 sets the insurance cap at 2,000 points a month, statement-credit value at ₹0.15, travel redemption at 50% of the booking, and keeps government payments earning on this card, where the older reward T&C excluded them. The ₹2,500 fee and ₹3 lakh waiver sit in a merged MITC row with Regalia and Regalia Activ, and the fee matches the product and fees pages. No document applies SmartBuy accelerated rates to this card, so none are recorded. The card network(s) and eligibility criteria were not stated in any document read. The fee schedule linked from the product page is an older MITC (v2.3, Nov 2024) and was not used. Welcome and renewal benefits were not found and are omitted."
+}

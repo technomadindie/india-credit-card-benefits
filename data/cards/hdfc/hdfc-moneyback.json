@@ -1,0 +1,588 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "hdfc-moneyback",
+  "issuer": "hdfc",
+  "name": "HDFC Bank MoneyBack Credit Card",
+  "status": "closed_to_new",
+  "networks": [],
+  "tier": "entry",
+  "cobrand_partner": null,
+  "upi_enabled": null,
+  "summary": "Legacy entry card no longer issued: 2 reward points per ₹200, doubled on online spends (bonus capped at 500 a cycle), points worth ₹0.15 as statement credit, and a ₹500 voucher for ₹50,000 of quarterly spend.",
+  "fees": {
+    "joining": {
+      "amount_inr": 500,
+      "gst_extra": true
+    },
+    "annual": {
+      "amount_inr": 500,
+      "gst_extra": true
+    },
+    "annual_waiver": {
+      "spend_inr": 50000,
+      "period": "card_year",
+      "note": "Product page and MITC fee table agree on ₹50,000 a year. The MITC excludes cash-on-call, balance transfer and cash withdrawal; other exclusions are not stated."
+    },
+    "forex_markup_pct": 3.5,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 45,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 500
+    },
+    "late_payment": [
+      {
+        "due_from_inr": 0,
+        "due_to_inr": 100,
+        "fee_inr": 0
+      },
+      {
+        "due_from_inr": 101,
+        "due_to_inr": 500,
+        "fee_inr": 100
+      },
+      {
+        "due_from_inr": 501,
+        "due_to_inr": 1000,
+        "fee_inr": 500
+      },
+      {
+        "due_from_inr": 1001,
+        "due_to_inr": 5000,
+        "fee_inr": 600
+      },
+      {
+        "due_from_inr": 5001,
+        "due_to_inr": 10000,
+        "fee_inr": 750
+      },
+      {
+        "due_from_inr": 10001,
+        "due_to_inr": 25000,
+        "fee_inr": 900
+      },
+      {
+        "due_from_inr": 25001,
+        "due_to_inr": 50000,
+        "fee_inr": 1100
+      },
+      {
+        "due_from_inr": 50001,
+        "due_to_inr": null,
+        "fee_inr": 1300
+      }
+    ],
+    "reward_redemption_fee_inr": 50,
+    "note": "The 3.5% forex markup is read from a merged cell in the MITC fee table that covers this card's row. ₹50 + GST per statement-credit redemption and ₹99 + GST per catalogue request (MITC). From 15 May 2026 a 1.75% markup applies to rupee transactions abroad or with overseas-registered merchants in India. Over-limit 2.5% (min ₹550), payment return 2% (min ₹450), card reissue ₹199.",
+    "source": 2
+  },
+  "reward_currency": {
+    "type": "points",
+    "name": "Reward Points",
+    "default_value_inr": 0.15,
+    "default_value_basis": "Statement credit (1 point = ₹0.15 per the product page and the MITC from 1 Nov 2025; minimum balance worth ₹500 per the MITC; ₹50 + GST per request)",
+    "redemption_options": [
+      {
+        "route": "Statement credit (cashback)",
+        "value_inr": 0.15,
+        "note": "MITC v4.20 sets the minimum at ₹500 worth of points (about 3,334 points); the product page says 2,500 points. The later MITC is followed. The product page caps statement-credit redemption at 3,000 points a calendar month; the MITC gives 50,000 for cards other than Millennia, Bharat, PharmEasy and Paytm. A product page FAQ still says 100 points = ₹20."
+      },
+      {
+        "route": "Flights and hotels via SmartBuy",
+        "value_inr": 0.2,
+        "note": "Points can cover at most 50% of the booking; at most 50,000 points a calendar month."
+      },
+      {
+        "route": "Rewards catalogue",
+        "value_inr": 0.25,
+        "value_is_max": true,
+        "note": "Up to 70% of select products/vouchers; ₹99 + GST per request."
+      },
+      {
+        "route": "Airmiles",
+        "value_inr": null,
+        "note": "1 point = 0.25 airmiles per the product page."
+      }
+    ],
+    "expiry_months": 24,
+    "never_expires": false,
+    "note": "Points lapse if the card is unused for more than 365 days."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "All eligible spends: 2 reward points per ₹200",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "min_transaction_inr": 200,
+      "conditions": [
+        "From 15 May 2026 points accrue on complete ₹200 blocks (the product page FAQ still describes ₹150)."
+      ],
+      "source": 1
+    },
+    {
+      "id": "online_bonus",
+      "label": "Online spends: extra 2 points per ₹200 (2X in all)",
+      "match": {
+        "all_spend": true,
+        "modes": [
+          "online"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "includes_base": false,
+      "caps": [
+        {
+          "amount": 500,
+          "unit": "reward_units",
+          "period": "statement_cycle",
+          "beyond_cap": "base_rate",
+          "note": "Caps the bonus only. The product page says 500 per statement cycle (since 15 Jul 2020); its FAQ says 500 a month and credits the bonus in the next cycle."
+        }
+      ],
+      "conditions": [
+        "The extra points for a cycle's online spends are credited at the start of the next cycle.",
+        "The product page states the 2X on ₹200 blocks; the FAQ example still uses ₹150."
+      ],
+      "source": 0
+    },
+    {
+      "id": "grocery",
+      "label": "Groceries: base rate, capped at 1,000 points a month",
+      "match": {
+        "categories": [
+          "groceries"
+        ],
+        "modes": [
+          "online",
+          "offline",
+          "international",
+          "upi"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 1000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month."
+        }
+      ],
+      "source": 0,
+      "min_transaction_inr": 200
+    },
+    {
+      "id": "utilities",
+      "label": "Utility bills: base rate, capped at 2,000 points a month",
+      "match": {
+        "categories": [
+          "utilities"
+        ],
+        "modes": [
+          "online",
+          "offline",
+          "international",
+          "upi"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month (MITC, from 1 Sep 2024)."
+        }
+      ],
+      "source": 2,
+      "min_transaction_inr": 200
+    },
+    {
+      "id": "telecom",
+      "label": "Telecom and cable: base rate, capped at 2,000 points a month",
+      "match": {
+        "categories": [
+          "telecom"
+        ],
+        "modes": [
+          "online",
+          "offline",
+          "international",
+          "upi"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month (MITC, from 1 Sep 2024)."
+        }
+      ],
+      "source": 2,
+      "min_transaction_inr": 200
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance premiums: base rate, capped at 2,000 points a month",
+      "match": {
+        "categories": [
+          "insurance"
+        ],
+        "modes": [
+          "online",
+          "offline",
+          "international",
+          "upi"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month (MITC, from 1 Jul 2025)."
+        }
+      ],
+      "source": 2,
+      "min_transaction_inr": 200
+    }
+  ],
+  "overall_earn_caps": [
+    {
+      "amount": 15000,
+      "unit": "reward_units",
+      "period": "statement_cycle",
+      "note": "MITC fair-usage ceiling for MoneyBack.",
+      "source": 2
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 0
+    },
+    {
+      "label": "Government-related transactions",
+      "match": {
+        "categories": [
+          "government"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 0
+    },
+    {
+      "label": "Wallet loads",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "MCC 6540, from 1 Sep 2024."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    },
+    {
+      "label": "Easy EMI transactions",
+      "match": {
+        "categories": [
+          "emi"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2,
+      "note": "The MITC says Easy EMI earns nothing and points are reversed when a purchase is converted to SmartEMI."
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps (CRED, Cheq, MobiKwik and similar)"
+        },
+        "detail": "From 1 Sep 2024; direct payments to the institution still earn."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    },
+    {
+      "label": "Online skill-based gaming",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2,
+      "note": "From 1 Jul 2025."
+    },
+    {
+      "label": "Cash withdrawals",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ]
+      },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": null,
+      "source": 2
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Fuel transactions above ₹15,000",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": 15000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Utility payments above ₹50,000 in a calendar month",
+      "match": {
+        "categories": [
+          "utilities"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 50000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total utility spend once it crosses the threshold; the ₹4,999 cap is per calendar month. Insurance is not treated as a utility.",
+      "source": 2
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps (CRED, NoBroker, Cheq and similar)"
+        },
+        "detail": "No fee on payments made directly on the school/college website or POS, or on international education payments."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Online skill-based gaming above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total gaming spend once it crosses the threshold; the ₹4,999 cap is per calendar month.",
+      "source": 2
+    },
+    {
+      "label": "Wallet loads above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "Loads to HDFC's own PayZapp wallet are exempt."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total wallet-load spend once it crosses the threshold; the ₹4,999 cap is per calendar month.",
+      "source": 2
+    },
+    {
+      "label": "Railway ticket purchases",
+      "match": {
+        "merchants": [
+          "irctc"
+        ],
+        "detail": "Railway ticket bookings."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": 400,
+    "max_txn_inr": 5000,
+    "cap_inr": 250,
+    "cap_period": "statement_cycle",
+    "note": "GST on the surcharge is not refunded.",
+    "source": 0
+  },
+  "milestones": [
+    {
+      "spend_inr": 50000,
+      "period": "quarter",
+      "benefit": "₹500 e-voucher from a list of brands, once per calendar quarter",
+      "reward_units": null,
+      "value_inr": 500,
+      "source": 0
+    }
+  ],
+  "welcome_benefits": [
+    {
+      "benefit": "500 reward points on card activation",
+      "reward_units": 500,
+      "value_inr": null,
+      "condition": "Only after the joining fee is paid.",
+      "source": 0
+    }
+  ],
+  "lounge_access": [],
+  "other_benefits": [
+    {
+      "type": "dining_program",
+      "description": "Up to 20% off via Swiggy Dineout under the Good Food Trail programme, per the product page.",
+      "source": 0
+    },
+    {
+      "type": "other",
+      "description": "Up to 50 days interest-free credit, contactless payments and zero liability for fraudulent use after a lost card is reported.",
+      "source": 0
+    }
+  ],
+  "eligibility": {
+    "min_income_salaried_monthly_inr": null,
+    "min_itr_self_employed_annual_inr": null,
+    "invite_only": null,
+    "note": "Not open to new applicants: the bank says sourcing has stopped and existing cardholders keep their benefits."
+  },
+  "sources": [
+    {
+      "url": "https://www.hdfc.bank.in/credit-cards/money-back-credit-card",
+      "title": "HDFC Bank MoneyBack Credit Card product page (sourcing stopped)",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/generic-mailer-tnc.pdf",
+      "title": "HDFC Bank notice: updates to credit card rewards, fees and charges from 15 May 2026",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+      "title": "HDFC Bank Key Fact Statement cum Most Important Terms & Conditions for Credit Cards, version 4.20 (updated 26 Nov 2026)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/credit-cards/money-back-credit-card/fees-and-charges",
+      "title": "HDFC Bank MoneyBack Credit Card fees and charges page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "HDFC says sourcing of this card has stopped; no successor card is named. No card-specific T&C PDF is published. The page links only the general fee schedule (an older MITC, v2.3 of Nov 2024), so the 15 May 2026 notice and MITC v4.20 are used for earn units, caps and charges. The product page does not list fuel as a reward exclusion, and the MITC names fuel exclusions only for other cards, so fuel is not recorded as excluded; whether fuel earns points is unconfirmed. No document read gives this card's networks or a UPI earn rate; the MITC's general limit of 500 points a month on UPI spends would apply to a RuPay variant if one exists. Lounge access is recorded as none: the product page lists none and the card is not among those in the MITC lounge section."
+}

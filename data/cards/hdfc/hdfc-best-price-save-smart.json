@@ -1,0 +1,410 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "hdfc-best-price-save-smart",
+  "issuer": "hdfc",
+  "name": "Best Price Save Smart HDFC Bank Credit Card",
+  "status": "closed_to_new",
+  "networks": [],
+  "tier": "entry",
+  "cobrand_partner": null,
+  "upi_enabled": false,
+  "summary": "Older business co-brand for Best Price (now Flipkart Wholesale) members, closed to new applicants: 0.5% cashback on retail spends and 1% on Best Price purchases, with a ₹500 quarterly milestone.",
+  "fees": {
+    "joining": {
+      "amount_inr": 500,
+      "gst_extra": true,
+      "note": "First-year fee waived on spends of ₹20,000 or more within 90 days (product page)."
+    },
+    "annual": {
+      "amount_inr": 500,
+      "gst_extra": true
+    },
+    "annual_waiver": {
+      "spend_inr": 50000,
+      "period": "card_year",
+      "note": "Annual spends of ₹50,000 waive the next renewal fee (product page, fees page FAQ and MITC v4.20 waiver column). The MITC says cash-on-call, balance transfer and cash withdrawal do not count."
+    },
+    "forex_markup_pct": null,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 45,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 500
+    },
+    "late_payment": [
+      {
+        "due_from_inr": 0,
+        "due_to_inr": 100,
+        "fee_inr": 0
+      },
+      {
+        "due_from_inr": 101,
+        "due_to_inr": 500,
+        "fee_inr": 100
+      },
+      {
+        "due_from_inr": 501,
+        "due_to_inr": 1000,
+        "fee_inr": 500
+      },
+      {
+        "due_from_inr": 1001,
+        "due_to_inr": 5000,
+        "fee_inr": 600
+      },
+      {
+        "due_from_inr": 5001,
+        "due_to_inr": 10000,
+        "fee_inr": 750
+      },
+      {
+        "due_from_inr": 10001,
+        "due_to_inr": 25000,
+        "fee_inr": 900
+      },
+      {
+        "due_from_inr": 25001,
+        "due_to_inr": 50000,
+        "fee_inr": 1100
+      },
+      {
+        "due_from_inr": 50001,
+        "due_to_inr": null,
+        "fee_inr": 1300
+      }
+    ],
+    "reward_redemption_fee_inr": null,
+    "note": "Fee and waivers from the product and fees pages; the MITC v4.20 fee table groups this card with MoneyBack, Business MoneyBack and Freedom (₹500 fee in a merged cell, ₹50,000 waiver). Interest is the MITC v4.20 'all other variants' rate; the card page FAQ quotes both 3.6% and 3.49% a month and the older MITC v1.68 gives 3.49% for Best Price cards, so the later MITC is followed. The forex markup could not be read (merged MITC cell, not on the card pages). From 15 May 2026 a 1.75% markup applies to rupee transactions abroad or with overseas-registered merchants. Over-limit 2.5% (min ₹550), payment return 2% (min ₹450), reissue ₹199. The bank may cancel a card unused for 6 months after notice.",
+    "source": 0
+  },
+  "reward_currency": {
+    "type": "cashback",
+    "name": "CashBack",
+    "default_value_inr": 1,
+    "default_value_basis": "Cashback in rupees",
+    "redemption_options": [
+      {
+        "route": "Cashback against the card statement",
+        "value_inr": 1,
+        "note": "The card pages do not say whether cashback is credited automatically or on request. The MITC lists this card among those needing at least ₹500 for a cashback redemption, and charges ₹50 + GST per cashback redemption request."
+      }
+    ],
+    "expiry_months": null,
+    "never_expires": null,
+    "note": "Expiry of cashback not stated for this card; the MITC's general 2-year validity covers Reward Points and CashPoints."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "Retail purchases: 0.5% cashback",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 0.5
+      },
+      "conditions": [
+        "The page words this as 0.5% for every ₹150 spent, which suggests only whole ₹150 blocks earn; not modelled.",
+        "Government and tax payments earn: the MITC names Best Price Save Smart among business cards excepted from the no-earn rule on government spends.",
+        "The MITC's monthly point caps on utilities and telecom do not apply to this card ('capping as per product feature' continues); no cap is stated for this rate."
+      ],
+      "source": 0
+    },
+    {
+      "id": "best_price",
+      "label": "Best Price (Flipkart Wholesale) spends: 1% cashback",
+      "match": {
+        "merchants": [
+          "flipkart_wholesale"
+        ]
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 1
+      },
+      "conditions": [
+        "The page caps the 1% at ₹10,000 a month without saying whether that is spend or cashback, so the cap is not modelled."
+      ],
+      "cap_unmodelled": true,
+      "source": 0
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Wallet loads",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "EMI purchases (Easy EMI)",
+      "match": {
+        "categories": [
+          "emi"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Education payments",
+      "match": {
+        "categories": [
+          "education"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "The MITC names Best Price Save Smart among cards on which education transactions earn nothing.",
+      "source": 1
+    },
+    {
+      "label": "Online skill-based gaming",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Cash withdrawals",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ]
+      },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": null,
+      "source": 1
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Fuel transactions above ₹30,000 (business cards)",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": 30000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Utility payments above ₹75,000 in a calendar month (business cards)",
+      "match": {
+        "categories": [
+          "utilities"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 75000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps (CRED, NoBroker, Cheq and similar)"
+        },
+        "detail": "No fee when paid directly on the school/college website or POS, or on international education payments."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Online skill-based gaming above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Wallet loads above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "PayZapp loads are exempt."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Railway ticket purchases",
+      "match": {
+        "merchants": [
+          "irctc"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": 400,
+    "max_txn_inr": 5000,
+    "cap_inr": 250,
+    "cap_period": "statement_cycle",
+    "note": "Product page: 1% waiver on fuel transactions of ₹400 or more, up to ₹250 per statement cycle; the ₹5,000 upper limit is from the MITC v4.20 fee table row this card shares. GST on the surcharge is not refunded.",
+    "source": 0
+  },
+  "milestones": [
+    {
+      "spend_inr": 75000,
+      "period": "quarter",
+      "benefit": "₹500 cashback on spends of ₹75,000 in a calendar quarter",
+      "reward_units": null,
+      "value_inr": 500,
+      "source": 0
+    }
+  ],
+  "welcome_benefits": [
+    {
+      "benefit": "₹150 cashback for 4 or more purchases within 90 days of card set-up",
+      "reward_units": null,
+      "value_inr": 150,
+      "condition": "Minimum cart value ₹150.",
+      "source": 0
+    }
+  ],
+  "other_benefits": [
+    {
+      "type": "dining_program",
+      "description": "20% off restaurant bills paid through Dineout Pay, capped at ₹1,000 a transaction and ₹1,000 a month.",
+      "source": 0
+    },
+    {
+      "type": "emi",
+      "description": "Large purchases can be converted to SmartEMI; EasyEMI offers on furniture, interiors, ACs and electronics for business buyers.",
+      "source": 0
+    },
+    {
+      "type": "other",
+      "description": "SmartPay utility bill auto-pay, access to the SmartBuy Business portal, and zero liability on fraudulent transactions after a lost card is reported.",
+      "source": 0
+    }
+  ],
+  "eligibility": {
+    "min_income_salaried_monthly_inr": null,
+    "min_itr_self_employed_annual_inr": null,
+    "invite_only": null,
+    "note": "Not open for new applications; the bank publishes no current eligibility criteria."
+  },
+  "sources": [
+    {
+      "url": "https://www.hdfc.bank.in/business-credit-cards/best-price-save-smart-credit-card",
+      "title": "Best Price Save Smart Credit Card product page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+      "title": "HDFC Bank Key Fact Statement cum Most Important Terms & Conditions for Credit Cards, version 4.20 (updated 26 Nov 2026)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/business-credit-cards/best-price-save-smart-credit-card/fees-and-charges",
+      "title": "Best Price Save Smart Credit Card fees and charges page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/business-credit-cards/best-price-save-smart-credit-card/pdfs/terms-and-conditions.pdf",
+      "title": "HDFC Bank credit cards KFS cum MITC, version 2.3 (29 Nov 2024; older copy linked from the card page)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/flipkart-wholesale-credit-card/FAQ-flipkart-wholesale-card-03jan2025.pdf",
+      "title": "Flipkart Wholesale HDFC Bank Co-brand Credit Card FAQ (31 Jan 2025), Best Price migration answers",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "Status: the product page and FAQ say sourcing has stopped and existing customers keep their benefits. A Jan 2025 Flipkart Wholesale FAQ said Best Price cardholders would be offered migration to the Flipkart Wholesale card (now itself being phased out); the Best Price pages do not mention migration, so closed_to_new is used and no successor is recorded. Best Price spends are matched with the flipkart_wholesale merchant id (Flipkart Wholesale runs the Best Price stores and app); the page caps the 1% at ₹10,000 a month without saying whether that is spend or cashback, so the cap is not modelled. The ₹500 cashback on ₹25,000 monthly spends and ₹250 cashback on ₹10,000 monthly dining/utility/IRCTC spends shown in the page's benefit list are, per the same page's Launch Offer section, for customers sourced up to 31 Mar 2020 and only for one year from set-up, so they have expired and are left out. Whether fuel spends earn cashback is not stated. The MITC's grocery and insurance caps are expressed in Reward Points and are not applied to this cashback card. Network is not stated on any issuer page read. Where documents differ (interest), MITC v4.20 (26 Nov 2026) is followed. Pages were fetched with curl after the site served WebFetch normally."
+}

@@ -1,0 +1,517 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "hdfc-upi-rupay-mega-saver",
+  "issuer": "hdfc",
+  "name": "HDFC Bank UPI RuPay Mega Saver Credit Card",
+  "status": "active",
+  "networks": [
+    "rupay"
+  ],
+  "tier": "entry",
+  "cobrand_partner": null,
+  "upi_enabled": true,
+  "summary": "Virtual RuPay card for existing HDFC Bank customers with a 1.99% monthly interest rate, earning 3 CashPoints per ₹100 on groceries, dining and PayZapp, 2 on utilities and 1 elsewhere, each capped at 500 a month; points are worth ₹0.25.",
+  "fees": {
+    "joining": {
+      "amount_inr": 99,
+      "gst_extra": true,
+      "note": "The product page labels the ₹99 fee a festive season offer; the MITC fee table lists ₹99 for this card."
+    },
+    "annual": {
+      "amount_inr": 99,
+      "gst_extra": true
+    },
+    "annual_waiver": {
+      "spend_inr": 25000,
+      "period": "card_year",
+      "note": "From the second year, on ₹25,000 of retail spend in the previous year; cash advances, balance payments, fees and all EMI transactions do not count."
+    },
+    "forex_markup_pct": null,
+    "interest_monthly_pct": 1.99,
+    "interest_annual_pct": 23.88,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 500
+    },
+    "late_payment": [
+      {
+        "due_from_inr": 0,
+        "due_to_inr": 100,
+        "fee_inr": 0
+      },
+      {
+        "due_from_inr": 101,
+        "due_to_inr": 500,
+        "fee_inr": 100
+      },
+      {
+        "due_from_inr": 501,
+        "due_to_inr": 1000,
+        "fee_inr": 500
+      },
+      {
+        "due_from_inr": 1001,
+        "due_to_inr": 5000,
+        "fee_inr": 600
+      },
+      {
+        "due_from_inr": 5001,
+        "due_to_inr": 10000,
+        "fee_inr": 750
+      },
+      {
+        "due_from_inr": 10001,
+        "due_to_inr": 25000,
+        "fee_inr": 900
+      },
+      {
+        "due_from_inr": 25001,
+        "due_to_inr": 50000,
+        "fee_inr": 1100
+      },
+      {
+        "due_from_inr": 50001,
+        "due_to_inr": null,
+        "fee_inr": 1300
+      }
+    ],
+    "reward_redemption_fee_inr": 50,
+    "note": "The MITC's finance-charge table puts UPI RuPay Mega Saver at 1.99% a month (23.88% a year). The forex markup is left null: the MITC fee table prints it in a merged cell and no card document states it for this virtual RuPay card. The card T&C says statement-credit redemption has no handling charge, but MITC v4.20 lists a ₹50 + GST cashback redemption fee for all cards except a named few (not this one); the later MITC is followed. Catalogue redemptions cost ₹99 + GST. Card reissue ₹199, payment return 2% (min ₹450).",
+    "source": 2
+  },
+  "reward_currency": {
+    "type": "points",
+    "name": "CashPoints",
+    "default_value_inr": 0.25,
+    "default_value_basis": "Statement credit (1 CashPoint = ₹0.25; minimum balance worth ₹250 per the MITC)",
+    "redemption_options": [
+      {
+        "route": "Statement credit (cashback)",
+        "value_inr": 0.25,
+        "note": "MITC v4.20 sets the minimum for this card at ₹250 worth of points (1,000 CashPoints); the card T&C says ₹500 (2,000 points) and a page FAQ says 500 points. The later MITC is followed. At most 50,000 points a month."
+      },
+      {
+        "route": "Flights and hotels via SmartBuy",
+        "value_inr": 0.25,
+        "note": "Points can cover at most 50% of the booking; at most 50,000 points a month."
+      },
+      {
+        "route": "Rewards catalogue",
+        "value_inr": 0.25,
+        "note": "Up to 70% of select products/vouchers; ₹99 + GST per request."
+      },
+      {
+        "route": "Airmiles",
+        "value_inr": 0.25,
+        "note": "Product page lists ₹0.25 per point; partners not named."
+      }
+    ],
+    "expiry_months": 24,
+    "never_expires": false,
+    "note": "CashPoints are counted per calendar month (not statement cycle) on settled spends net of refunds and post in the first week of the next month."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "Other eligible spends: 1 CashPoint per ₹100 (worth about 0.25%)",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 1,
+        "per_inr": 100
+      },
+      "min_transaction_inr": 100,
+      "below_minimum": "no_reward",
+      "caps": [
+        {
+          "amount": 500,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month; spend past the cap earns nothing."
+        }
+      ],
+      "conditions": [
+        "The bank calls this '1% CashPoints'; with 1 CashPoint = ₹0.25 the value is 0.25% of spend.",
+        "Same rates apply to UPI and card payments.",
+        "Only transactions of ₹100 or more earn."
+      ],
+      "source": 1
+    },
+    {
+      "id": "grocery_dining",
+      "label": "Groceries, supermarkets and dining: 3 CashPoints per ₹100 (worth about 0.75%)",
+      "match": {
+        "categories": [
+          "groceries",
+          "dining"
+        ],
+        "detail": "MCC 5411 (grocery and supermarket), 5812 and 5814 (dining) as set by RuPay; other MCCs do not qualify."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 3,
+        "per_inr": 100
+      },
+      "min_transaction_inr": 100,
+      "below_minimum": "no_reward",
+      "caps": [
+        {
+          "amount": 500,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month, shared across the 3% categories; spend past the cap earns nothing.",
+          "shared_with": [
+            "payzapp"
+          ]
+        }
+      ],
+      "conditions": [
+        "The bank calls this '3% CashPoints'; each point is worth ₹0.25."
+      ],
+      "source": 1
+    },
+    {
+      "id": "payzapp",
+      "label": "Payments made through PayZapp: 3 CashPoints per ₹100",
+      "match": {
+        "all_spend": true,
+        "via": {
+          "type": "partner_app",
+          "name": "PayZapp (HDFC Bank)"
+        }
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 3,
+        "per_inr": 100
+      },
+      "min_transaction_inr": 100,
+      "caps": [
+        {
+          "amount": 500,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month, shared across the 3% categories; spend past the cap earns nothing.",
+          "shared_with": [
+            "grocery_dining"
+          ]
+        }
+      ],
+      "conditions": [
+        "Wallet loads and other excluded categories still earn nothing when paid through PayZapp."
+      ],
+      "source": 1
+    },
+    {
+      "id": "utilities",
+      "label": "Utility bills: 2 CashPoints per ₹100 (worth about 0.5%)",
+      "match": {
+        "categories": [
+          "utilities"
+        ],
+        "detail": "MCC 4900 only."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 100
+      },
+      "min_transaction_inr": 100,
+      "below_minimum": "no_reward",
+      "caps": [
+        {
+          "amount": 500,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month."
+        }
+      ],
+      "source": 1
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Fuel",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Government-related transactions",
+      "match": {
+        "categories": [
+          "government"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Education payments",
+      "match": {
+        "categories": [
+          "education"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Insurance payments",
+      "match": {
+        "categories": [
+          "insurance"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Wallet loads, gift or prepaid card loads",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "MCC 6540."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Voucher purchases",
+      "match": {
+        "categories": [
+          "brand_vouchers"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "All EMI transactions",
+      "match": {
+        "categories": [
+          "emi"
+        ]
+      },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": null,
+      "source": 1,
+      "note": "EasyEMI, SmartEMI, Dial-an-EMI and others; EMI also does not count towards the renewal fee waiver."
+    },
+    {
+      "label": "Online skill-based gaming",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2,
+      "note": "From 1 Jul 2025 (MITC)."
+    },
+    {
+      "label": "Cash withdrawals",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ]
+      },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": null,
+      "source": 1
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Fuel transactions above ₹15,000",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": 15000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Utility payments above ₹50,000 in a calendar month",
+      "match": {
+        "categories": [
+          "utilities"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 50000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total utility spend once it crosses the threshold; the ₹4,999 cap is per calendar month. Insurance is not treated as a utility.",
+      "source": 2
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps (CRED, NoBroker, Cheq and similar)"
+        },
+        "detail": "No fee on payments made directly on the school/college website or POS, or on international education payments."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Online skill-based gaming above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total gaming spend once it crosses the threshold; the ₹4,999 cap is per calendar month.",
+      "source": 2
+    },
+    {
+      "label": "Wallet loads above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "Loads to HDFC's own PayZapp wallet are exempt."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total wallet-load spend once it crosses the threshold; the ₹4,999 cap is per calendar month.",
+      "source": 2
+    },
+    {
+      "label": "Railway ticket purchases",
+      "match": {
+        "merchants": [
+          "irctc"
+        ],
+        "detail": "Railway ticket bookings."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    }
+  ],
+  "fuel_surcharge_waiver": null,
+  "lounge_access": [],
+  "other_benefits": [
+    {
+      "type": "other",
+      "description": "Virtual-only card (no physical card), shown in MyCards and linkable to any UPI app; up to 50 days interest-free credit; can also be used for online card payments and ATM cash withdrawals.",
+      "source": 0
+    }
+  ],
+  "eligibility": {
+    "min_income_salaried_monthly_inr": null,
+    "min_itr_self_employed_annual_inr": null,
+    "invite_only": null,
+    "note": "Issued only to existing HDFC Bank customers, as a virtual card."
+  },
+  "sources": [
+    {
+      "url": "https://www.hdfc.bank.in/credit-cards/hdfc-bank-upi-rupay-mega-saver-credit-card",
+      "title": "HDFC Bank UPI RuPay Mega Saver Credit Card product page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/hdfc-bank-upi-rupay-mega-saver-credit-card/upi-rupay-mega-saver-terms-and-conditions.pdf",
+      "title": "UPI RuPay Mega Saver Credit Card terms and conditions (undated)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+      "title": "HDFC Bank Key Fact Statement cum Most Important Terms & Conditions for Credit Cards, version 4.20 (updated 26 Nov 2026)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "The rates are quoted by the bank as 3%/2%/1% 'CashPoints', but points are worth ₹0.25 each, so the value is a quarter of that. The Mega Saver T&C (undated) does not include the 1 Jan 2027 change from PayZapp to pharmacy that the standard UPI RuPay card T&C announces, so the PayZapp rule is kept without an end date. No fuel surcharge waiver is offered (fuel surcharge does not apply on UPI). No welcome, renewal or milestone benefit appears in the documents read, so those fields are omitted; lounge access is recorded as none (not listed on the page or in the MITC). Whether SmartBuy spends earn on this variant is not stated on its page."
+}

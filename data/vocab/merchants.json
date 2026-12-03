@@ -93,5 +93,9 @@
   {"id":"bharat_gas","name":"Bharat Gas (LPG booking on website/app)","category":"utilities"},
   {"id":"scapia","name":"Scapia","category":"travel_agencies"},
   {"id":"pvr_inox_fnb","name":"PVR INOX food & beverages","category":"entertainment"},
-  {"id":"shopsy","name":"Shopsy","category":"online_shopping"}
+  {"id":"shopsy","name":"Shopsy","category":"online_shopping"},
+  {"id":"oyo","name":"OYO","category":"hotels"},
+  {"id":"flipkart_wholesale","name":"Flipkart Wholesale (Best Price)","category":"groceries"},
+  {"id":"retailio","name":"Retailio","category":"healthcare"},
+  {"id":"harley_davidson","name":"Harley-Davidson","category":"other"}
 ]

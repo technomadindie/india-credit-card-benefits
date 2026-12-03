@@ -1,0 +1,654 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "hdfc-freedom",
+  "issuer": "hdfc",
+  "name": "HDFC Bank Freedom Credit Card",
+  "status": "active",
+  "networks": [],
+  "tier": "entry",
+  "cobrand_partner": null,
+  "upi_enabled": true,
+  "summary": "Low-income entry card earning 10 CashPoints per ₹200 at BigBasket, BookMyShow, OYO, Swiggy and Uber (capped at 2,500 a month) and 1 per ₹200 elsewhere; each point is worth ₹0.15, so the top rate is about 0.75%.",
+  "fees": {
+    "joining": {
+      "amount_inr": 500,
+      "gst_extra": true
+    },
+    "annual": {
+      "amount_inr": 500,
+      "gst_extra": true
+    },
+    "annual_waiver": {
+      "spend_inr": 50000,
+      "period": "card_year",
+      "note": "Spend in the year before renewal (product page and MITC). The MITC excludes cash-on-call, balance transfer and cash withdrawal; other exclusions are not stated."
+    },
+    "forex_markup_pct": 3.5,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 45,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 500
+    },
+    "late_payment": [
+      {
+        "due_from_inr": 0,
+        "due_to_inr": 100,
+        "fee_inr": 0
+      },
+      {
+        "due_from_inr": 101,
+        "due_to_inr": 500,
+        "fee_inr": 100
+      },
+      {
+        "due_from_inr": 501,
+        "due_to_inr": 1000,
+        "fee_inr": 500
+      },
+      {
+        "due_from_inr": 1001,
+        "due_to_inr": 5000,
+        "fee_inr": 600
+      },
+      {
+        "due_from_inr": 5001,
+        "due_to_inr": 10000,
+        "fee_inr": 750
+      },
+      {
+        "due_from_inr": 10001,
+        "due_to_inr": 25000,
+        "fee_inr": 900
+      },
+      {
+        "due_from_inr": 25001,
+        "due_to_inr": 50000,
+        "fee_inr": 1100
+      },
+      {
+        "due_from_inr": 50001,
+        "due_to_inr": null,
+        "fee_inr": 1300
+      }
+    ],
+    "reward_redemption_fee_inr": 50,
+    "note": "The card T&C states the 3.5% markup and 3.75% monthly finance charge. ₹50 + GST per statement-credit redemption; ₹99 + GST per catalogue request. The 0.99% introductory interest rate in the T&C does not apply to cards sourced from 1 Feb 2024. From 15 May 2026 a 1.75% markup applies to rupee transactions abroad or with overseas-registered merchants in India. Over-limit 2.5% (min ₹550), payment return 2% (min ₹450), card reissue ₹199, Easy-EMI processing up to ₹299.",
+    "source": 1
+  },
+  "reward_currency": {
+    "type": "points",
+    "name": "CashPoints",
+    "default_value_inr": 0.15,
+    "default_value_basis": "Statement credit (1 CashPoint = ₹0.15; minimum 3,334 points; ₹50 + GST per request)",
+    "redemption_options": [
+      {
+        "route": "Statement credit (cashback)",
+        "value_inr": 0.15,
+        "note": "Minimum 3,334 CashPoints (₹500); at most 50,000 points a calendar month."
+      },
+      {
+        "route": "Flights and hotels via SmartBuy",
+        "value_inr": 0.15,
+        "note": "Points can cover at most 50% of the booking; at most 50,000 points a month."
+      },
+      {
+        "route": "Rewards catalogue",
+        "value_inr": 0.15,
+        "value_is_max": true,
+        "note": "Up to 70% of select products/vouchers; ₹99 + GST per request."
+      },
+      {
+        "route": "Airmiles",
+        "value_inr": null,
+        "note": "1 CashPoint = 0.15 airmiles per the product page."
+      }
+    ],
+    "expiry_months": 24,
+    "never_expires": false,
+    "note": "Points for a calendar month's settled spends post in the first week of the next month and can be redeemed after the following statement. All points lapse if the card is unused for more than 365 days."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "Other eligible spends: 1 CashPoint per ₹200",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 1,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "min_transaction_inr": 200,
+      "conditions": [
+        "Points accrue on complete ₹200 blocks only.",
+        "SmartPay and SmartBuy/PayZapp purchases earn this rate.",
+        "Education fees paid directly to the institution earn this rate."
+      ],
+      "source": 1
+    },
+    {
+      "id": "ten_x_merchants",
+      "label": "10X: 10 CashPoints per ₹200 at BigBasket, BookMyShow, OYO, Swiggy and Uber",
+      "match": {
+        "merchants": [
+          "bigbasket",
+          "bookmyshow",
+          "oyo",
+          "swiggy",
+          "uber"
+        ],
+        "modes": [
+          "online",
+          "offline",
+          "international"
+        ],
+        "detail": "Recognised by merchant and terminal IDs the partners share with the bank; MCC 6540 (gift, prepaid and voucher) transactions are excluded even at these merchants."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 10,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2500,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month, pooled across the five merchants; the T&C says spend past the cap is not considered for points."
+        }
+      ],
+      "min_transaction_inr": 200,
+      "conditions": [
+        "Non-EMI spends only.",
+        "Not earned through SmartBuy or PayZapp (1 per ₹200 applies instead).",
+        "UPI payments fall under the UPI rule; the T&C does not say whether 10X applies to UPI."
+      ],
+      "source": 1
+    },
+    {
+      "id": "upi",
+      "label": "UPI payments (RuPay variant): 1 CashPoint per ₹200",
+      "match": {
+        "all_spend": true,
+        "modes": [
+          "upi"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 1,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 500,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month."
+        }
+      ],
+      "min_transaction_inr": 200,
+      "conditions": [
+        "Fuel, wallet/prepaid loads and voucher purchases made by UPI earn nothing."
+      ],
+      "source": 1
+    },
+    {
+      "id": "grocery",
+      "label": "Groceries: base rate, capped at 1,000 CashPoints a month",
+      "match": {
+        "categories": [
+          "groceries"
+        ],
+        "modes": [
+          "online",
+          "offline",
+          "international"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 1,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 1000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month, by settlement date."
+        }
+      ],
+      "source": 1,
+      "min_transaction_inr": 200
+    },
+    {
+      "id": "utilities",
+      "label": "Utility bills: base rate, capped at 2,000 CashPoints a month",
+      "match": {
+        "categories": [
+          "utilities"
+        ],
+        "modes": [
+          "online",
+          "offline",
+          "international"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 1,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month; MCC 4900."
+        }
+      ],
+      "source": 1,
+      "min_transaction_inr": 200
+    },
+    {
+      "id": "telecom",
+      "label": "Telecom and cable: base rate, capped at 2,000 CashPoints a month",
+      "match": {
+        "categories": [
+          "telecom"
+        ],
+        "modes": [
+          "online",
+          "offline",
+          "international"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 1,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month; MCCs 4812, 4814, 4899."
+        }
+      ],
+      "source": 1,
+      "min_transaction_inr": 200
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance premiums: base rate, capped at 2,000 CashPoints a month",
+      "match": {
+        "categories": [
+          "insurance"
+        ],
+        "modes": [
+          "online",
+          "offline",
+          "international"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 1,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month, by settlement date."
+        }
+      ],
+      "source": 2,
+      "min_transaction_inr": 200
+    }
+  ],
+  "overall_earn_caps": [
+    {
+      "amount": 15000,
+      "unit": "reward_units",
+      "period": "statement_cycle",
+      "note": "Fair-usage ceiling on all CashPoints in a statement cycle.",
+      "source": 1
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Fuel",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Government-related transactions",
+      "match": {
+        "categories": [
+          "government"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Wallet loads, gift or prepaid card loads",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "MCC 6540."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Voucher purchases",
+      "match": {
+        "categories": [
+          "brand_vouchers"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "All EMI transactions",
+      "match": {
+        "categories": [
+          "emi"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1,
+      "note": "Easy EMI, SmartEMI and Dial-an-EMI earn nothing; the 5X EMI feature was removed on 1 Sep 2024."
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps (CRED, Cheq, MobiKwik and similar)"
+        },
+        "detail": "Education fees paid directly on the school/college website or at their POS still earn."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Online skill-based gaming",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2,
+      "note": "From 1 Jul 2025."
+    },
+    {
+      "label": "Cash withdrawals",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ]
+      },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": null,
+      "source": 1
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2,
+      "note": "The card T&C (15 May 2026) still lists ₹3,000 caps on the rent, fuel, utility and education fees; the later MITC v4.20 figures are used."
+    },
+    {
+      "label": "Fuel transactions above ₹15,000",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": 15000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Utility payments above ₹50,000 in a calendar month",
+      "match": {
+        "categories": [
+          "utilities"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 50000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total utility spend once it crosses the threshold; the ₹4,999 cap is per calendar month. Insurance is not treated as a utility.",
+      "source": 2
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps (CRED, NoBroker, Cheq and similar)"
+        },
+        "detail": "No fee on payments made directly on the school/college website or POS, or on international education payments."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Online skill-based gaming above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total gaming spend once it crosses the threshold; the ₹4,999 cap is per calendar month.",
+      "source": 2
+    },
+    {
+      "label": "Wallet loads above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "Loads to HDFC's own PayZapp wallet are exempt."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total wallet-load spend once it crosses the threshold; the ₹4,999 cap is per calendar month.",
+      "source": 2
+    },
+    {
+      "label": "Railway ticket purchases",
+      "match": {
+        "merchants": [
+          "irctc"
+        ],
+        "detail": "Railway ticket bookings."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": 400,
+    "max_txn_inr": 5000,
+    "cap_inr": 250,
+    "cap_period": "statement_cycle",
+    "note": "GST on the surcharge is not refunded.",
+    "source": 1
+  },
+  "milestones": [],
+  "welcome_benefits": [
+    {
+      "benefit": "500 CashPoints",
+      "reward_units": 500,
+      "value_inr": null,
+      "condition": "Given when the joining fee is paid.",
+      "source": 1
+    }
+  ],
+  "renewal_benefits": [
+    {
+      "benefit": "500 CashPoints",
+      "reward_units": 500,
+      "value_inr": null,
+      "condition": "Given when the renewal fee is paid.",
+      "source": 1
+    }
+  ],
+  "lounge_access": [],
+  "other_benefits": [
+    {
+      "type": "dining_program",
+      "description": "Additional 10% off restaurant bills paid through Swiggy Dineout with the issuer coupon code.",
+      "source": 0
+    },
+    {
+      "type": "travel",
+      "description": "Optional Global Value Program (₹199 + GST a year): 1% cashback on international spends up to ₹1,000 per statement cycle, 500 bonus points on the first international transaction in year one, and a ₹2,000 travel voucher after ₹1.5 lakh of international spend in a year.",
+      "source": 0
+    },
+    {
+      "type": "other",
+      "description": "Up to 50 days interest-free credit, contactless payments, SmartEMI and zero lost-card liability.",
+      "source": 0
+    }
+  ],
+  "eligibility": {
+    "min_income_salaried_monthly_inr": 12000,
+    "min_itr_self_employed_annual_inr": 600000,
+    "invite_only": false,
+    "note": "Indian nationals; age 21 to 60 for salaried (net monthly income above ₹12,000) and 21 to 65 for self-employed (ITR above ₹6 lakh)."
+  },
+  "sources": [
+    {
+      "url": "https://www.hdfc.bank.in/credit-cards/freedom-credit-card",
+      "title": "HDFC Bank Freedom Credit Card product page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/freedom-credit-card/freedom-tncs.pdf",
+      "title": "Freedom Credit Card terms and conditions (15 May 2026)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+      "title": "HDFC Bank Key Fact Statement cum Most Important Terms & Conditions for Credit Cards, version 4.20 (updated 26 Nov 2026)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/generic-mailer-tnc.pdf",
+      "title": "HDFC Bank notice: updates to credit card rewards, fees and charges from 15 May 2026",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "No document names the card networks, so networks is empty; the T&C refers to RuPay cardholders earning on UPI, so upi_enabled is true. The only 'milestone' on the product page is the renewal fee waiver, so milestones is recorded as none. Lounge access is recorded as none: none is listed on the product page or for this card in the MITC. SmartBuy offer terms were not read (offers.smartbuy.hdfc.bank.in), so no SmartBuy rules are recorded. Where the card T&C and MITC v4.20 differ on spend-charge caps, the later MITC is followed."
+}

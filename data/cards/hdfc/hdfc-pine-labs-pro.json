@@ -1,0 +1,441 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "hdfc-pine-labs-pro",
+  "issuer": "hdfc",
+  "name": "Pine Labs HDFC Bank Pro Credit Card",
+  "status": "phasing_out",
+  "networks": ["visa"],
+  "tier": "mid",
+  "cobrand_partner": null,
+  "upi_enabled": false,
+  "summary": "Business co-brand for Pine Labs merchants earning 4 reward points per ₹150 on all spends, 5% cashback on utility, telecom, IRCTC and tax payments up to ₹250 a month, yearly milestone points and 8 domestic lounge visits. Closed to new applicants.",
+  "fees": {
+    "joining": {
+      "amount_inr": 1000,
+      "gst_extra": true,
+      "note": "Charged 90 days after issuance; waived if non-EMI spend reaches ₹75,000 within the first 90 days. Cards sourced up to 30 Sep 2022 were lifetime free."
+    },
+    "annual": {
+      "amount_inr": 1000,
+      "gst_extra": true
+    },
+    "annual_waiver": {
+      "spend_inr": 100000,
+      "period": "card_year",
+      "note": "Non-EMI spend in the 12-month period before renewal. The MITC excludes cash-on-call, balance transfer and cash withdrawal."
+    },
+    "forex_markup_pct": null,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 45,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 500
+    },
+    "late_payment": [
+      { "due_from_inr": 0, "due_to_inr": 100, "fee_inr": 0 },
+      { "due_from_inr": 101, "due_to_inr": 500, "fee_inr": 100 },
+      { "due_from_inr": 501, "due_to_inr": 1000, "fee_inr": 500 },
+      { "due_from_inr": 1001, "due_to_inr": 5000, "fee_inr": 600 },
+      { "due_from_inr": 5001, "due_to_inr": 10000, "fee_inr": 750 },
+      { "due_from_inr": 10001, "due_to_inr": 25000, "fee_inr": 900 },
+      { "due_from_inr": 25001, "due_to_inr": 50000, "fee_inr": 1100 },
+      { "due_from_inr": 50001, "due_to_inr": null, "fee_inr": 1300 }
+    ],
+    "reward_redemption_fee_inr": 99,
+    "note": "Fee and waivers from the product page, key fact statement and MITC v4.20 (26 Nov 2026). Interest and late-fee slabs follow MITC v4.20 (3.75% a month for all variants not listed separately); the older key fact statement linked from the page gives 3.6% a month and a different late-fee table. The foreign currency markup could not be read: the MITC fee table gives it in a merged column that shows no value on this row, and the product page mentions only an older 1% markup on dynamic currency conversion (MITC sets 1.75% on rupee-billed transactions abroad or with overseas-registered merchants from 15 May 2026). Over-limit fee 2.5% (minimum ₹550), payment return 2% (minimum ₹450), card reissue ₹199, add-on cards free.",
+    "source": 1
+  },
+  "reward_currency": {
+    "type": "points",
+    "name": "Reward Points",
+    "default_value_inr": 0.2,
+    "default_value_basis": "Cashback against the statement balance at ₹0.20 a point (minimum 2,500 points), as in the product page redemption table",
+    "redemption_options": [
+      {
+        "route": "Cashback against statement",
+        "value_inr": 0.2,
+        "note": "The product page gives ₹0.20; an older FAQ PDF gives 100 points = ₹50. The page is followed."
+      },
+      {
+        "route": "SmartBuy travel bookings",
+        "value_inr": 0.5,
+        "note": "Up to 70% of a booking can be paid with points."
+      },
+      {
+        "route": "Air miles",
+        "value_inr": 0.5
+      },
+      {
+        "route": "Product catalogue",
+        "value_inr": 0.35,
+        "value_is_max": true
+      }
+    ],
+    "expiry_months": 24,
+    "never_expires": false,
+    "note": "Validity is the MITC's two years for card variants not listed separately. Cashback and travel redemptions are each capped at 50,000 points a month. The ₹99 plus GST fee applies per redemption request. Points lapse if the card is unused for 365 days, and on a closed card can be redeemed only within 30 days of closure."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "All eligible spends: 4 reward points per ₹150",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 4,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 25000,
+          "unit": "reward_units",
+          "period": "statement_cycle",
+          "beyond_cap": "no_reward",
+          "note": "MITC fair-usage ceiling for Pine Labs cards, applied to spend categories without their own fair-usage limit."
+        }
+      ],
+      "conditions": [
+        "Online and in-store spends earn the same rate.",
+        "The card's documents give the rate per ₹150; the MITC's general clause says points accrue only on multiples of ₹200 for cards it does not list separately. The card's own documents are followed."
+      ],
+      "source": 0
+    },
+    {
+      "id": "business_essentials",
+      "label": "Utility, telecom, IRCTC, government and tax payments: 5% cashback, up to ₹250 a month",
+      "match": {
+        "categories": ["utilities", "telecom", "government"],
+        "merchants": ["irctc"],
+        "detail": "The bank calls these business essentials: utility, telecom, IRCTC, government and tax payments (for example GST or income tax paid on the government portals)."
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 5
+      },
+      "caps": [
+        {
+          "amount": 250,
+          "unit": "inr",
+          "period": "month",
+          "beyond_cap": "base_rate",
+          "note": "₹250 a month on the product page; the older FAQ PDF and its value chart say ₹500. The page is followed. Treatment beyond the cap is read as the points rate continuing."
+        }
+      ],
+      "conditions": [
+        "The documents do not say whether reward points also accrue on these spends alongside the cashback.",
+        "Points on utility and telecom spends are each capped at 2,000 a calendar month under the MITC."
+      ],
+      "source": 0
+    },
+    {
+      "id": "grocery",
+      "label": "Groceries: base rate, points capped at 1,000 a month",
+      "match": {
+        "categories": ["groceries"]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 4,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 1000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward"
+        }
+      ],
+      "source": 0
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance premiums: base rate, points capped at 2,000 a month",
+      "match": {
+        "categories": ["insurance"]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 4,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward"
+        }
+      ],
+      "source": 1
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Fuel",
+      "match": { "categories": ["fuel"] },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": false,
+      "note": "Milestone spends exclude fuel, wallet loads and EMI transactions.",
+      "source": 3
+    },
+    {
+      "label": "Wallet loads",
+      "match": { "categories": ["wallet_load"] },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": false,
+      "source": 3
+    },
+    {
+      "label": "EMI transactions (SmartEMI, Dial-an-EMI and EMI purchases)",
+      "match": { "categories": ["emi"] },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": false,
+      "note": "Fee waivers and milestones count only non-EMI spends. Points on a purchase later converted to SmartEMI are reversed.",
+      "source": 0
+    },
+    {
+      "label": "Rent payments",
+      "match": { "categories": ["rent"] },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "effective_from": "2023-01-01",
+      "source": 0
+    },
+    {
+      "label": "Education payments",
+      "match": { "categories": ["education"] },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "The product page says education payments earn no points. The MITC's list names the Pine Labs HDFC Bank Credit Card, which is read here as covering this variant too.",
+      "source": 0
+    },
+    {
+      "label": "Online skill-based gaming",
+      "match": { "categories": ["gaming"] },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "effective_from": "2025-07-01",
+      "source": 1
+    },
+    {
+      "label": "Cash withdrawals",
+      "match": { "categories": ["cash_withdrawal"] },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": null,
+      "source": 1
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Supplier payments through the Pine Labs vendor payment platform",
+      "match": {
+        "all_spend": true,
+        "via": { "type": "partner_app", "name": "Pine Labs supplier/vendor payment platform (credit.pinelabs.com)" },
+        "detail": "Payments to GST-registered suppliers' bank accounts made with the card on Pine Labs' outward payment platform."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": null,
+      "note": "Described by the bank as a flat 1% interest on the payment, for a credit period of up to 50 days, with no other fee. Whether GST is added is not stated.",
+      "source": 0
+    },
+    {
+      "label": "Rent payments",
+      "match": { "categories": ["rent"] },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "MITC v4.20 charges every rental transaction; the product page still describes an older rule charging from the second rental transaction of a month.",
+      "source": 1
+    },
+    {
+      "label": "Fuel transactions above ₹30,000",
+      "match": { "categories": ["fuel"] },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": 30000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Business-card threshold in the MITC (₹15,000 for consumer cards); the bank lists this card among its business credit cards.",
+      "source": 1
+    },
+    {
+      "label": "Utility payments above ₹75,000 in a calendar month",
+      "match": { "categories": ["utilities"] },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 75000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Business-card threshold in the MITC (₹50,000 for consumer cards).",
+      "source": 1
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": ["education"],
+        "via": { "type": "partner_app", "name": "Third-party payment apps (CRED, NoBroker, Cheq and similar)" },
+        "detail": "No fee when paid directly on the school or college website or POS, or on international education payments."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Online skill-based gaming above ₹10,000 in a calendar month",
+      "match": { "categories": ["gaming"] },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Wallet loads above ₹10,000 in a calendar month",
+      "match": {
+        "categories": ["wallet_load"],
+        "detail": "Loads to HDFC's own PayZapp wallet are exempt."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Railway ticket purchases",
+      "match": { "merchants": ["irctc"] },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": 400,
+    "max_txn_inr": 5000,
+    "cap_inr": 250,
+    "cap_period": "statement_cycle",
+    "note": "GST on the surcharge is not refunded.",
+    "source": 1
+  },
+  "milestones": [
+    {
+      "spend_inr": 500000,
+      "period": null,
+      "benefit": "10,000 bonus reward points on yearly non-EMI spends of ₹5 lakh",
+      "reward_units": 10000,
+      "source": 0
+    },
+    {
+      "spend_inr": 800000,
+      "period": null,
+      "benefit": "A further 5,000 bonus reward points (15,000 in all) on yearly non-EMI spends of ₹8 lakh",
+      "reward_units": 5000,
+      "source": 0
+    }
+  ],
+  "lounge_access": [
+    {
+      "type": "domestic_airport",
+      "visits": 8,
+      "unlimited": false,
+      "period": "calendar_year",
+      "program": "Visa domestic lounge programme",
+      "spend_condition_inr": null,
+      "spend_condition_period": null,
+      "guest_visits": null,
+      "note": "At most 2 visits a calendar quarter. A ₹2 transaction is charged to the card at each visit. Visits beyond the quota are at the lounge's discretion and charged by the lounge. No spend condition is stated in the documents read.",
+      "source": 0
+    }
+  ],
+  "other_benefits": [
+    {
+      "type": "insurance",
+      "description": "Personal accident death and permanent total disability cover of up to ₹30 lakh: ₹5 lakh with one POS or online transaction in the 30 days before the loss, ₹10 lakh more with spends above ₹25,000 and ₹15 lakh more with spends above ₹50,000 in that period. The insurer's document linked from the page shows a policy period of Feb 2022 to Jan 2023.",
+      "source": 4
+    },
+    {
+      "type": "emi",
+      "description": "No-cost and low-cost EasyEMI options; points are reversed if a purchase is converted to SmartEMI.",
+      "source": 0
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.hdfc.bank.in/credit-cards/pine-labs-pro-credit-card",
+      "title": "Pine Labs HDFC Bank Pro Credit Card product page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+      "title": "HDFC Bank Key Fact Statement cum Most Important Terms & Conditions for Credit Cards, version 4.20 (updated 26 Nov 2026)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/pine-labs-pro-credit-card/pdfs/key-fact-sheet.pdf",
+      "title": "Key fact statement for Pine Labs HDFC Bank credit cards (undated)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/pine-pro-faq.pdf",
+      "title": "Pine Labs HDFC Bank Credit Cards FAQ (undated, 2022 launch-era)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/pine-labs-pro-credit-card/hdfc-ergo-general-insurance.pdf",
+      "title": "HDFC ERGO insurance on HDFC Bank co-brand credit cards (policy period Feb 2022 to Jan 2023)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/pine-labs-pro-credit-card/visa-lounge-program.pdf",
+      "title": "Visa domestic lounge programme lounge list",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "Status: the product page says the card is discontinued and closed to new applications, and that holders keep its features until a replacement card is issued during migration or at reissue or renewal; it is recorded as phasing_out. The bank does not name the replacement card. Network is Visa, inferred from the Visa lounge programme and the key fact statement's reference to Visa dispute rules. The 3% cashback launch offer, the 1% cashback on supplier payments and the ₹500 activation voucher all ended on 30 Sep 2022 and are not recorded. Where documents disagree, the product page (current) and MITC v4.20 (26 Nov 2026) are followed over the undated key fact statement and 2022 FAQ: interest 3.75% a month (KFS 3.6%), the MITC late-fee table, cashback cap ₹250 a month (FAQ ₹500) and cashback redemption at ₹0.20 a point (FAQ ₹0.50). The MITC fuel and utility charge thresholds for business cards are applied because the bank lists this card under its business credit cards. The milestone year basis is not stated. Eligibility was not published on the pages read; the card was offered only to Pine Labs merchants."
+}

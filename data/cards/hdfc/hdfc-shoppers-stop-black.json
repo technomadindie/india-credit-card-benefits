@@ -1,0 +1,566 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "hdfc-shoppers-stop-black",
+  "issuer": "hdfc",
+  "name": "Shoppers Stop Black HDFC Bank Credit Card",
+  "status": "active",
+  "networks": [],
+  "tier": "premium",
+  "cobrand_partner": "shoppers_stop",
+  "upi_enabled": false,
+  "summary": "Shoppers Stop co-brand earning 7% as Reward Points at Shoppers Stop and 2% elsewhere, each capped at 2,000 and 2,000 points a month. Points are worth ₹1 against Shoppers Stop vouchers and ₹0.20 as cashback.",
+  "fees": {
+    "joining": {
+      "amount_inr": 4500,
+      "gst_extra": true
+    },
+    "annual": {
+      "amount_inr": 4500,
+      "gst_extra": true
+    },
+    "annual_waiver": null,
+    "forex_markup_pct": 3.5,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 45,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 500
+    },
+    "late_payment": [
+      {
+        "due_from_inr": 0,
+        "due_to_inr": 100,
+        "fee_inr": 0
+      },
+      {
+        "due_from_inr": 101,
+        "due_to_inr": 500,
+        "fee_inr": 100
+      },
+      {
+        "due_from_inr": 501,
+        "due_to_inr": 1000,
+        "fee_inr": 500
+      },
+      {
+        "due_from_inr": 1001,
+        "due_to_inr": 5000,
+        "fee_inr": 600
+      },
+      {
+        "due_from_inr": 5001,
+        "due_to_inr": 10000,
+        "fee_inr": 750
+      },
+      {
+        "due_from_inr": 10001,
+        "due_to_inr": 25000,
+        "fee_inr": 900
+      },
+      {
+        "due_from_inr": 25001,
+        "due_to_inr": 50000,
+        "fee_inr": 1100
+      },
+      {
+        "due_from_inr": 50001,
+        "due_to_inr": null,
+        "fee_inr": 1300
+      }
+    ],
+    "reward_redemption_fee_inr": null,
+    "note": "No spend-based fee waiver is stated on the product page, T&C or FAQ; the MITC fee table shows 'NA' for the waiver. Forex markup of 3.5% is from the Aug 2024 terms notice linked from the Shoppers Stop Black page; the product pages still mention a 1% markup on international DCC transactions (older wording), and from 15 May 2026 the MITC sets 1.75% on rupee transactions made abroad or with overseas-registered merchants. Interest (3.75% a month), late-payment slabs, cash advance (2.5%, minimum ₹500) and over-limit charges are from the MITC (26 Nov 2026), which agrees with the Aug 2024 notice. Redemption: statement credit costs ₹50 per request (T&C, from 1 Aug 2024) and catalogue redemption ₹99 + GST; Shoppers Stop vouchers have no fee stated.",
+    "source": 0
+  },
+  "reward_currency": {
+    "type": "points",
+    "name": "Reward Points",
+    "default_value_inr": 1,
+    "default_value_basis": "Shoppers Stop vouchers redeemed through NetBanking (1 point = ₹1)",
+    "redemption_options": [
+      {
+        "route": "Shoppers Stop vouchers (NetBanking)",
+        "value_inr": 1,
+        "note": "1 Reward Point = ₹1 against Shoppers Stop vouchers."
+      },
+      {
+        "route": "Product catalogue",
+        "value_inr": 0.35,
+        "value_is_max": true,
+        "note": "₹99 + GST per request; points can cover up to 70% of select products/vouchers."
+      },
+      {
+        "route": "Statement credit (cashback)",
+        "value_inr": 0.2,
+        "note": "Minimum 500 points; ₹50 fee per request from 1 Aug 2024; cashback redemptions capped at 50,000 points a month."
+      },
+      {
+        "route": "Airmiles",
+        "value_inr": 0.5,
+        "value_is_max": true
+      },
+      {
+        "route": "Flights and hotels via SmartBuy",
+        "value_inr": 0.5,
+        "note": "Points can cover at most 50% of the booking; 50,000 points a month."
+      }
+    ],
+    "expiry_months": 24,
+    "never_expires": false,
+    "note": "Points are worked out on each calendar month's settled spends net of refunds and posted in the first week of the next month. Cardholders also keep earning Shoppers Stop First Citizen points from Shoppers Stop's own programme; those are separate."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "Other eligible spends: 2% as Reward Points",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 100
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month; spend beyond it earns nothing."
+        }
+      ],
+      "min_transaction_inr": 150,
+      "conditions": [
+        "Minimum transaction ₹150.",
+        "The documents do not say whether points accrue only on complete blocks of spend.",
+        "Section 2.4 of the T&C calls this the 1% category, but its own table, the product page and the illustration all give 2%; 2% is used."
+      ],
+      "source": 1
+    },
+    {
+      "id": "groceries",
+      "label": "Groceries: 2% as Reward Points, capped at 1,000 a month",
+      "match": {
+        "categories": [
+          "groceries"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 100
+      },
+      "caps": [
+        {
+          "amount": 1000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Grocery cap from 1 Jan 2023 (product page and MITC, 26 Nov 2026)."
+        }
+      ],
+      "min_transaction_inr": 150,
+      "conditions": [
+        "The card T&C (Jan 2025) lists supermarkets among non-earning spends, while the later MITC and the product page cap grocery points at 1,000 a month and the value chart counts groceries at the base rate. The later documents are followed, so groceries earn the base rate up to this cap; supermarket MCCs may still earn nothing in practice."
+      ],
+      "source": 5
+    },
+    {
+      "id": "shoppers_stop",
+      "label": "Shoppers Stop stores and website: 7% as Reward Points",
+      "match": {
+        "merchants": [
+          "shoppers_stop"
+        ],
+        "detail": "Shoppers Stop stores and official website, identified by the terminal/merchant IDs Shoppers Stop shares with the bank; other IDs do not qualify."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 7,
+        "per_inr": 100
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month. The T&C illustration shows Shoppers Stop spend past the cap earning nothing further."
+        }
+      ],
+      "min_transaction_inr": 150,
+      "conditions": [
+        "Refunds after the month closes are reversed from this category."
+      ],
+      "source": 1
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Wallet loads",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Government and tax payments",
+      "match": {
+        "categories": [
+          "government"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Fuel",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "EMI transactions of every type",
+      "match": {
+        "categories": [
+          "emi"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Insurance premiums",
+      "match": {
+        "categories": [
+          "insurance"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Jewellery and gold",
+      "match": {
+        "categories": [
+          "jewellery"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1,
+      "note": "Named in the T&C exclusions for the non-Shoppers Stop rate and in the FAQ."
+    },
+    {
+      "label": "Cash advances and travellers' cheques",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ]
+      },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps (CRED, Cheq, MobiKwik and similar)"
+        },
+        "detail": "From 1 Sep 2024 the MITC bars rewards on education payments made through third-party apps for all cards."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 5
+    },
+    {
+      "label": "Online skill-based gaming",
+      "match": {
+        "categories": [
+          "gaming"
+        ],
+        "detail": "From 1 Jul 2025, all HDFC cards (MITC)."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 5
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 5,
+      "note": "The product pages describe a 1% fee from the second rent transaction in a month and the Aug 2024 notice a ₹3,000 cap; the MITC (26 Nov 2026) charges 1% on rent capped at ₹4,999 a transaction and is followed."
+    },
+    {
+      "label": "Fuel transactions above ₹15,000",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": 15000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 5
+    },
+    {
+      "label": "Utility payments above ₹50,000 in a calendar month",
+      "match": {
+        "categories": [
+          "utilities"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 50000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total utility spend once it crosses the threshold; the ₹4,999 cap is per calendar month.",
+      "source": 5
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps (CRED, NoBroker, Cheq and similar)"
+        },
+        "detail": "No fee on payments made directly on the school/college website or POS, or on international education payments."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 5
+    },
+    {
+      "label": "Online skill-based gaming above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total gaming spend once it crosses the threshold; the ₹4,999 cap is per calendar month.",
+      "source": 5
+    },
+    {
+      "label": "Wallet loads above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "Loads to HDFC's own PayZapp wallet are exempt."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total wallet-load spend once it crosses the threshold; the ₹4,999 cap is per calendar month.",
+      "source": 5
+    },
+    {
+      "label": "Railway ticket purchases",
+      "match": {
+        "merchants": [
+          "irctc"
+        ],
+        "detail": "Railway ticket bookings."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 5
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": 400,
+    "max_txn_inr": 5000,
+    "cap_inr": 500,
+    "cap_period": "statement_cycle",
+    "note": "MITC fee table; the product page FAQ and value chart also say up to ₹500 a cycle.",
+    "source": 5
+  },
+  "milestones": [],
+  "welcome_benefits": [
+    {
+      "benefit": "Shoppers Stop voucher worth ₹1,500",
+      "reward_units": null,
+      "value_inr": 1500,
+      "condition": "Sent by Shoppers Stop on WhatsApp within 3 working days of onboarding; shown at a Shoppers Stop store counter and usable on any bill paid with this card.",
+      "source": 1
+    },
+    {
+      "benefit": "Complimentary Shoppers Stop Black membership",
+      "reward_units": null,
+      "value_inr": 4500,
+      "condition": "Given when the card is received.",
+      "source": 1
+    }
+  ],
+  "other_benefits": [
+    {
+      "type": "other",
+      "description": "Weekend offer: a single purchase of ₹50,000 or more at Shoppers Stop on a Friday, Saturday or Sunday earns bonus Reward Points, at most once a month and five times a year. The T&C (Jan 2025) gives the bonus as ₹1,500, while the product page, the Mar 2024 notice and the T&C's own illustration give 2,000 points.",
+      "source": 1
+    },
+    {
+      "type": "insurance",
+      "description": "Air accident death cover of ₹3 crore, emergency overseas hospitalisation up to ₹50 lakh and credit liability cover up to ₹9 lakh.",
+      "source": 1
+    },
+    {
+      "type": "emi",
+      "description": "Large purchases can be converted to SmartEMI (9–36 months); EMI transactions earn no points.",
+      "source": 0
+    },
+    {
+      "type": "other",
+      "description": "Zero liability for fraudulent transactions after a lost card is reported.",
+      "source": 0
+    }
+  ],
+  "eligibility": {
+    "min_income_salaried_monthly_inr": 70000,
+    "min_itr_self_employed_annual_inr": 840000,
+    "invite_only": false,
+    "note": "Indian nationals; salaried 21–60, self-employed 21–65 (annual income above ₹8.4 lakh)."
+  },
+  "sources": [
+    {
+      "url": "https://www.hdfc.bank.in/credit-cards/shoppers-stop-black-credit-card",
+      "title": "Shoppers Stop Black HDFC Bank Credit Card product page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/shoppers-stop-black-credit-card/pdfs/SS-Black-T-and-C-latest.pdf",
+      "title": "Terms & Conditions – Shoppers Stop Black HDFC Bank Credit Card (PDF dated 9 Jan 2025)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/shoppers-stop-black-credit-card/pdfs/ss-faqs.pdf",
+      "title": "Shoppers Stop HDFC Bank co-brand credit cards FAQs (updated 16 Oct 2024)",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/shoppers-stop-black-credit-card/pdfs/t-and-c-for-shoppers-stop-black.pdf",
+      "title": "Shoppers Stop HDFC Bank Credit Cards: revised features and fees from 1 Mar 2024",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/shoppers-stop-black-credit-card/pdfs/shoppers-stop-black-product-aug-24.pdf",
+      "title": "Revisions to HDFC Bank credit card terms effective 1 Aug 2024 (linked from the Shoppers Stop Black page)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+      "title": "HDFC Bank Key Fact Statement cum Most Important Terms & Conditions for Credit Cards (updated 26 Nov 2026)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "lounge_access": [
+    {
+      "type": "domestic_airport",
+      "visits": 4,
+      "unlimited": false,
+      "period": "quarter",
+      "program": null,
+      "spend_condition_inr": null,
+      "spend_condition_period": null,
+      "guest_visits": null,
+      "note": "16 a calendar year. No spend condition is stated in the T&C, product page or FAQ; the MITC lounge section does not mention this card.",
+      "source": 1
+    },
+    {
+      "type": "international_airport",
+      "visits": 2,
+      "unlimited": false,
+      "period": "quarter",
+      "program": null,
+      "spend_condition_inr": null,
+      "spend_condition_period": null,
+      "guest_visits": null,
+      "note": "8 a calendar year; how they are accessed (programme or card) is not stated.",
+      "source": 1
+    }
+  ],
+  "notes": "The card network is not stated on the product page, T&C, FAQ or MITC, or in the third-party review read, so networks is left empty; the FAQ says only the regular Shoppers Stop variant can be linked to UPI. Points replaced First Citizen points as the card's reward from 1 Mar 2024. Where documents disagree, the most recently dated is followed (MITC 26 Nov 2026 for fees and charges; card T&C 9 Jan 2025 for earning). The T&C also lists vending machines, liquor stores and bakeries as non-earning; they have no category in the vocabulary. A DesiDime search found no recent thread about this card with usable cardholder reports (CardExpert was not checked), so community_notes is omitted."
+}

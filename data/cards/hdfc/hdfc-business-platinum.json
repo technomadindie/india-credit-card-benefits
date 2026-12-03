@@ -1,0 +1,359 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "hdfc-business-platinum",
+  "issuer": "hdfc",
+  "name": "HDFC Bank Business Platinum Credit Card",
+  "status": "closed_to_new",
+  "networks": [
+    "visa"
+  ],
+  "tier": "entry",
+  "cobrand_partner": null,
+  "upi_enabled": null,
+  "summary": "Free business card no longer issued. Cashback is 0.5% of domestic retail spend in a cycle with at least ₹10,000 billed (1% at ₹50,000), plus 1% on international spend once it reaches ₹10,000 in a cycle.",
+  "fees": {
+    "joining": {
+      "amount_inr": 0,
+      "gst_extra": null,
+      "note": "The MITC fee table lists Business Platinum as free."
+    },
+    "annual": {
+      "amount_inr": 0,
+      "gst_extra": null,
+      "note": "Free, per the MITC fee table. The same row also shows a ₹30,000 annual waiver spend, which has no effect on a free card."
+    },
+    "annual_waiver": null,
+    "forex_markup_pct": null,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 45,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 500
+    },
+    "late_payment": [
+      { "due_from_inr": 0, "due_to_inr": 100, "fee_inr": 0 },
+      { "due_from_inr": 101, "due_to_inr": 500, "fee_inr": 100 },
+      { "due_from_inr": 501, "due_to_inr": 1000, "fee_inr": 500 },
+      { "due_from_inr": 1001, "due_to_inr": 5000, "fee_inr": 600 },
+      { "due_from_inr": 5001, "due_to_inr": 10000, "fee_inr": 750 },
+      { "due_from_inr": 10001, "due_to_inr": 25000, "fee_inr": 900 },
+      { "due_from_inr": 25001, "due_to_inr": 50000, "fee_inr": 1100 },
+      { "due_from_inr": 50001, "due_to_inr": null, "fee_inr": 1300 }
+    ],
+    "reward_redemption_fee_inr": 99,
+    "note": "From the bank-wide MITC (v4.20, 26 Nov 2026), which gives 3.75% a month for all variants not named separately. The ₹99 + GST fee is per catalogue redemption request for Reward Points. The forex markup for this card could not be read: the MITC fee table's forex column is missing for this row. From 15 May 2026 a 1.75% markup applies to rupee transactions abroad or with overseas-registered merchants in India. Over-limit fee 2.5% of the excess (minimum ₹550), payment return 2% (minimum ₹450), card reissue ₹199.",
+    "source": 1
+  },
+  "reward_currency": {
+    "type": "cashback",
+    "name": "Cashback (plus unvalued Reward Points)",
+    "default_value_inr": 1,
+    "default_value_basis": "Cashback shown in the next statement, ₹1 per rupee. The card's Reward Points have no published rupee value and are not counted.",
+    "redemption_options": [
+      {
+        "route": "Reward Points against the HDFC Bank rewards catalogue (products, vouchers)",
+        "value_inr": null,
+        "note": "Business Platinum is not on the bank's list of cards that can convert Reward Points to cashback, and no per-point catalogue value is published. ₹99 + GST per catalogue redemption request."
+      }
+    ],
+    "expiry_months": 24,
+    "never_expires": false,
+    "note": "The 15 May 2026 notice gives Business Platinum a base of 2 Reward Points per ₹200, earned only on whole ₹200 blocks. The product page does not mention points; it describes only the cashback. Points are valid for 2 years and are nullified if the card is unused for over 365 days. The MITC fair-usage list caps earning at 15,000 points a statement cycle for Business Platinum."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "Domestic retail spends: 0.5% cashback in a cycle with at least ₹10,000 billed (1% at ₹50,000 or more)",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 0.5
+      },
+      "conditions": [
+        "The cashback rate depends on the statement total: 0.5% on all retail spends if the statement is at least ₹10,000, and 1% if it is at least ₹50,000. Below ₹10,000 no cashback is stated. Only the 0.5% tier is modelled.",
+        "Cashback appears in the following statement.",
+        "Not given on wallet loads, fuel or international spends. International spends have their own rule.",
+        "The card also earns 2 Reward Points per ₹200 (15 May 2026 notice). Those points have no published rupee value and are not counted here."
+      ],
+      "cap_unmodelled": true,
+      "source": 0
+    },
+    {
+      "id": "international",
+      "label": "International spends: 1% cashback once they reach ₹10,000 in a statement cycle",
+      "match": {
+        "all_spend": true,
+        "modes": [
+          "international"
+        ]
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 1
+      },
+      "conditions": [
+        "Only when international spends in the statement cycle total ₹10,000 or more; below that no cashback is stated.",
+        "International spends do not get the statement-total cashback."
+      ],
+      "cap_unmodelled": true,
+      "source": 0
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Fuel",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 0
+    },
+    {
+      "label": "Wallet loads",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 0
+    },
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "Bank-wide MITC rule for Reward Points/CashPoints; the MITC does not say whether it also covers this card's statement cashback.",
+      "source": 1
+    },
+    {
+      "label": "Government and tax payments",
+      "match": {
+        "categories": [
+          "government"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "Bank-wide MITC rule for Reward Points/CashPoints; Business Platinum is not among the business cards that still earn on government payments.",
+      "source": 1
+    },
+    {
+      "label": "Online skill-based gaming",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "effective_from": "2025-07-01",
+      "source": 1
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps (CRED, Cheq, MobiKwik and similar)"
+        }
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Cash withdrawals",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Fuel transactions above ₹30,000 (business cards)",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": 30000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Utility payments above ₹75,000 in a calendar month (business cards)",
+      "match": {
+        "categories": [
+          "utilities"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 75000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total utility spend once it crosses the threshold; the ₹4,999 cap is per calendar month.",
+      "source": 1
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps (CRED, NoBroker, Cheq and similar)"
+        },
+        "detail": "No fee on payments made directly on the school/college website or POS, or on international education payments."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Online skill-based gaming above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Wallet loads above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "Loads to HDFC's own PayZapp wallet are exempt."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Railway ticket purchases",
+      "match": {
+        "merchants": [
+          "irctc"
+        ],
+        "detail": "Railway ticket bookings."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": 400,
+    "max_txn_inr": 5000,
+    "cap_inr": 500,
+    "cap_period": "statement_cycle",
+    "note": "From the product page. GST on the surcharge is not refunded (MITC).",
+    "source": 0
+  },
+  "other_benefits": [
+    {
+      "type": "other",
+      "description": "SmartPay automatic bill payments, online bill payment services, and zero liability on fraudulent use after a lost card is reported.",
+      "source": 0
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.hdfc.bank.in/business-credit-cards/business-platinum-credit-card",
+      "title": "Business Platinum Credit Card product page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+      "title": "HDFC Bank Key Fact Statement cum Most Important Terms & Conditions for Credit Cards, version 4.20 (updated 26 Nov 2026)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/generic-mailer-tnc.pdf",
+      "title": "Updates on your credit card rewards, fees & charges from 15 May 2026",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/pdf/forms-centre/credit-cards/Rewards%20Redemption%20Form.pdf",
+      "title": "HDFC Bank Rewards Redemption Form (undated)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "The bank has stopped issuing this card; existing holders keep their benefits and no successor is named. The product page describes it as a card for business owners. The product page shows only the statement-total cashback, while the 15 May 2026 notice lists a base of 2 Reward Points per ₹200 for Business Platinum. Both are recorded, but the points are not valued because no rupee value is published and the redemption form does not allow cashback conversion for this card. Because the cashback depends on the whole statement total, which the calculator cannot test, only the 0.5% tier is modelled and the 1% tier at ₹50,000 is described in conditions. The page mentions airport lounge access in India through a Visa offer, but the link goes to a debit-card lounge page and no current terms were found, so lounge access is omitted. The card-linked MITC (v1.76) is older than the bank-wide MITC v4.20, which is followed. Forex markup and eligibility could not be confirmed. No welcome, milestone or insurance benefits were found. Rent, government, gaming and education-via-app exclusions are the MITC's bank-wide reward rules; the MITC does not say whether they also apply to the statement cashback. The business-card fee thresholds (fuel above ₹30,000, utilities above ₹75,000 a month) are applied because the MITC states them for business cards in general. No community discussion of this card was found."
+}

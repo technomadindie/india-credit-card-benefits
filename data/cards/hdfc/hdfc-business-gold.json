@@ -1,0 +1,392 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "hdfc-business-gold",
+  "issuer": "hdfc",
+  "name": "HDFC Bank Business Gold Credit Card",
+  "status": "closed_to_new",
+  "networks": [],
+  "tier": "entry",
+  "cobrand_partner": null,
+  "upi_enabled": null,
+  "summary": "Older business card no longer issued. It earns 1 Reward Point per ₹200 (rupee value not published), 1% cashback on domestic airline website bookings up to ₹500 a statement and 1% cashback on utility bills, for a ₹500 annual fee.",
+  "fees": {
+    "joining": {
+      "amount_inr": 500,
+      "gst_extra": true,
+      "note": "From the product page; the card has no row in the current MITC fee table."
+    },
+    "annual": {
+      "amount_inr": 500,
+      "gst_extra": true,
+      "note": "Renewal fee from the second year, from the product page."
+    },
+    "annual_waiver": {
+      "spend_inr": 50000,
+      "period": "card_year",
+      "note": "The product page says annual spend of ₹50,000 waives the ₹500 renewal fee. It does not say which spends count."
+    },
+    "forex_markup_pct": null,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 45,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 500
+    },
+    "late_payment": [
+      { "due_from_inr": 0, "due_to_inr": 100, "fee_inr": 0 },
+      { "due_from_inr": 101, "due_to_inr": 500, "fee_inr": 100 },
+      { "due_from_inr": 501, "due_to_inr": 1000, "fee_inr": 500 },
+      { "due_from_inr": 1001, "due_to_inr": 5000, "fee_inr": 600 },
+      { "due_from_inr": 5001, "due_to_inr": 10000, "fee_inr": 750 },
+      { "due_from_inr": 10001, "due_to_inr": 25000, "fee_inr": 900 },
+      { "due_from_inr": 25001, "due_to_inr": 50000, "fee_inr": 1100 },
+      { "due_from_inr": 50001, "due_to_inr": null, "fee_inr": 1300 }
+    ],
+    "reward_redemption_fee_inr": 99,
+    "note": "Interest, cash advance, late fees and the ₹99 + GST catalogue redemption fee are from the bank-wide MITC (v4.20, 26 Nov 2026), which gives 3.75% a month for all variants not named separately. The product page still shows 3.49% a month (1.99% for cards issued against a fixed deposit); the later MITC is followed. No forex markup for this card was found in any document read; the MITC fee table has no Business Gold row and its forex column could not be read for most rows. From 15 May 2026 a 1.75% markup applies to rupee transactions abroad or with overseas-registered merchants in India. Over-limit fee 2.5% of the excess (minimum ₹550), payment return 2% (minimum ₹450), card reissue ₹199.",
+    "source": 1
+  },
+  "reward_currency": {
+    "type": "cashback",
+    "name": "Cashback (plus unvalued Reward Points)",
+    "default_value_inr": 1,
+    "default_value_basis": "Cashback credited to the card account, ₹1 per rupee. The card's Reward Points have no published rupee value and are counted as zero.",
+    "redemption_options": [
+      {
+        "route": "Reward Points against the HDFC Bank rewards catalogue (products, vouchers)",
+        "value_inr": null,
+        "note": "Business Gold is not on the bank's list of cards that can convert Reward Points to cashback, and no per-point catalogue value is published. ₹99 + GST per catalogue redemption request."
+      }
+    ],
+    "expiry_months": 24,
+    "never_expires": false,
+    "note": "Reward Points are valid for 2 years from accrual and are nullified if the card is unused for over 365 days (MITC). The bank's redemption form lists an air-miles rate of 1,000 points to 100 air miles for Gold cards, but does not say it covers Business Gold."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "Other eligible spends: 1 Reward Point per ₹200 (not valued; counted as 0%)",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 0
+      },
+      "conditions": [
+        "From 15 May 2026 the card earns 1 Reward Point per ₹200 spent, only on whole ₹200 blocks; transactions under ₹200 earn none. Before that the product page described points per ₹150.",
+        "The bank publishes no rupee value for these points and does not allow cashback conversion for this card, so the calculator counts them as zero.",
+        "Under the bank-wide MITC, Reward Points on insurance are capped at 2,000 a month, on grocery at 1,000 a month, and on utilities and telecom at 2,000 a month each. Smart EMI conversion reverses points on the converted purchase.",
+        "The MITC fair-usage list caps earning at 15,000 points a statement cycle for a group that includes 'gold' cards; it is not clear whether this means Business Gold."
+      ],
+      "source": 2
+    },
+    {
+      "id": "airline_cashback",
+      "label": "Air tickets on domestic airline websites: 1% cashback, up to ₹500 a statement",
+      "match": {
+        "categories": [
+          "flights"
+        ],
+        "modes": [
+          "online"
+        ],
+        "detail": "Tickets booked directly on domestic airlines' own websites."
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 1
+      },
+      "caps": [
+        {
+          "amount": 500,
+          "unit": "inr",
+          "period": "statement_cycle",
+          "beyond_cap": "base_rate"
+        }
+      ],
+      "conditions": [
+        "From the product page, which does not say whether Reward Points are also earned on these bookings."
+      ],
+      "source": 0
+    },
+    {
+      "id": "utility_cashback",
+      "label": "Utility bill payments: 1% cashback",
+      "match": {
+        "categories": [
+          "utilities"
+        ]
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 1
+      },
+      "conditions": [
+        "From the product page, which gives no cap or minimum. Utility spends above ₹75,000 in a calendar month attract the 1% utility fee."
+      ],
+      "source": 0
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Fuel",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "No Reward Points on fuel since 15 Apr 2016 (product page).",
+      "source": 0
+    },
+    {
+      "label": "Wallet loads",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Government and tax payments",
+      "match": {
+        "categories": [
+          "government"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "The MITC lists the business cards that still earn on government payments; Business Gold is not among them.",
+      "source": 1
+    },
+    {
+      "label": "Online skill-based gaming",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "effective_from": "2025-07-01",
+      "source": 1
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps (CRED, Cheq, MobiKwik and similar)"
+        }
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Easy EMI purchases",
+      "match": {
+        "categories": [
+          "emi"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Cash withdrawals",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Fuel transactions above ₹30,000 (business cards)",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": 30000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Utility payments above ₹75,000 in a calendar month (business cards)",
+      "match": {
+        "categories": [
+          "utilities"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 75000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total utility spend once it crosses the threshold; the ₹4,999 cap is per calendar month.",
+      "source": 1
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps (CRED, NoBroker, Cheq and similar)"
+        },
+        "detail": "No fee on payments made directly on the school/college website or POS, or on international education payments."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Online skill-based gaming above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Wallet loads above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "Loads to HDFC's own PayZapp wallet are exempt."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": 400,
+    "max_txn_inr": 5000,
+    "cap_inr": 250,
+    "cap_period": null,
+    "note": "The product page gives savings of up to ₹250 on fuel spends of ₹400 to ₹5,000 but does not state the period; other HDFC cards apply such caps per statement cycle. GST on the surcharge is not refunded (MITC).",
+    "source": 0
+  },
+  "lounge_access": [],
+  "other_benefits": [
+    {
+      "type": "travel",
+      "description": "Waiver of the surcharge on railway tickets booked through IRCTC, up to ₹500 a statement. The bank-wide 1% railway ticket fee is therefore not recorded as a spend charge for this card.",
+      "source": 0
+    },
+    {
+      "type": "other",
+      "description": "Up to 50 days of interest-free credit, SmartPay automatic utility bill payments, and zero liability on fraudulent use after a lost card is reported.",
+      "source": 0
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.hdfc.bank.in/commercial-credit-cards/business-gold-credit-card",
+      "title": "Business Gold Credit Card product page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+      "title": "HDFC Bank Key Fact Statement cum Most Important Terms & Conditions for Credit Cards, version 4.20 (updated 26 Nov 2026)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/generic-mailer-tnc.pdf",
+      "title": "Updates on your credit card rewards, fees & charges from 15 May 2026",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/commercial-credit-cards/business-gold-credit-card/most-important-terms-and-conditions.pdf",
+      "title": "MITC linked from the Business Gold page (version 2.3, updated 29 Nov 2024)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/pdf/forms-centre/credit-cards/Rewards%20Redemption%20Form.pdf",
+      "title": "HDFC Bank Rewards Redemption Form (undated)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "The bank says it has stopped issuing this card and existing holders keep their benefits; its FAQ also calls it a phased-out product and says holders will be told about an upgrade, but names no successor. The page sits in the commercial-cards section and its card-controls text refers to an authorised signatory, as do the pages for Business Freedom and Business MoneyBack, which are proprietor cards. The 15 May 2026 notice lists Business Gold with those retail business cards, so it is treated as a card for individual business owners. The network is not stated anywhere read. Neither the current MITC (v4.20) nor the older one linked from the page (v2.3) has a Business Gold row, so fees and the waiver come from the product page. Where the page and the MITC disagree (interest rate, points per ₹150 vs ₹200), the later document is followed. Reward Points are counted as zero because no rupee value is published and cashback conversion is not allowed for this card. No lounge access (FAQ). Rent, government, gaming, wallet, EMI and education-via-app exclusions are the MITC's bank-wide reward-point rules; the documents do not say whether they also apply to the airline or utility cashback. The bank-wide business-card fee thresholds (fuel above ₹30,000, utilities above ₹75,000 a month) are applied because the MITC states them for business cards in general. No eligibility, welcome, milestone or insurance terms were found; those fields are omitted. No community discussion of this card was found."
+}

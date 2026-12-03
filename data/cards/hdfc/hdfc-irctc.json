@@ -1,0 +1,658 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "hdfc-irctc",
+  "issuer": "hdfc",
+  "name": "IRCTC HDFC Bank Credit Card",
+  "status": "active",
+  "networks": [
+    "rupay"
+  ],
+  "tier": "entry",
+  "cobrand_partner": "irctc",
+  "upi_enabled": true,
+  "summary": "RuPay railway co-brand earning 5 points per ₹100 on IRCTC ticket bookings and 1 point per ₹100 elsewhere, with points worth ₹1 each against train tickets on SmartBuy, an extra 5% cashback on SmartBuy train bookings and 8 IRCTC Executive Lounge visits a year.",
+  "fees": {
+    "joining": {
+      "amount_inr": 500,
+      "gst_extra": true,
+      "note": "Levied on the 45th day after issuance (T&C)."
+    },
+    "annual": {
+      "amount_inr": 500,
+      "gst_extra": true
+    },
+    "annual_waiver": {
+      "spend_inr": 150000,
+      "period": "card_year",
+      "note": "Spend in the year before the renewal date (product page, T&C and MITC). The MITC says cash-on-call, balance transfer and cash withdrawal do not count; the documents do not say whether fuel, rent, wallet or other non-earning spends count."
+    },
+    "forex_markup_pct": null,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 45,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 500
+    },
+    "late_payment": [
+      {
+        "due_from_inr": 0,
+        "due_to_inr": 100,
+        "fee_inr": 0
+      },
+      {
+        "due_from_inr": 101,
+        "due_to_inr": 500,
+        "fee_inr": 100
+      },
+      {
+        "due_from_inr": 501,
+        "due_to_inr": 1000,
+        "fee_inr": 500
+      },
+      {
+        "due_from_inr": 1001,
+        "due_to_inr": 5000,
+        "fee_inr": 600
+      },
+      {
+        "due_from_inr": 5001,
+        "due_to_inr": 10000,
+        "fee_inr": 750
+      },
+      {
+        "due_from_inr": 10001,
+        "due_to_inr": 25000,
+        "fee_inr": 900
+      },
+      {
+        "due_from_inr": 25001,
+        "due_to_inr": 50000,
+        "fee_inr": 1100
+      },
+      {
+        "due_from_inr": 50001,
+        "due_to_inr": null,
+        "fee_inr": 1300
+      }
+    ],
+    "reward_redemption_fee_inr": 99,
+    "note": "Interest is the MITC's 'all other variants' rate; the card is not named in the lower-rate group. The ₹99 + GST fee is charged on each successful points redemption for train tickets on SmartBuy (T&C and product page FAQ). The foreign currency markup could not be read: the IRCTC row in the MITC fee table has merged cells and no card document states it. From 15 May 2026 a 1.75% markup applies to transactions billed in rupees abroad or by overseas-registered merchants in India. Over-limit fee 2.5% of the over-limit amount (minimum ₹550), payment return 2% (minimum ₹450), card reissue ₹199, add-on cards free. The product page FAQ gives a cash advance limit of 40% of the credit limit.",
+    "source": 2
+  },
+  "reward_currency": {
+    "type": "points",
+    "name": "Reward Points",
+    "default_value_inr": 1,
+    "default_value_basis": "Train ticket bookings on HDFC SmartBuy with Points + Pay (1 point = ₹1, points can cover at most 70% of the fare)",
+    "redemption_options": [
+      {
+        "route": "Train tickets via HDFC SmartBuy (IRCTC co-brand section)",
+        "value_inr": 1,
+        "note": "The only redemption route the card documents give. Minimum 100 points; points can cover at most 70% of the booking including all passengers' fares and IRCTC service charges; ₹99 + GST per redemption."
+      }
+    ],
+    "expiry_months": 24,
+    "never_expires": false,
+    "note": "The product page says points are valid 2 years from the date they are earned; the T&C instead says they expire 2 years after the last earning or redemption activity. The MITC adds that all points lapse if the card is unused for more than 365 days. Points are posted after each statement and cannot be transferred or pooled with other HDFC cards."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "Other eligible retail spends: 1 point per ₹100",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 1,
+        "per_inr": 100,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 1000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "The T&C caps points on 'other spends' at 1,000 a month and 12,000 a year (year basis not stated). The product page FAQ says spends beyond a monthly cap earn nothing."
+        }
+      ],
+      "min_transaction_inr": 100,
+      "conditions": [
+        "Points accrue only on complete ₹100 blocks of each transaction (T&C and MITC).",
+        "Merchant EMI purchases earn on the principal only; SmartEMI and Dial-an-EMI conversions earn nothing and the MITC reverses points on conversion to SmartEMI.",
+        "Points post on a statement-cycle basis from the settlement date and are adjusted for returns and refunds."
+      ],
+      "source": 1
+    },
+    {
+      "id": "irctc",
+      "label": "IRCTC ticket bookings (website and Rail Connect app): 5 points per ₹100",
+      "match": {
+        "merchants": [
+          "irctc"
+        ],
+        "detail": "Train tickets booked on the IRCTC ticketing website or Rail Connect app, and train tickets booked through the IRCTC section of HDFC SmartBuy."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 5,
+        "per_inr": 100,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 1000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "The T&C caps the 5X accrual at 1,000 points a month and 12,000 a year (year basis not stated). The product page FAQ applies the cap to the full 5 points and says spends beyond it earn nothing; whether the 1-point base continues past the cap is not stated."
+        }
+      ],
+      "min_transaction_inr": 100,
+      "conditions": [
+        "5X is 1 base point plus 4 additional points per ₹100 (T&C).",
+        "Recognised by the merchant and terminal IDs IRCTC shares with the bank; transactions on other terminal IDs earn only the base rate.",
+        "The bank also reverses the 1% IRCTC transaction charge on these bookings (see spend_charges)."
+      ],
+      "source": 1
+    },
+    {
+      "id": "smartbuy_irctc",
+      "label": "Train tickets booked through HDFC SmartBuy: extra 5% cashback on top of the 5 points per ₹100",
+      "match": {
+        "merchants": [
+          "irctc"
+        ],
+        "via": {
+          "type": "issuer_portal",
+          "name": "HDFC SmartBuy (IRCTC co-brand section)"
+        }
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 5
+      },
+      "includes_base": false,
+      "stacks_on": "direct",
+      "caps": [
+        {
+          "amount": 1000,
+          "unit": "inr",
+          "period": "month",
+          "beyond_cap": "base_rate",
+          "note": "Cashback capped at ₹1,000 a month and ₹12,000 a year (T&C and product page FAQ). Limits the cashback only; the 5 points per ₹100 continue under their own cap."
+        }
+      ],
+      "conditions": [
+        "The cashback is on top of the 5X points earned on the same booking (T&C worked example).",
+        "The T&C calls SmartBuy cashback offers dynamic and subject to change."
+      ],
+      "source": 1
+    },
+    {
+      "id": "upi",
+      "label": "UPI payments: 1 point per ₹100, capped at 500 points a month",
+      "match": {
+        "all_spend": true,
+        "modes": [
+          "upi"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 1,
+        "per_inr": 100,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 500,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month; equivalent to ₹50,000 of UPI spend (T&C fair-usage table)."
+        }
+      ],
+      "min_transaction_inr": 100,
+      "conditions": [
+        "The 1 point per ₹100 on UPI is stated on the bank's RuPay credit cards page; the 500-point monthly cap is in the card T&C and the MITC."
+      ],
+      "source": 1
+    },
+    {
+      "id": "grocery",
+      "label": "Groceries: base rate, capped at 1,000 points a month",
+      "match": {
+        "categories": [
+          "groceries"
+        ],
+        "modes": [
+          "online",
+          "offline",
+          "international"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 1,
+        "per_inr": 100,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 1000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "₹1,00,000 of grocery spend a month; the T&C also gives 12,000 a year. The documents do not say whether this cap is separate from the 1,000-point cap on other spends."
+        }
+      ],
+      "min_transaction_inr": 100,
+      "source": 1
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance premiums: base rate, capped at 2,000 points a month",
+      "match": {
+        "categories": [
+          "insurance"
+        ],
+        "modes": [
+          "online",
+          "offline",
+          "international"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 1,
+        "per_inr": 100,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "From 1 Jul 2025 (T&C and MITC); MCCs 1411, 1235, 5960, 6300, 6381."
+        }
+      ],
+      "min_transaction_inr": 100,
+      "source": 1
+    },
+    {
+      "id": "utilities",
+      "label": "Utility bills: base rate, capped at 2,000 points a month",
+      "match": {
+        "categories": [
+          "utilities"
+        ],
+        "modes": [
+          "online",
+          "offline",
+          "international"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 1,
+        "per_inr": 100,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month (T&C fair-usage table)."
+        }
+      ],
+      "min_transaction_inr": 100,
+      "source": 1
+    },
+    {
+      "id": "telecom",
+      "label": "Telecom: base rate, capped at 2,000 points a month",
+      "match": {
+        "categories": [
+          "telecom"
+        ],
+        "modes": [
+          "online",
+          "offline",
+          "international"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 1,
+        "per_inr": 100,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month; separate from the utilities cap (T&C fair-usage table)."
+        }
+      ],
+      "min_transaction_inr": 100,
+      "source": 1
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Fuel",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Wallet loads, gift or prepaid card loads and voucher purchases",
+      "match": {
+        "categories": [
+          "wallet_load",
+          "brand_vouchers"
+        ],
+        "detail": "Includes MCC 6540."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Rent and property management (maintenance, packers and movers)",
+      "match": {
+        "categories": [
+          "rent",
+          "real_estate"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Government transactions",
+      "match": {
+        "categories": [
+          "government"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Education",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "detail": "The card T&C excludes all education spends, not only those paid through third-party apps."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Online skill-based gaming",
+      "match": {
+        "categories": [
+          "gaming"
+        ],
+        "detail": "MCC 5816, from 1 Jul 2025."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Cash advances",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ]
+      },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": false,
+      "source": 1
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "IRCTC ticket bookings above ₹1,00,000 a month (1% IRCTC charge not reversed)",
+      "match": {
+        "merchants": [
+          "irctc"
+        ],
+        "detail": "The 1% railway ticket fee is reversed on bookings made on the IRCTC website or app, Rail Connect or SmartBuy, up to ₹1,000 of reversal a month; the fee on spend beyond that is borne by the cardholder."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 100000,
+      "threshold_basis": "per_month",
+      "fee_on": "amount_above_threshold",
+      "gst_extra": true,
+      "note": "Modelled from the ₹1,000 monthly reversal cap in the MITC and T&C. Reversals on cancelled tickets are also clawed back at 1% of the refund amount.",
+      "source": 2
+    },
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Fuel transactions above ₹15,000",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": 15000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Utility payments above ₹50,000 in a calendar month",
+      "match": {
+        "categories": [
+          "utilities"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 50000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total utility spend once it crosses the threshold; insurance is not treated as a utility.",
+      "source": 2
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps (CRED, NoBroker, Cheq and similar)"
+        },
+        "detail": "No fee on payments made directly on the school/college website or POS, or on international education payments."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Online skill-based gaming above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Wallet loads above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "Loads to HDFC's own PayZapp wallet are exempt."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": 400,
+    "max_txn_inr": 5000,
+    "cap_inr": 250,
+    "cap_period": "statement_cycle",
+    "note": "GST on the surcharge is not refunded. Fuel transactions above ₹15,000 also attract the 1% fuel spend charge.",
+    "source": 1
+  },
+  "welcome_benefits": [
+    {
+      "benefit": "Gift voucher worth ₹500",
+      "reward_units": null,
+      "value_inr": 500,
+      "condition": "One transaction of any amount within 37 days of issuance (product page). Issued within 90 working days after the end of the issuance month; the voucher is claimed through a link and credited as e-wallet balance. The T&C says cards issued up to 30 Sep 2025 did not get it if lifetime-free, first-year-free or given a fee reversal.",
+      "source": 0
+    }
+  ],
+  "milestones": [
+    {
+      "spend_inr": 30000,
+      "period": "quarter",
+      "benefit": "Gift voucher worth ₹500 each calendar quarter",
+      "reward_units": null,
+      "value_inr": 500,
+      "source": 1
+    }
+  ],
+  "lounge_access": [
+    {
+      "type": "railway",
+      "visits": 2,
+      "unlimited": false,
+      "period": "quarter",
+      "program": "IRCTC Executive Lounges at select railway stations",
+      "spend_condition_inr": null,
+      "spend_condition_period": null,
+      "guest_visits": 0,
+      "note": "8 a year, at most 2 a quarter, for primary and add-on cardholders with a valid train ticket. A ₹2 card-validation charge per visit is not refunded. Includes a 2-hour stay and one buffet meal; visits beyond the quota are at the lounge's discretion and charged.",
+      "source": 3
+    }
+  ],
+  "other_benefits": [
+    {
+      "type": "travel",
+      "description": "The 1% IRCTC transaction charge is reversed on bookings made on the IRCTC website or app, Rail Connect or SmartBuy, up to ₹1,000 a month.",
+      "source": 1
+    },
+    {
+      "type": "emi",
+      "description": "Merchant EMI earns points on the principal only; SmartEMI and Dial-an-EMI earn nothing.",
+      "source": 1
+    }
+  ],
+  "eligibility": {
+    "min_income_salaried_monthly_inr": 12000,
+    "min_itr_self_employed_annual_inr": 600000,
+    "invite_only": false,
+    "note": "Age 21 to 60 for salaried and 21 to 65 for self-employed applicants (product page). The card's 11-digit loyalty number must be linked to the holder's IRCTC login, using the same email, mobile number and date of birth as on the card application."
+  },
+  "sources": [
+    {
+      "url": "https://www.hdfc.bank.in/credit-cards/irctc-credit-card",
+      "title": "IRCTC HDFC Bank Credit Card product page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/irctc-credit-card/irctc-tnc-09-10-25.pdf",
+      "title": "IRCTC HDFC Bank Credit Card terms and conditions (headed 'updated as of 29 May 2025', includes the 1 Jan 2026 milestone change)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+      "title": "HDFC Bank Key Fact Statement cum Most Important Terms & Conditions for Credit Cards, version 4.20 (updated 26 Nov 2026)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/irctc-credit-card/lounge.pdf",
+      "title": "IRCTC Executive Lounge programme FAQ (updated 29 May 2026)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/press-release/2023/q1/irctc-partners-with-hdfc-bank-to-launch-indias-most-rewarding-co-branded-travel-credit-card",
+      "title": "HDFC Bank press release: IRCTC HDFC Bank Credit Card launch (1 Mar 2023), single variant on RuPay",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/credit-cards/rupay-credit-card",
+      "title": "HDFC Bank RuPay credit cards page (IRCTC card UPI earn rate)",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "Network is RuPay only, per the 2023 launch press release; the T&C refers generically to Visa, MasterCard and RuPay MCC definitions. The product page links two T&C files that are byte-identical copies (irctc-tnc-09-10-25.pdf and terms-and-conditions-irctc-hdfc-bank-credit-card.pdf) and two older copies without the 2026 milestone line (Terms-and-Conditionss.pdf and terms-and-conditions.pdf); the version with the 2026 line is cited. The T&C sets several monthly point caps (1,000 on IRCTC 5X, 1,000 on grocery, 1,000 on other spends) without saying whether they are pooled; each is modelled separately, and the yearly figure of 12,000 that accompanies each is kept in the cap notes because its year basis is not stated. The forex markup could not be confirmed from any issuer document. The MITC's ₹200-block rule does not apply: the MITC itself says this card earns on ₹100 blocks. No airport lounge, insurance or renewal benefit is described in the documents read. No community sources were checked for this card."
+}

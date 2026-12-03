@@ -1,0 +1,503 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "hdfc-pixel-go",
+  "issuer": "hdfc",
+  "name": "HDFC Bank PIXEL Go Credit Card",
+  "status": "active",
+  "networks": [
+    "visa",
+    "rupay"
+  ],
+  "tier": "entry",
+  "cobrand_partner": null,
+  "upi_enabled": true,
+  "summary": "Basic app-based card run inside PayZapp: 1% back on eligible spends and RuPay UPI payments, and 5% on SmartBuy travel and vouchers (capped at 500 a month), paid as CashPoints worth ₹1 in PayZapp.",
+  "fees": {
+    "joining": {
+      "amount_inr": 250,
+      "gst_extra": true,
+      "note": "Waived on ₹10,000 of spend within 90 days of issuance; charged anyway if the card is closed within 90 days. The product page banner says 'Lifetime Free', but its fee section and the PIXEL MITC both state this fee with spend-based waivers, so it is recorded."
+    },
+    "annual": {
+      "amount_inr": 250,
+      "gst_extra": true
+    },
+    "annual_waiver": {
+      "spend_inr": 50000,
+      "period": "card_year",
+      "note": "Spend in the 12 months before renewal; cash withdrawals do not count (PIXEL MITC)."
+    },
+    "forex_markup_pct": 3.5,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 45,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 500
+    },
+    "late_payment": [
+      {
+        "due_from_inr": 0,
+        "due_to_inr": 100,
+        "fee_inr": 0
+      },
+      {
+        "due_from_inr": 101,
+        "due_to_inr": 500,
+        "fee_inr": 100
+      },
+      {
+        "due_from_inr": 501,
+        "due_to_inr": 1000,
+        "fee_inr": 500
+      },
+      {
+        "due_from_inr": 1001,
+        "due_to_inr": 5000,
+        "fee_inr": 600
+      },
+      {
+        "due_from_inr": 5001,
+        "due_to_inr": 10000,
+        "fee_inr": 750
+      },
+      {
+        "due_from_inr": 10001,
+        "due_to_inr": 25000,
+        "fee_inr": 900
+      },
+      {
+        "due_from_inr": 25001,
+        "due_to_inr": 50000,
+        "fee_inr": 1100
+      },
+      {
+        "due_from_inr": 50001,
+        "due_to_inr": null,
+        "fee_inr": 1300
+      }
+    ],
+    "reward_redemption_fee_inr": null,
+    "note": "From the PIXEL MITC (Nov 2026). From 20 May 2026 a 1.75% markup applies to rupee transactions abroad or with overseas-registered merchants in India. Payment return 2% (min ₹450), card reissue ₹199 + GST, EMI conversion fee ₹249 + GST (from 1 Oct 2026), Easy-EMI processing up to ₹299. No redemption fee is mentioned.",
+    "source": 2
+  },
+  "reward_currency": {
+    "type": "points",
+    "name": "PIXEL CashPoints",
+    "default_value_inr": 1,
+    "default_value_basis": "Transfer to PayZapp CashPoints at 1:1 (₹1 per point), usable for brand vouchers in PayZapp",
+    "redemption_options": [
+      {
+        "route": "PayZapp CashPoints balance (brand vouchers in PayZapp)",
+        "value_inr": 1,
+        "note": "Minimum 500 CashPoints per redemption. There is no statement-credit route."
+      }
+    ],
+    "expiry_months": 24,
+    "never_expires": false,
+    "note": "Points post when the merchant settles the transaction. If the balance stays negative after reversals, the shortfall is billed to the card at ₹1 a point. Points lapse if the card is unused for more than 365 days."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "All other eligible spends: 1% as CashPoints",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 1
+      },
+      "min_transaction_inr": 100,
+      "below_minimum": "no_reward",
+      "caps": [
+        {
+          "amount": 15000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar-month fair-usage ceiling for the 1% category (PIXEL MITC, Nov 2026). The PIXEL Go T&C (Dec 2025) table says the 1% is unlimited, and one line in it mentions a 500 cap; the later MITC is followed."
+        }
+      ],
+      "conditions": [
+        "CashPoints are rounded down to a whole point per transaction.",
+        "Points are reversed if a purchase is later converted to EMI."
+      ],
+      "source": 2
+    },
+    {
+      "id": "smartbuy",
+      "label": "SmartBuy flights, hotels, bus, rail, IGP, Instant Vouchers and Apple: 5% as CashPoints",
+      "match": {
+        "categories": [
+          "flights",
+          "hotels",
+          "rail_bus",
+          "brand_vouchers"
+        ],
+        "merchants": [
+          "igp",
+          "apple"
+        ],
+        "via": {
+          "type": "issuer_portal",
+          "name": "HDFC SmartBuy"
+        },
+        "detail": "SmartBuy categories IGP, flights, hotels, bus, rail, Instant Vouchers and the Apple Imagine Tresor store; full payments only, not merchant offers listed under SmartBuy's offers section."
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 5
+      },
+      "caps": [
+        {
+          "amount": 500,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month; the T&C says spend past the cap is not considered for CashPoints."
+        }
+      ],
+      "conditions": [
+        "Cannot be combined with the card's other accelerated rates.",
+        "Not given on loan pre-closure, Smart EMI or wallet loads."
+      ],
+      "source": 1
+    },
+    {
+      "id": "upi",
+      "label": "UPI payments (PIXEL RuPay card): 1% as CashPoints",
+      "match": {
+        "all_spend": true,
+        "modes": [
+          "upi"
+        ]
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 1
+      },
+      "min_transaction_inr": 100,
+      "below_minimum": "no_reward",
+      "caps": [
+        {
+          "amount": 500,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month (T&C, RuPay FAQ and MITC)."
+        }
+      ],
+      "conditions": [
+        "P2P, cash, IPO, mutual fund and other NPCI-restricted UPI categories cannot be paid with the card."
+      ],
+      "source": 1
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance premiums: 1%, capped at 2,000 CashPoints a month",
+      "match": {
+        "categories": [
+          "insurance"
+        ],
+        "modes": [
+          "online",
+          "offline",
+          "international"
+        ]
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 1
+      },
+      "min_transaction_inr": 100,
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "PIXEL MITC, from 1 Oct 2025. The PIXEL Go T&C (Dec 2025) says 2,000 a day; the later MITC is followed."
+        }
+      ],
+      "source": 2
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Fuel",
+      "match": {
+        "categories": [
+          "fuel"
+        ],
+        "detail": "MCCs 1361, 5172, 5541, 5542, 5983, 9752, 6513, 7349, 9211, 9222, 9223, 9311, 9399, 9402, 9405, 9950 earn nothing."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Government-related transactions",
+      "match": {
+        "categories": [
+          "government"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Wallet loads, gift or prepaid card loads",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "MCC 6540."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Voucher purchases",
+      "match": {
+        "categories": [
+          "brand_vouchers"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1,
+      "note": "Instant Vouchers bought on SmartBuy are the exception and earn 5% under the SmartBuy rule."
+    },
+    {
+      "label": "EMI transactions",
+      "match": {
+        "categories": [
+          "emi"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1,
+      "note": "Includes purchases converted to EMI later, whose CashPoints are reversed."
+    },
+    {
+      "label": "Online skill-based gaming",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2,
+      "note": "From 1 Oct 2025 (PIXEL MITC)."
+    },
+    {
+      "label": "Cash withdrawals",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ]
+      },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": null,
+      "source": 1
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Fuel transactions above ₹15,000",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": 15000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Utility payments above ₹50,000 in a calendar month",
+      "match": {
+        "categories": [
+          "utilities"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 50000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total utility spend once it crosses the threshold; the ₹4,999 cap is per calendar month. Insurance is not treated as a utility.",
+      "source": 2
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps (CRED, NoBroker, Cheq and similar)"
+        },
+        "detail": "No fee on payments made directly on the school/college website or POS, or on international education payments."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Online skill-based gaming above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total gaming spend once it crosses the threshold; the ₹4,999 cap is per calendar month.",
+      "source": 2
+    },
+    {
+      "label": "Wallet loads above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "Loads to HDFC's own PayZapp wallet are exempt."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total wallet-load spend once it crosses the threshold; the ₹4,999 cap is per calendar month.",
+      "source": 2
+    },
+    {
+      "label": "Railway ticket purchases",
+      "match": {
+        "merchants": [
+          "irctc"
+        ],
+        "detail": "Railway ticket bookings."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": 400,
+    "max_txn_inr": 5000,
+    "cap_inr": 250,
+    "cap_period": "statement_cycle",
+    "note": "Not on UPI fuel payments, which carry no surcharge. GST on the surcharge is not refunded.",
+    "source": 1
+  },
+  "lounge_access": [],
+  "other_benefits": [
+    {
+      "type": "emi",
+      "description": "One-tap conversion of purchases or the outstanding balance to EMI in PayZapp (converted spends lose their CashPoints).",
+      "source": 0
+    },
+    {
+      "type": "other",
+      "description": "Choice of billing date in PayZapp; Visa physical card plus a digital RuPay card for UPI on one combined limit and statement; an FD-backed version is available via PayZapp.",
+      "source": 0
+    }
+  ],
+  "eligibility": {
+    "min_income_salaried_monthly_inr": 12000,
+    "min_itr_self_employed_annual_inr": 600000,
+    "invite_only": false,
+    "note": "Age 21 to 60 (salaried) or 21 to 65 (self-employed). Applied for and managed only through PayZapp. Per the PIXEL MITC, holders of another HDFC Bank credit card cannot apply, only one PIXEL variant can be held, and closed PIXEL cardholders cannot re-apply. An FD-backed variant needs no income proof (limit up to 90% of the FD)."
+  },
+  "sources": [
+    {
+      "url": "https://www.hdfc.bank.in/credit-cards/pixel-go-credit-card",
+      "title": "HDFC Bank PIXEL Go Credit Card product page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/pixel-go-credit-card/pdfs/t-c-pixel-go.pdf",
+      "title": "PIXEL Go Credit Card terms and conditions (updated 22 Dec 2025)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/MITC-PIXEL-Credit-Card-12Aug-26-1.pdf",
+      "title": "Key Fact Statement cum MITC for PIXEL Credit Cards (updated 25 Nov 2026)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/pixel-go-credit-card/pdfs/pixel-rupay-credit-card-faqs.pdf",
+      "title": "PIXEL RuPay Credit Card FAQs",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "Networks: the product page and RuPay FAQ describe Visa (physical) and RuPay (digital) cards; the PIXEL MITC also mentions Mastercard for Play and Go, which is not recorded. The SmartBuy rate comes from the card's own T&C, not the general SmartBuy offer terms (which were not read). The Swiggy Dineout offers in the T&C expired (Dec 2024 for Go, Dec 2025 for Play) and are not recorded; the product page still mentions 10% off via Swiggy Dineout without terms. Lounge access is recorded as none: no PIXEL document lists any. Welcome and milestone benefits other than the fee waivers were not found and are omitted. Where the card T&C and the later PIXEL MITC (Nov 2026) differ, the MITC is followed."
+}

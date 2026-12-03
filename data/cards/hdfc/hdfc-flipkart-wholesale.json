@@ -1,0 +1,470 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "hdfc-flipkart-wholesale",
+  "issuer": "hdfc",
+  "name": "Flipkart Wholesale HDFC Bank Credit Card",
+  "status": "phasing_out",
+  "networks": [
+    "diners"
+  ],
+  "tier": "entry",
+  "cobrand_partner": "flipkart_wholesale",
+  "upi_enabled": false,
+  "summary": "Business co-brand for Flipkart Wholesale (Best Price) buyers being phased out: cardholders are being moved to another HDFC business card by 7 Dec 2026, and no cashback is earned on spends from 1 Dec 2026.",
+  "fees": {
+    "joining": {
+      "amount_inr": 0,
+      "gst_extra": null,
+      "note": "No joining fee (fees page and card FAQ)."
+    },
+    "annual": {
+      "amount_inr": 499,
+      "gst_extra": true
+    },
+    "annual_waiver": {
+      "spend_inr": 300000,
+      "period": "card_year",
+      "note": "Spend in the year before the renewal date. The MITC says cash-on-call, balance transfer and cash withdrawal do not count."
+    },
+    "forex_markup_pct": 3.5,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 45,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 500
+    },
+    "late_payment": [
+      {
+        "due_from_inr": 0,
+        "due_to_inr": 100,
+        "fee_inr": 0
+      },
+      {
+        "due_from_inr": 101,
+        "due_to_inr": 500,
+        "fee_inr": 100
+      },
+      {
+        "due_from_inr": 501,
+        "due_to_inr": 1000,
+        "fee_inr": 500
+      },
+      {
+        "due_from_inr": 1001,
+        "due_to_inr": 5000,
+        "fee_inr": 600
+      },
+      {
+        "due_from_inr": 5001,
+        "due_to_inr": 10000,
+        "fee_inr": 750
+      },
+      {
+        "due_from_inr": 10001,
+        "due_to_inr": 25000,
+        "fee_inr": 900
+      },
+      {
+        "due_from_inr": 25001,
+        "due_to_inr": 50000,
+        "fee_inr": 1100
+      },
+      {
+        "due_from_inr": 50001,
+        "due_to_inr": null,
+        "fee_inr": 1300
+      }
+    ],
+    "reward_redemption_fee_inr": 0,
+    "note": "Annual fee, waiver and forex markup are from the card's fees page; the 3.5% markup is stated there for all international or cross-currency transactions. Interest, cash advance and late-fee slabs are from the bank-wide MITC v4.20 (26 Nov 2026), which lists no separate rate for this card. Cashback is credited automatically to the next statement, so no redemption fee applies. From 15 May 2026 a 1.75% markup applies to rupee transactions abroad or with overseas-registered merchants. Over-limit 2.5% (min ₹550), payment return 2% (min ₹450). The fees page gives card reissue as ₹100; the MITC gives ₹199 for non-metal cards.",
+    "source": 5
+  },
+  "reward_currency": {
+    "type": "cashback",
+    "name": "CashBack",
+    "default_value_inr": 1,
+    "default_value_basis": "Cashback is credited against the next statement automatically",
+    "redemption_options": [
+      {
+        "route": "Automatic statement credit",
+        "value_inr": 1,
+        "note": "Cashback earned in a calendar month is adjusted in the statement of the following month, with no minimum balance."
+      }
+    ],
+    "expiry_months": null,
+    "never_expires": null,
+    "note": "Cashback is auto-credited, so expiry does not normally arise. The product page still carries a generic line that unredeemed points lapse after 2 years. Cashback stopped accruing on spends from 1 Dec 2026; November 2026 cashback is credited in the first week of December 2026."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "All other spends: 1% cashback (ended 30 Nov 2026)",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 1
+      },
+      "caps": [
+        {
+          "amount": 25000,
+          "unit": "inr",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month; the MITC fair-usage clause sets ₹25,000 a month as the most cashback under the 1% category on Flipkart cards."
+        }
+      ],
+      "conditions": [
+        "No minimum transaction amount.",
+        "Cashback is reversed if the purchase is reversed.",
+        "No cashback on any spend from 1 Dec 2026 while the card is migrated."
+      ],
+      "effective_to": "2026-11-30",
+      "source": 2
+    },
+    {
+      "id": "business_essentials",
+      "label": "Telecom, utility, government and tax payments: 5% cashback, up to ₹250 a month (ended 30 Nov 2026)",
+      "match": {
+        "categories": [
+          "telecom",
+          "utilities",
+          "government"
+        ],
+        "detail": "Identified by MCC as classified by the network. Tax payments are included in the government category; the MITC lets government spends earn on this card."
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 5
+      },
+      "caps": [
+        {
+          "amount": 250,
+          "unit": "inr",
+          "period": "month",
+          "beyond_cap": null,
+          "note": "Calendar month. The documents do not say whether spend beyond the cap earns the 1% rate."
+        }
+      ],
+      "conditions": [
+        "The card FAQ says up to ₹250 'per statement' in one place; the T&C, product page and later FAQ answers say per calendar month."
+      ],
+      "effective_to": "2026-11-30",
+      "source": 3
+    },
+    {
+      "id": "flipkart_wholesale",
+      "label": "Flipkart Wholesale online spends: 5% cashback, up to ₹2,000 a month (ended 30 Nov 2026)",
+      "match": {
+        "merchants": [
+          "flipkart_wholesale"
+        ],
+        "modes": [
+          "online"
+        ],
+        "detail": "Recognised by the terminal IDs Flipkart Wholesale shares with the bank."
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 5
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "inr",
+          "period": "month",
+          "beyond_cap": null,
+          "note": "Calendar month. The documents do not say whether spend beyond the cap earns 1%."
+        }
+      ],
+      "conditions": [
+        "Purchases not recognised by Flipkart Wholesale's terminal IDs get no 5% cashback."
+      ],
+      "effective_to": "2026-11-30",
+      "source": 3
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Fuel",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 3
+    },
+    {
+      "label": "Wallet and prepaid instrument loads",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 3
+    },
+    {
+      "label": "EMI purchases",
+      "match": {
+        "categories": [
+          "emi"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "The card FAQ says direct EMI purchases do not earn cashback.",
+      "source": 2
+    },
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 0
+    },
+    {
+      "label": "Education payments",
+      "match": {
+        "categories": [
+          "education"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "The MITC lists 'Flipkart Business' among business cards on which education transactions earn nothing.",
+      "source": 1
+    },
+    {
+      "label": "Online skill-based gaming",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Cash withdrawals",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ]
+      },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": null,
+      "source": 1
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "The card's fees page still shows a ₹3,000 cap; the MITC v4.20 cap of ₹4,999 is followed.",
+      "source": 1
+    },
+    {
+      "label": "Fuel transactions above ₹30,000 (business cards)",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": 30000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "The fees page shows a ₹3,000 cap; MITC v4.20 says ₹4,999.",
+      "source": 1
+    },
+    {
+      "label": "Utility payments above ₹75,000 in a calendar month (business cards)",
+      "match": {
+        "categories": [
+          "utilities"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 75000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps (CRED, NoBroker, Cheq and similar)"
+        },
+        "detail": "No fee when paid directly on the school/college website or POS, or on international education payments."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Online skill-based gaming above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Wallet loads above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "PayZapp loads are exempt."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Railway ticket purchases",
+      "match": {
+        "merchants": [
+          "irctc"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": 400,
+    "max_txn_inr": 5000,
+    "cap_inr": 250,
+    "cap_period": "statement_cycle",
+    "note": "Product page and T&C give ₹250 per statement cycle; the card FAQ gives the eligible range as ₹400 to ₹2,000 and the MITC fee table suggests ₹400 to ₹5,000 (merged cell). GST on the surcharge is not refunded. All product features were discontinued from 1 Dec 2026 per the migration FAQ.",
+    "source": 0
+  },
+  "welcome_benefits": [
+    {
+      "benefit": "₹500 cashback on each of the first 3 purchases on Flipkart Wholesale online platforms within 90 days (₹1,500 in all)",
+      "reward_units": null,
+      "value_inr": 1500,
+      "condition": "Minimum ₹2,000 per transaction, on Flipkart Wholesale online platforms only. No longer relevant as the card is closed to new applicants.",
+      "source": 0
+    }
+  ],
+  "other_benefits": [
+    {
+      "type": "emi",
+      "description": "Large purchases can be converted to SmartEMI after purchase; EMI purchases earn no cashback.",
+      "source": 0
+    },
+    {
+      "type": "other",
+      "description": "Zero liability on fraudulent transactions after a lost card is reported.",
+      "source": 0
+    }
+  ],
+  "eligibility": {
+    "min_income_salaried_monthly_inr": null,
+    "min_itr_self_employed_annual_inr": 600000,
+    "invite_only": false,
+    "note": "Self-employed Indian nationals aged 21 to 65. The card was issued to Flipkart Wholesale customers (resellers and wholesalers) who applied through the Flipkart Wholesale / Best Price platforms. Not open for new applications while the programme is phased out."
+  },
+  "sources": [
+    {
+      "url": "https://www.hdfc.bank.in/business-credit-cards/flipkart-wholesale-credit-card",
+      "title": "Flipkart Wholesale HDFC Bank Credit Card product page (with phase-out notice)",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+      "title": "HDFC Bank Key Fact Statement cum Most Important Terms & Conditions for Credit Cards, version 4.20 (updated 26 Nov 2026)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/flipkart-wholesale-credit-card/FAQ-flipkart-wholesale-card-03jan2025.pdf",
+      "title": "Flipkart Wholesale HDFC Bank Co-brand Credit Card FAQ (31 Jan 2025)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/flipkart-wholesale-credit-card/flipkart-wholesale-hdfc-bank-cobrand-credit-card.pdf",
+      "title": "Flipkart Wholesale HDFC Bank Co-brand Credit Card product offer T&C (1 Oct 2024)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/flipkart-wholesale-credit-card/Migration-FAQ-24-09-25-Flipkart.pdf",
+      "title": "Flipkart Wholesale HDFC Bank Card migration FAQ (communication of 31 Oct 2026)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/business-credit-cards/flipkart-wholesale-credit-card/fees-and-charges",
+      "title": "Flipkart Wholesale HDFC Bank Credit Card fees and charges page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "Phase-out: the bank wrote to cardholders on 31 Oct 2026; cards are being migrated to another HDFC Bank business credit card by 7 Dec 2026. The bank does not name the replacement (it varies by cardholder and is given in the SMS/email), so successor_cards is left out. Cashback and all product features stopped from 1 Dec 2026, so every earn rule carries effective_to 2026-11-30. Blocked cards are not migrated and can still be used. Older launch offers (an extra 5% up to ₹3,000 a month for customers onboarded Feb-May 2024; 5% also offline for Aug-Nov 2024 onboarding; OTT vouchers to Dec 2024) have expired and are left out. Network is Diners Club per the card FAQ (cashback category MCCs come from the network partner, Diners). Where the fees page and the MITC disagree on charge caps, the later MITC v4.20 is followed. Fees page fetched with curl after the site served WebFetch normally."
+}

@@ -1,0 +1,585 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "hdfc-indianoil",
+  "issuer": "hdfc",
+  "name": "Indian Oil HDFC Bank Credit Card",
+  "status": "active",
+  "networks": [
+    "visa",
+    "rupay"
+  ],
+  "tier": "entry",
+  "cobrand_partner": "iocl",
+  "upi_enabled": true,
+  "summary": "Fuel co-brand earning Fuel Points: 5% at IndianOil pumps, groceries and bill payments (each with a small monthly cap) and 1 point per ₹150 elsewhere. Points convert to IndianOil XTRAREWARDS for free fuel at ₹0.96 each.",
+  "fees": {
+    "joining": {
+      "amount_inr": 500,
+      "gst_extra": true
+    },
+    "annual": {
+      "amount_inr": 500,
+      "gst_extra": true
+    },
+    "annual_waiver": {
+      "spend_inr": 50000,
+      "period": "card_year",
+      "note": "The product page says ₹50,000 in the first year waives the renewal fee; the MITC gives ₹50,000 a year. Cash on call, balance transfer and cash withdrawal do not count (MITC); nothing else is said about which spends count."
+    },
+    "forex_markup_pct": 3.5,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 45,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 500
+    },
+    "late_payment": [
+      {
+        "due_from_inr": 0,
+        "due_to_inr": 100,
+        "fee_inr": 0
+      },
+      {
+        "due_from_inr": 101,
+        "due_to_inr": 500,
+        "fee_inr": 100
+      },
+      {
+        "due_from_inr": 501,
+        "due_to_inr": 1000,
+        "fee_inr": 500
+      },
+      {
+        "due_from_inr": 1001,
+        "due_to_inr": 5000,
+        "fee_inr": 600
+      },
+      {
+        "due_from_inr": 5001,
+        "due_to_inr": 10000,
+        "fee_inr": 750
+      },
+      {
+        "due_from_inr": 10001,
+        "due_to_inr": 25000,
+        "fee_inr": 900
+      },
+      {
+        "due_from_inr": 25001,
+        "due_to_inr": 50000,
+        "fee_inr": 1100
+      },
+      {
+        "due_from_inr": 50001,
+        "due_to_inr": null,
+        "fee_inr": 1300
+      }
+    ],
+    "reward_redemption_fee_inr": null,
+    "note": "Forex markup is from the product and fees pages (the MITC fee-table cell could not be read). Interest is the MITC rate for all other variants (3.75% a month); the card's fees page still shows 3.49% a month (41.88% a year), and the later MITC is followed. Redemption fees depend on the route: conversion to XTRAREWARDS has no fee stated, statement credit costs ₹50 and catalogue redemption ₹99 + GST per request (T&C and MITC). Late-payment slabs, cash advance (2.5%, minimum ₹500), over-limit (2.5%, minimum ₹550) and reissue (₹199) charges are from the MITC; the fees page still lists ₹100 for reissue. From 15 May 2026 a 1.75% markup applies to rupee transactions made abroad or with overseas-registered merchants (MITC).",
+    "source": 0
+  },
+  "reward_currency": {
+    "type": "points",
+    "name": "Fuel Points",
+    "default_value_inr": 0.96,
+    "default_value_basis": "Free fuel at participating IndianOil outlets after converting to XTRAREWARDS points (1 Fuel Point = 3 XRP = ₹0.96)",
+    "redemption_options": [
+      {
+        "route": "IndianOil XTRAREWARDS (free fuel)",
+        "value_inr": 0.96,
+        "note": "Convert in NetBanking or the mobile app in multiples of 500 Fuel Points (minimum 500); XRP land in 3–4 working days and are spent at participating IndianOil outlets, fully or part-paying a fuel bill. The XTRAREWARDS mobile number must match the one with the bank."
+      },
+      {
+        "route": "Statement credit (cashback)",
+        "value_inr": 0.2,
+        "note": "Minimum balance 12,500 Fuel Points; ₹50 fee per request from 1 Aug 2024. Cashback redemption capped at 50,000 points a month."
+      },
+      {
+        "route": "Rewards catalogue (NetBanking/SmartBuy)",
+        "value_inr": 0.2,
+        "value_is_max": true,
+        "note": "₹99 + GST per request; points can cover up to 70% of select products/vouchers."
+      },
+      {
+        "route": "Flights and hotels via SmartBuy",
+        "value_inr": 0.2,
+        "note": "Points can cover at most 50% of the booking; 50,000 points a month."
+      }
+    ],
+    "expiry_months": 24,
+    "never_expires": false,
+    "note": "Fuel Points are totalled for each calendar month (by settlement date, net of refunds) and posted in the first week of the next month, after the monthly caps are applied. Changing the registered mobile number creates a new XTRAREWARDS ID and points on the old ID lapse. After the card is closed or upgraded, Fuel Points can no longer be converted to XTRAREWARDS."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "Other eligible spends: 1 Fuel Point per ₹150",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 1,
+        "per_inr": 150
+      },
+      "caps": [
+        {
+          "amount": 25000,
+          "unit": "reward_units",
+          "period": "statement_cycle",
+          "beyond_cap": "no_reward",
+          "note": "MITC fair-usage ceiling of 25,000 points per statement cycle for IOCL cards (card-wide)."
+        }
+      ],
+      "min_transaction_inr": 150,
+      "conditions": [
+        "Minimum transaction of ₹150 (T&C table).",
+        "The documents do not say whether points accrue only on complete ₹150 blocks; the T&C examples use exact multiples.",
+        "Points reversed on refunds after the month closes are taken from this category."
+      ],
+      "source": 1
+    },
+    {
+      "id": "upi",
+      "label": "UPI payments (RuPay variant): 1 Fuel Point per ₹150, capped at 500 a month",
+      "match": {
+        "all_spend": true,
+        "modes": [
+          "upi"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 1,
+        "per_inr": 150
+      },
+      "caps": [
+        {
+          "amount": 500,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month; applies to all credit-card UPI purchases (T&C and MITC)."
+        }
+      ],
+      "min_transaction_inr": 150,
+      "conditions": [
+        "UPI payments at IndianOil outlets do not get 5% (product page FAQ).",
+        "The documents do not say whether grocery or bill payments made by UPI get 5%."
+      ],
+      "source": 1
+    },
+    {
+      "id": "indianoil_fuel",
+      "label": "Fuel at IndianOil outlets: 5% as Fuel Points, capped at 150 a month",
+      "match": {
+        "merchants": [
+          "iocl"
+        ],
+        "modes": [
+          "online",
+          "offline",
+          "international"
+        ],
+        "detail": "Card swipes on authorised IndianOil POS terminals whose terminal/merchant IDs IndianOil has shared with the bank. Other terminals at IndianOil pumps do not qualify."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 5,
+        "per_inr": 100
+      },
+      "caps": [
+        {
+          "amount": 150,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "250 Fuel Points a month for the first 6 months from card issue, 150 a month after that (T&C, product page FAQ and value chart). The product page's benefit list prints this cap under the 'other purchases' line, which the T&C contradicts; the T&C is followed."
+        }
+      ],
+      "conditions": [
+        "Not on UPI payments. Whether UPI payments at IndianOil pumps earn the 1-per-₹150 rate is not stated (the linked UPI terms could not be read); they are treated here as fuel, which earns nothing.",
+        "Fuel at other companies' pumps earns nothing."
+      ],
+      "source": 1
+    },
+    {
+      "id": "groceries",
+      "label": "Groceries: 5% as Fuel Points, capped at 100 a month",
+      "match": {
+        "categories": [
+          "groceries"
+        ],
+        "detail": "MCCs 5411, 5499 and 5462."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 5,
+        "per_inr": 100
+      },
+      "caps": [
+        {
+          "amount": 100,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month, groceries only."
+        }
+      ],
+      "min_transaction_inr": 150,
+      "conditions": [
+        "Eligibility is decided by the MCC the merchant sends; mixed online orders (for example on Amazon) do not qualify.",
+        "The same T&C also lists supermarkets and bakeries among non-earning spends, which conflicts with MCC 5411 and 5462 being in the 5% list; the explicit 5% inclusion is followed."
+      ],
+      "source": 1
+    },
+    {
+      "id": "bill_payments",
+      "label": "Utility and telecom bill payments: 5% as Fuel Points, capped at 100 a month",
+      "match": {
+        "categories": [
+          "utilities",
+          "telecom"
+        ],
+        "detail": "MCCs 4814, 4899 and 4900, online or at POS."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 5,
+        "per_inr": 100
+      },
+      "caps": [
+        {
+          "amount": 100,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month, one cap across utility and telecom bills."
+        }
+      ],
+      "min_transaction_inr": 150,
+      "source": 1
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Fuel at non-IndianOil pumps",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Wallet loads",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Government and tax payments",
+      "match": {
+        "categories": [
+          "government"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "EMI transactions of every type",
+      "match": {
+        "categories": [
+          "emi"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1,
+      "note": "The MITC also reverses points if a purchase is converted to SmartEMI."
+    },
+    {
+      "label": "Insurance premiums",
+      "match": {
+        "categories": [
+          "insurance"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Jewellery and gold",
+      "match": {
+        "categories": [
+          "jewellery"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Cash advances and travellers' cheques",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ]
+      },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps (CRED, Cheq, MobiKwik and similar)"
+        },
+        "detail": "From 1 Sep 2024 the MITC bars rewards on education payments made through third-party apps for all cards."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    },
+    {
+      "label": "Online skill-based gaming",
+      "match": {
+        "categories": [
+          "gaming"
+        ],
+        "detail": "From 1 Jul 2025, all HDFC cards (MITC)."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2,
+      "note": "The product page and fees page still cap the rent fee at ₹3,000 a transaction (Aug 2024 terms); the later MITC (26 Nov 2026) caps it at ₹4,999 and is followed."
+    },
+    {
+      "label": "Fuel transactions above ₹15,000",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": 15000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Utility payments above ₹50,000 in a calendar month",
+      "match": {
+        "categories": [
+          "utilities"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 50000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total utility spend once it crosses the threshold; the ₹4,999 cap is per calendar month.",
+      "source": 2
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps (CRED, NoBroker, Cheq and similar)"
+        },
+        "detail": "No fee on payments made directly on the school/college website or POS, or on international education payments."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Online skill-based gaming above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total gaming spend once it crosses the threshold; the ₹4,999 cap is per calendar month.",
+      "source": 2
+    },
+    {
+      "label": "Wallet loads above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "Loads to HDFC's own PayZapp wallet are exempt."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total wallet-load spend once it crosses the threshold; the ₹4,999 cap is per calendar month.",
+      "source": 2
+    },
+    {
+      "label": "Railway ticket purchases",
+      "match": {
+        "merchants": [
+          "irctc"
+        ],
+        "detail": "Railway ticket bookings."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": 400,
+    "max_txn_inr": 5000,
+    "cap_inr": 250,
+    "cap_period": "statement_cycle",
+    "note": "Valid at all fuel stations in India. Maximum transaction of ₹5,000 is from the MITC; GST on the surcharge is not refunded.",
+    "source": 2
+  },
+  "milestones": [],
+  "welcome_benefits": [
+    {
+      "benefit": "₹250 voucher on card activation",
+      "reward_units": null,
+      "value_inr": 250,
+      "condition": "At least one transaction (any amount) within 37 days of card issue; sent by SMS link with a code. Blocked or closed cards are not eligible.",
+      "source": 1
+    },
+    {
+      "benefit": "Complimentary IndianOil XTRAREWARDS Program membership",
+      "reward_units": null,
+      "value_inr": null,
+      "condition": "Created automatically from the registered mobile number when the card is issued.",
+      "source": 1
+    }
+  ],
+  "lounge_access": [],
+  "other_benefits": [
+    {
+      "type": "emi",
+      "description": "Large purchases can be converted to SmartEMI after purchase; EMI transactions earn no Fuel Points.",
+      "source": 0
+    },
+    {
+      "type": "other",
+      "description": "Zero liability for fraudulent transactions after a lost card is reported.",
+      "source": 0
+    }
+  ],
+  "eligibility": {
+    "min_income_salaried_monthly_inr": 10000,
+    "min_itr_self_employed_annual_inr": 600000,
+    "invite_only": false,
+    "note": "Indian nationals; salaried 21–60 (net monthly income above ₹10,000), self-employed 21–65 (ITR above ₹6 lakh)."
+  },
+  "sources": [
+    {
+      "url": "https://www.hdfc.bank.in/credit-cards/indianoil-hdfc-bank-credit-card",
+      "title": "Indian Oil HDFC Bank Credit Card product page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/indian-oil-hdfc-bank-credit-card/T-and-C-Indian-Oil-Credit-Card.pdf",
+      "title": "Terms & Conditions – Indian Oil HDFC Bank Credit Card (PDF dated 26 Nov 2026)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+      "title": "HDFC Bank Key Fact Statement cum Most Important Terms & Conditions for Credit Cards (updated 26 Nov 2026)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/credit-cards/indianoil-hdfc-bank-credit-card/fees-and-charges",
+      "title": "IndianOil HDFC Bank Credit Card fees and charges page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "Where documents disagree, the most recently dated is followed: the MITC (26 Nov 2026) for interest, rent fee cap and reissue charge, and the card T&C (PDF dated 26 Nov 2026) for earn rates and caps. The 'up to 50 litres a year' headline assumes the value-chart spend mix (₹5,000 fuel, ₹3,000 groceries, ₹3,000 utilities, ₹12,000 other a month). Networks: the T&C works an example on the RuPay variant and the FAQ refers to Visa/RuPay MCCs; no Mastercard variant was found. No airport lounge benefit is listed on the product page, T&C or MITC lounge section. The product page and T&C state no spend milestones. The T&C also lists vending machines, liquor stores and bakeries as non-earning; they have no category in the vocabulary. The product page's link to UPI terms for this card points to an internal bank host and could not be read. A DesiDime search found no recent thread about this card with usable cardholder reports (CardExpert was not checked), so community_notes is omitted."
+}

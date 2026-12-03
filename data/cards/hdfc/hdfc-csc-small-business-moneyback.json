@@ -1,0 +1,453 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "hdfc-csc-small-business-moneyback",
+  "issuer": "hdfc",
+  "name": "CSC Small Business MoneyBack Credit Card",
+  "status": "closed_to_new",
+  "networks": [],
+  "tier": "entry",
+  "cobrand_partner": null,
+  "upi_enabled": null,
+  "summary": "Low-fee small-business card, no longer issued, earning 4 Reward Points per ₹200 online and 2 elsewhere, 5X on fuel, and 5% cashback (up to ₹250 a statement) on utility, telecom and tax payments in months with ₹10,000 of spend.",
+  "fees": {
+    "joining": {
+      "amount_inr": 250,
+      "gst_extra": true,
+      "note": "₹250 on the product page and in the MITC v4.20; the separate fees page FAQ says ₹500. The MITC and product page are followed."
+    },
+    "annual": {
+      "amount_inr": 250,
+      "gst_extra": true,
+      "note": "Same conflict as the joining fee: the fees page FAQ gives ₹500 for renewal."
+    },
+    "annual_waiver": {
+      "spend_inr": 25000,
+      "period": "card_year",
+      "note": "Spend in the previous 12 months. The MITC says cash-on-call, balance transfer and cash withdrawal do not count."
+    },
+    "forex_markup_pct": 3.5,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 45,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 500
+    },
+    "late_payment": [
+      { "due_from_inr": 0, "due_to_inr": 100, "fee_inr": 0 },
+      { "due_from_inr": 101, "due_to_inr": 500, "fee_inr": 100 },
+      { "due_from_inr": 501, "due_to_inr": 1000, "fee_inr": 500 },
+      { "due_from_inr": 1001, "due_to_inr": 5000, "fee_inr": 600 },
+      { "due_from_inr": 5001, "due_to_inr": 10000, "fee_inr": 750 },
+      { "due_from_inr": 10001, "due_to_inr": 25000, "fee_inr": 900 },
+      { "due_from_inr": 25001, "due_to_inr": 50000, "fee_inr": 1100 },
+      { "due_from_inr": 50001, "due_to_inr": null, "fee_inr": 1300 }
+    ],
+    "reward_redemption_fee_inr": 99,
+    "note": "Interest, cash advance and late fees from the MITC v4.20 (26 Nov 2026). The 3.5% forex markup is from the card's fees page FAQ only. From 15 May 2026 a 1.75% markup applies to rupee transactions abroad or with overseas-registered merchants in India. ₹99 + GST per redemption request (product and fees pages). The fees page FAQ gives card reissue as ₹100, but the 15 May 2026 notice and MITC set ₹199 for non-metal cards. Over-limit 2.5% (minimum ₹550), payment return 2% (minimum ₹450), add-on cards free.",
+    "source": 2
+  },
+  "reward_currency": {
+    "type": "points",
+    "name": "Reward Points",
+    "default_value_inr": 0.2,
+    "default_value_basis": "Statement credit as given on the product page (100 points = up to ₹20; minimum 2,500 points)",
+    "redemption_options": [
+      {
+        "route": "Statement credit (cashback)",
+        "value_inr": 0.2,
+        "value_is_max": true,
+        "note": "Product page and FAQ give up to ₹0.20 per point. The MITC's 1 Nov 2025 value list does not name this card; the similar Business MoneyBack card was cut to ₹0.15, so this figure may be out of date. Minimum 2,500 points; at most 50,000 points a calendar month."
+      },
+      {
+        "route": "Gifts and airmiles from the rewards catalogue",
+        "value_inr": null,
+        "note": "Rate not stated."
+      }
+    ],
+    "expiry_months": 24,
+    "never_expires": false,
+    "note": "Points are shown as CashPoints. From 1 Feb 2026 points can be redeemed at most five times a calendar month. All points lapse if the card is unused for more than 365 days; on a closed card they can be redeemed for 30 days and only for products or vouchers."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "Other retail spends: 2 Reward Points per ₹200",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "min_transaction_inr": 200,
+      "conditions": [
+        "From 15 May 2026 points accrue per ₹200 instead of per ₹150 (the FAQ still shows ₹150); residual amounts below a full ₹200 earn nothing.",
+        "Government and tax payments still earn points on this card: the MITC lists CSC Small Business MoneyBack among the cards exempt from the government-spend exclusion.",
+        "No per-statement points ceiling for this card was found in the MITC.",
+        "Points are reversed if a purchase is converted to SmartEMI."
+      ],
+      "effective_from": "2026-05-15",
+      "source": 3
+    },
+    {
+      "id": "online",
+      "label": "Online spends: 4 Reward Points per ₹200",
+      "match": {
+        "all_spend": true,
+        "modes": ["online"]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 4,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "min_transaction_inr": 200,
+      "conditions": [
+        "The extra 2 points post in the next statement cycle and only for transactions coded by Visa/Mastercard as Air, Travel, Hotel, Restaurant or Online merchant categories, so some in-store travel and dining spends also qualify and some online spends may not."
+      ],
+      "source": 0
+    },
+    {
+      "id": "fuel_5x",
+      "label": "Fuel: 5X Reward Points (10 per ₹200), capped at 1,000 points a month",
+      "match": {
+        "categories": ["fuel"]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 10,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 1000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": null,
+          "note": "Calendar month. The page says other spends earn 2 points 'except fuel', so fuel beyond the cap may earn nothing; not stated."
+        }
+      ],
+      "conditions": [
+        "5X is read as five times the 2-point base rate."
+      ],
+      "source": 0
+    },
+    {
+      "id": "business_essentials",
+      "label": "Electricity, telephone/internet, government and tax payments: 5% cashback, up to ₹250 a statement",
+      "match": {
+        "categories": ["utilities", "telecom", "government"],
+        "detail": "The product page names electricity, telephone and internet bills and government and tax payments. The FAQ's older list also names railway, hotels, dining and taxi."
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 5
+      },
+      "caps": [
+        {
+          "amount": 250,
+          "unit": "inr",
+          "period": "statement_cycle",
+          "beyond_cap": "base_rate",
+          "note": "Treatment beyond the cap is read as the points base continuing."
+        }
+      ],
+      "conditions": [
+        "Only in months with at least ₹10,000 of total spend on the card (FAQ).",
+        "The documents do not say whether Reward Points also accrue on these payments; the cashback is treated as the total earn.",
+        "Separate monthly points caps of 2,000 for utilities and 2,000 for telecom apply under the MITC."
+      ],
+      "cap_unmodelled": true,
+      "source": 0
+    },
+    {
+      "id": "upi",
+      "label": "UPI payments (RuPay variant): base rate, capped at 500 points a month",
+      "match": {
+        "all_spend": true,
+        "modes": ["upi"]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        { "amount": 500, "unit": "reward_units", "period": "month", "beyond_cap": "no_reward", "note": "Calendar month." }
+      ],
+      "conditions": [
+        "Applies only to RuPay cards; the documents read do not say which networks this card was issued on."
+      ],
+      "source": 0
+    },
+    {
+      "id": "grocery",
+      "label": "Groceries: capped at 1,000 points a month",
+      "match": {
+        "categories": ["groceries"],
+        "modes": ["offline", "international"]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        { "amount": 1000, "unit": "reward_units", "period": "month", "beyond_cap": "no_reward", "note": "Calendar month; shared with grocery_online.", "shared_with": ["grocery_online"] }
+      ],
+      "source": 0
+    },
+    {
+      "id": "grocery_online",
+      "label": "Online groceries: online rate, capped at 1,000 points a month",
+      "match": {
+        "categories": ["groceries"],
+        "modes": ["online"]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 4,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        { "amount": 1000, "unit": "reward_units", "period": "month", "beyond_cap": "no_reward", "note": "Calendar month; shared with grocery.", "shared_with": ["grocery"] }
+      ],
+      "source": 0
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance premiums: capped at 2,000 points a month",
+      "match": {
+        "categories": ["insurance"],
+        "modes": ["online", "offline", "international"]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month from 1 Jul 2025 per the MITC; the product page still says 2,000 per transaction."
+        }
+      ],
+      "source": 2
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Wallet loads",
+      "match": { "categories": ["wallet_load"] },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    },
+    {
+      "label": "EMI purchases (EasyEMI)",
+      "match": { "categories": ["emi"] },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    },
+    {
+      "label": "Rent payments",
+      "match": { "categories": ["rent"] },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 0
+    },
+    {
+      "label": "Education payments",
+      "match": { "categories": ["education"] },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    },
+    {
+      "label": "Online skill-based gaming",
+      "match": { "categories": ["gaming"] },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "effective_from": "2025-07-01",
+      "source": 2
+    },
+    {
+      "label": "Cash withdrawals",
+      "match": { "categories": ["cash_withdrawal"] },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": null,
+      "source": 2
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent payments",
+      "match": { "categories": ["rent"] },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Fuel transactions above ₹30,000 (business cards)",
+      "match": { "categories": ["fuel"] },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": 30000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Utility payments above ₹75,000 in a calendar month (business cards)",
+      "match": { "categories": ["utilities"] },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 75000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total utility spend once it crosses the threshold (MITC; the card's fees page agrees on ₹75,000).",
+      "source": 2
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": ["education"],
+        "via": { "type": "partner_app", "name": "Third-party payment apps (CRED, NoBroker, Cheq and similar)" },
+        "detail": "No fee on payments made directly on the school or college website or POS, or on international education payments."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Online skill-based gaming above ₹10,000 in a calendar month",
+      "match": { "categories": ["gaming"] },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Wallet loads above ₹10,000 in a calendar month",
+      "match": { "categories": ["wallet_load"], "detail": "Loads to HDFC's own PayZapp wallet are exempt." },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Railway ticket purchases",
+      "match": { "merchants": ["irctc"], "detail": "Railway ticket bookings." },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": 400,
+    "max_txn_inr": 5000,
+    "cap_inr": 250,
+    "cap_period": "statement_cycle",
+    "note": "Product page FAQ and fees page. GST on the surcharge is not refunded.",
+    "source": 1
+  },
+  "milestones": [
+    {
+      "spend_inr": 90000,
+      "period": "card_year",
+      "benefit": "1,000 bonus Reward Points",
+      "reward_units": 1000,
+      "value_inr": null,
+      "source": 0
+    }
+  ],
+  "other_benefits": [
+    {
+      "type": "dining_program",
+      "description": "Extra 10% off dining bills at partner restaurants when paying through Swiggy Dineout (product page; another line says up to 20%).",
+      "source": 0
+    },
+    {
+      "type": "other",
+      "description": "Up to 50 days interest-free credit; zero liability on fraudulent use after a lost card is reported.",
+      "source": 0
+    }
+  ],
+  "eligibility": {
+    "min_income_salaried_monthly_inr": null,
+    "min_itr_self_employed_annual_inr": 600000,
+    "invite_only": false,
+    "note": "Self-employed Indian nationals aged 21 to 65 with ITR above ₹6 lakh (product page). The card is no longer issued; it was sold through Common Service Centres (CSC)."
+  },
+  "sources": [
+    {
+      "url": "https://www.hdfc.bank.in/business-credit-cards/csc-small-business-moneyback-credit-card",
+      "title": "CSC Small Business MoneyBack Credit Card product page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/business-credit-cards/csc-small-business-moneyback-credit-card/fees-and-charges",
+      "title": "CSC Small Business MoneyBack Credit Card fees and charges page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+      "title": "HDFC Bank Key Fact Statement cum Most Important Terms & Conditions for Credit Cards (updated 26 Nov 2026)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/generic-mailer-tnc.pdf",
+      "title": "Updates on your credit card rewards, fees and charges from 15 May 2026",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "The bank has stopped issuing this card ('sourcing discontinued'); existing holders keep the benefits. The 15 May 2026 notice moves the base to 2 points per ₹200; the product page agrees, but the FAQ still uses ₹150. Fees follow the product page and MITC (₹250) over the fees page FAQ (₹500). The MITC v4.20 supplies the monthly insurance, grocery, utility and telecom points caps and keeps government payments earning on this card. The point value of ₹0.20 is from the product page; the MITC's 1 Nov 2025 value cut does not name this card. The 5% business-essentials cashback is described differently on the product page (electricity, telephone/internet, government and tax) and in the FAQ (adding railway, hotels, dining and taxi); the product page list is used. A welcome benefit (Zomato Gold on ₹75,000 spend in 3 months, for cards from Sep 2019) appears only in the FAQ and is not recorded because the card is closed to new applicants. Card network(s) and lounge benefits were not stated in any document read and are omitted."
+}

@@ -1,0 +1,474 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "hdfc-bharat",
+  "issuer": "hdfc",
+  "name": "Bharat Credit Card",
+  "status": "closed_to_new",
+  "networks": [
+    "rupay"
+  ],
+  "tier": "entry",
+  "cobrand_partner": null,
+  "upi_enabled": null,
+  "summary": "Closed-to-new RuPay cashback card: 5% on fuel, groceries, bill payments, recharges, IRCTC, PayZapp and SmartBuy, with one Rs 150 monthly cap and nothing on other spends; Rs 500 fee.",
+  "fees": {
+    "joining": {
+      "amount_inr": 500,
+      "gst_extra": true
+    },
+    "annual": {
+      "amount_inr": 500,
+      "gst_extra": true
+    },
+    "annual_waiver": {
+      "spend_inr": 50000,
+      "period": "card_year",
+      "note": "MITC row for Bharat CashBack. Cash on Call, balance transfer and cash withdrawal do not count."
+    },
+    "forex_markup_pct": null,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 45,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 500
+    },
+    "late_payment": [
+      {
+        "due_from_inr": 0,
+        "due_to_inr": 100,
+        "fee_inr": 0
+      },
+      {
+        "due_from_inr": 101,
+        "due_to_inr": 500,
+        "fee_inr": 100
+      },
+      {
+        "due_from_inr": 501,
+        "due_to_inr": 1000,
+        "fee_inr": 500
+      },
+      {
+        "due_from_inr": 1001,
+        "due_to_inr": 5000,
+        "fee_inr": 600
+      },
+      {
+        "due_from_inr": 5001,
+        "due_to_inr": 10000,
+        "fee_inr": 750
+      },
+      {
+        "due_from_inr": 10001,
+        "due_to_inr": 25000,
+        "fee_inr": 900
+      },
+      {
+        "due_from_inr": 25001,
+        "due_to_inr": 50000,
+        "fee_inr": 1100
+      },
+      {
+        "due_from_inr": 50001,
+        "due_to_inr": null,
+        "fee_inr": 1300
+      }
+    ],
+    "reward_redemption_fee_inr": 50,
+    "note": "The MITC fee table gives no forex markup for this card that can be read unambiguously, so it is left null. Interest is the MITC rate for all other variants (3.75% a month, 45% a year). Catalogue redemptions cost Rs 99 + GST per request and cashback redemptions Rs 50 + GST. Over-limit fee 2.5% of the over-limit amount (minimum Rs 550), payment return 2% (minimum Rs 450), card reissue Rs 199, add-on cards free. From 15 May 2026 the MITC adds a 1.75% markup on rupee-billed transactions made abroad or with overseas-registered merchants in India; the schema cannot match on billed currency.",
+    "source": 1
+  },
+  "reward_currency": {
+    "type": "cashback",
+    "name": "Cashback (as Reward Points)",
+    "default_value_inr": 1,
+    "default_value_basis": "Cashback is posted as Reward Points worth Rs 1 each, redeemable against the statement",
+    "redemption_options": [
+      {
+        "route": "Statement credit on request",
+        "value_inr": 1,
+        "note": "Redemption capped at 3,000 points a calendar month (from 1 Feb 2023); the MITC sets a Rs 2,500 minimum for cashback redemption on Bharat cards and a Rs 50 + GST fee per request."
+      },
+      {
+        "route": "Catalogue products and vouchers",
+        "value_inr": null,
+        "note": "Points can pay up to 70% of the item value."
+      }
+    ],
+    "expiry_months": 24,
+    "never_expires": false
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "Other spends: no cashback",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 0
+      },
+      "conditions": [
+        "The product page says MCCs outside the listed categories earn no cashback."
+      ],
+      "source": 0
+    },
+    {
+      "id": "cat_5pct",
+      "label": "Fuel, groceries, bill payments and mobile recharges: 5% cashback",
+      "match": {
+        "categories": [
+          "fuel",
+          "groceries",
+          "utilities",
+          "telecom"
+        ]
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 5
+      },
+      "caps": [
+        {
+          "amount": 150,
+          "unit": "inr",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "shared_with": [
+            "irctc",
+            "payzapp",
+            "smartbuy"
+          ],
+          "note": "One combined Rs 150 a month across all 5% categories."
+        }
+      ],
+      "conditions": [
+        "Paid as Reward Points worth Rs 1 each in the next statement.",
+        "Eligibility is by RuPay MCC; mobile recharges bought with a phone or at mobile shops do not qualify."
+      ],
+      "source": 0
+    },
+    {
+      "id": "irctc",
+      "label": "IRCTC ticket bookings: 5% cashback",
+      "match": {
+        "merchants": [
+          "irctc"
+        ]
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 5
+      },
+      "caps": [
+        {
+          "amount": 150,
+          "unit": "inr",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "shared_with": [
+            "cat_5pct",
+            "payzapp",
+            "smartbuy"
+          ],
+          "note": "One combined Rs 150 a month across all 5% categories."
+        }
+      ],
+      "conditions": [
+        "Paid as Reward Points worth Rs 1 each in the next statement.",
+        "Eligibility is by RuPay MCC; mobile recharges bought with a phone or at mobile shops do not qualify."
+      ],
+      "source": 0
+    },
+    {
+      "id": "payzapp",
+      "label": "PayZapp spends: 5% cashback",
+      "match": {
+        "merchants": [
+          "payzapp"
+        ]
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 5
+      },
+      "caps": [
+        {
+          "amount": 150,
+          "unit": "inr",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "shared_with": [
+            "cat_5pct",
+            "irctc",
+            "smartbuy"
+          ],
+          "note": "One combined Rs 150 a month across all 5% categories."
+        }
+      ],
+      "conditions": [
+        "Paid as Reward Points worth Rs 1 each in the next statement.",
+        "Eligibility is by RuPay MCC; mobile recharges bought with a phone or at mobile shops do not qualify."
+      ],
+      "source": 0
+    },
+    {
+      "id": "smartbuy",
+      "label": "SmartBuy spends: 5% cashback",
+      "match": {
+        "all_spend": true,
+        "via": {
+          "type": "issuer_portal",
+          "name": "HDFC Bank SmartBuy"
+        }
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 5
+      },
+      "caps": [
+        {
+          "amount": 150,
+          "unit": "inr",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "shared_with": [
+            "cat_5pct",
+            "irctc",
+            "payzapp"
+          ],
+          "note": "One combined Rs 150 a month across all 5% categories."
+        }
+      ],
+      "conditions": [
+        "Paid as Reward Points worth Rs 1 each in the next statement.",
+        "Eligibility is by RuPay MCC; mobile recharges bought with a phone or at mobile shops do not qualify."
+      ],
+      "source": 0
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Wallet loads",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 0
+    },
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 0
+    },
+    {
+      "label": "Government-related transactions",
+      "match": {
+        "categories": [
+          "government"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 0
+    },
+    {
+      "label": "Online skill-based gaming",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "From 1 Jul 2025, all cards.",
+      "source": 1
+    },
+    {
+      "label": "Cash withdrawals",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ]
+      },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": null,
+      "source": 1
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Fuel transactions above Rs 15,000",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": 15000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Utility spends above Rs 50,000 in a calendar month",
+      "match": {
+        "categories": [
+          "utilities"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 50000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total utility spend once it crosses the threshold; the Rs 4,999 cap is per calendar month.",
+      "source": 1
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps (CRED, NoBroker, Cheq and similar)"
+        },
+        "detail": "Not charged when paid on the institution's own website or card machine, or for international education payments."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Online skill-based gaming above Rs 10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total gaming spend once it crosses the threshold; the Rs 4,999 cap is per calendar month.",
+      "source": 1
+    },
+    {
+      "label": "Wallet loads above Rs 10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "Loads to HDFC Bank's PayZapp wallet are exempt."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total wallet-load spend once it crosses the threshold; the Rs 4,999 cap is per calendar month.",
+      "source": 1
+    },
+    {
+      "label": "Railway ticket purchases",
+      "match": {
+        "merchants": [
+          "irctc"
+        ],
+        "detail": "Railway ticket bookings."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": 400,
+    "max_txn_inr": 5000,
+    "cap_inr": 250,
+    "cap_period": "statement_cycle",
+    "note": "GST on the surcharge is not refunded. Fuel transactions above Rs 15,000 also attract the 1% fuel spend charge.",
+    "source": 1
+  },
+  "other_benefits": [
+    {
+      "type": "other",
+      "description": "Zero liability on fraudulent use after a lost card is reported.",
+      "source": 0
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.hdfc.bank.in/credit-cards/bharat-credit-card",
+      "title": "Bharat Credit Card product page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+      "title": "HDFC Bank Key Fact Statement cum Most Important Terms & Conditions for Credit Cards (updated 26 Nov 2026)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/generic-mailer-tnc.pdf",
+      "title": "Updates on your credit card rewards, fees and charges from 15 May 2026 (HDFC Bank notice)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "The bank has stopped issuing this card; existing holders keep its features. The page also calls this the Bharat CashBack card. The MITC fee table's Bharat CashBack row shows the Rs 50,000 waiver but its fee cell is merged with other rows; the Rs 500 fee is from the product page. The 15 May 2026 notice leaves Bharat cashback rates unchanged. The page says only RuPay-classified MCCs in the listed categories earn; whether the card can be linked to UPI is not stated. The MITC's Rs 2,500 minimum for cashback redemption on 'Bharat Card' conflicts with the page's monthly 3,000-point redemption cap and Rs 150 earning cap in practice. The product page also lists EasyEMI spends as a 5% category, but the later MITC says EasyEMI transactions earn no points and accrued points are reversed, so EasyEMI is not given 5% here. No lounge access is listed. No community notes were gathered."
+}

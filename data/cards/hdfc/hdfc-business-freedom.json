@@ -1,0 +1,429 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "hdfc-business-freedom",
+  "issuer": "hdfc",
+  "name": "HDFC Bank Business Freedom Credit Card",
+  "status": "closed_to_new",
+  "networks": [],
+  "tier": "entry",
+  "cobrand_partner": null,
+  "upi_enabled": null,
+  "summary": "Older entry-level business card, closed to new applicants. Advertises 5% cashback on movies, dining, supermarkets, taxis, utility bills, EasyEMI, PayZapp and SmartBuy, and earns 1 unvalued Reward Point per ₹200; ₹500 annual fee waived on ₹20,000 spend.",
+  "fees": {
+    "joining": {
+      "amount_inr": null,
+      "gst_extra": null,
+      "note": "No joining fee is stated on the product page or in the MITC row read; the ₹500 figure there is the annual renewal fee."
+    },
+    "annual": {
+      "amount_inr": 500,
+      "gst_extra": true,
+      "note": "Product page and MITC fee table (merged cell)."
+    },
+    "annual_waiver": {
+      "spend_inr": 20000,
+      "period": "card_year",
+      "note": "Spend in the previous year; the MITC excludes cash on call, balance transfer and cash withdrawal."
+    },
+    "forex_markup_pct": null,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 45,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 500
+    },
+    "late_payment": [
+      {
+        "due_from_inr": 0,
+        "due_to_inr": 100,
+        "fee_inr": 0
+      },
+      {
+        "due_from_inr": 101,
+        "due_to_inr": 500,
+        "fee_inr": 100
+      },
+      {
+        "due_from_inr": 501,
+        "due_to_inr": 1000,
+        "fee_inr": 500
+      },
+      {
+        "due_from_inr": 1001,
+        "due_to_inr": 5000,
+        "fee_inr": 600
+      },
+      {
+        "due_from_inr": 5001,
+        "due_to_inr": 10000,
+        "fee_inr": 750
+      },
+      {
+        "due_from_inr": 10001,
+        "due_to_inr": 25000,
+        "fee_inr": 900
+      },
+      {
+        "due_from_inr": 25001,
+        "due_to_inr": 50000,
+        "fee_inr": 1100
+      },
+      {
+        "due_from_inr": 50001,
+        "due_to_inr": null,
+        "fee_inr": 1300
+      }
+    ],
+    "reward_redemption_fee_inr": 99,
+    "note": "Interest follows the MITC v4.20 (3.75% a month, 45% a year for all variants not named otherwise); the product page still shows 3.49% a month and is older. The forex markup column of the MITC fee table could not be read for this row, so forex is null. From 15 May 2026 a 1.75% markup applies to transactions billed in rupees abroad or by overseas-registered merchants. Catalogue redemption fee ₹99 + GST per request. Over-limit 2.5% (min ₹550), payment return 2% (min ₹450), reissue ₹199, add-on cards free.",
+    "source": 1
+  },
+  "reward_currency": {
+    "type": "cashback",
+    "name": "CashBack (plus unvalued Reward Points)",
+    "default_value_inr": 1,
+    "default_value_basis": "The 5% benefits are advertised as CashBack and valued at ₹1 per rupee. The card also earns Reward Points, which have no published rupee value (the MITC list of statement-credit values does not name Business Freedom), so they are counted as zero.",
+    "redemption_options": [
+      {
+        "route": "Product catalogue / redemption via NetBanking",
+        "value_inr": null,
+        "note": "The page says points can be redeemed through NetBanking; no value given. ₹99 + GST fee per catalogue request."
+      }
+    ],
+    "expiry_months": 24,
+    "never_expires": false,
+    "note": "The MITC gives a 2-year validity for Reward Points from accrual for all cards other than those named; points lapse if the card is unused for 365 days, and are available for 30 days after closure. Fair-usage limit of 15,000 points per statement cycle (MITC)."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "All eligible spends: 1 Reward Point per ₹200 (no published rupee value, counted as 0%)",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 0
+      },
+      "min_transaction_inr": 200,
+      "conditions": [
+        "Reward Points have no published rupee value for this card, so the base earn is recorded as 0%. MITC fair-usage ceiling: 15,000 points per statement cycle.",
+        "From 15 May 2026 points accrue on multiples of ₹200 (previously ₹150).",
+        "No points on fuel (since 15 Apr 2016).",
+        "MITC monthly ceilings apply across all cards: insurance 2,000 points, grocery 1,000 points, utilities 2,000 points and telecom 2,000 points a month."
+      ],
+      "effective_from": "2026-05-15",
+      "source": 2
+    },
+    {
+      "id": "five_pct_categories",
+      "label": "Movies, dining, supermarkets, taxis and utility bills: 5% back (as advertised)",
+      "match": {
+        "categories": [
+          "entertainment",
+          "dining",
+          "groceries",
+          "ride_hailing",
+          "utilities"
+        ]
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 5
+      },
+      "conditions": [
+        "The product page lists this 5% benefit without any cap, minimum or payout form; the MITC monthly point ceilings for grocery (1,000) and utilities (2,000) may limit it if it is paid as points. Treat as indicative."
+      ],
+      "source": 0,
+      "cap_unmodelled": true
+    },
+    {
+      "id": "five_pct_emi_payzapp",
+      "label": "EasyEMI and PayZapp: 5% back (as advertised)",
+      "match": {
+        "categories": [
+          "emi"
+        ],
+        "merchants": [
+          "payzapp"
+        ]
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 5
+      },
+      "conditions": [
+        "The product page lists this 5% benefit without cap, minimum or payout form. Treat as indicative."
+      ],
+      "source": 0,
+      "cap_unmodelled": true
+    },
+    {
+      "id": "five_pct_smartbuy",
+      "label": "Purchases through SmartBuy: 5% back (as advertised)",
+      "match": {
+        "all_spend": true,
+        "via": {
+          "type": "issuer_portal",
+          "name": "HDFC Bank SmartBuy"
+        }
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 5
+      },
+      "conditions": [
+        "The product page lists this 5% benefit without cap, minimum or payout form. SmartBuy offer terms could not be read. Treat as indicative."
+      ],
+      "source": 0,
+      "cap_unmodelled": true
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Fuel",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "No reward points on fuel since 15 Apr 2016.",
+      "source": 0
+    },
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Government and tax payments",
+      "match": {
+        "categories": [
+          "government"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "The MITC exempts several business cards from this exclusion, but not this card.",
+      "source": 1
+    },
+    {
+      "label": "Online skill-based gaming",
+      "match": {
+        "categories": [
+          "gaming"
+        ],
+        "detail": "From 1 Jul 2025."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps (CRED, Cheq, MobiKwik and similar)"
+        }
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Cash withdrawals",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ]
+      },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": null,
+      "note": "The MITC excludes cash on call, balance transfer and cash withdrawal from the fee-waiver spend.",
+      "source": 1
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Fuel transactions above ₹30,000 (business-card threshold)",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": 30000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Utility payments above ₹75,000 in a calendar month (business-card threshold)",
+      "match": {
+        "categories": [
+          "utilities"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 75000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total utility spend once it crosses the threshold; the ₹4,999 cap is per calendar month.",
+      "source": 1
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps (CRED, NoBroker, Cheq and similar)"
+        },
+        "detail": "No fee on payments made directly on the school/college website or POS, or on international education payments."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Online skill-based gaming above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total gaming spend once it crosses the threshold; the ₹4,999 cap is per calendar month.",
+      "source": 1
+    },
+    {
+      "label": "Wallet loads above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "Loads to HDFC's own PayZapp wallet are exempt."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total wallet-load spend once it crosses the threshold; the ₹4,999 cap is per calendar month.",
+      "source": 1
+    },
+    {
+      "label": "Railway ticket purchases",
+      "match": {
+        "merchants": [
+          "irctc"
+        ],
+        "detail": "Railway ticket bookings."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": 400,
+    "max_txn_inr": 5000,
+    "cap_inr": 250,
+    "cap_period": "statement_cycle",
+    "note": "Product page and MITC fee table. GST on the surcharge is not refunded. Fuel transactions above ₹30,000 attract the 1% business-card fuel charge.",
+    "source": 0
+  },
+  "other_benefits": [
+    {
+      "type": "other",
+      "description": "Zero liability for fraudulent use after a lost card is reported; up to 50 days interest-free credit.",
+      "source": 0
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.hdfc.bank.in/commercial-credit-cards/business-freedom-credit-card",
+      "title": "Business Freedom Credit Card product page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+      "title": "HDFC Bank Key Fact Statement cum Most Important Terms & Conditions for Credit Cards (updated 26 Nov 2026)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/generic-mailer-tnc.pdf",
+      "title": "Updates on your credit card rewards, fees & charges (effective 15 May 2026)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/commercial-credit-cards/business-bharat-credit-card/pdfs/29apr-tnc.pdf",
+      "title": "MITC copy linked from the product page (updated 29 Apr 2025, superseded)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "Sourcing stopped; existing cardholders keep the benefits. Described by the bank as a card for entrepreneurs and professionals (issued to individuals, not companies). The product page is old (it still cites a 2016 fuel change and 3.49% interest) and gives the 5% benefits with no cap or payout form, so those rules are flagged indicative; the MITC v4.20 (26 Nov 2026) is followed for fees, interest and point ceilings, and the 15 May 2026 notice for the base rate. The point value for Business Freedom is not published (the consumer Freedom card values points at up to ₹0.15, but that is a different product), so the points are counted as zero: the reward currency is recorded as cashback (for the advertised 5% CashBack) and the base rule as 0%, with the point earn described in its conditions. Joining fee, card network, eligibility, welcome, milestone and lounge benefits were not found and are omitted. The fee-table forex column for this row could not be read. Whether the 5% categories and government payments count towards the fee waiver is not stated."
+}
