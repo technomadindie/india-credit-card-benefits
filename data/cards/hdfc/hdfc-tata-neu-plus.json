@@ -1,0 +1,990 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "hdfc-tata-neu-plus",
+  "issuer": "hdfc",
+  "name": "Tata Neu Plus HDFC Bank Credit Card",
+  "status": "active",
+  "networks": [
+    "visa",
+    "rupay"
+  ],
+  "tier": "entry",
+  "cobrand_partner": "tata_neu",
+  "upi_enabled": true,
+  "summary": "Entry-level Tata co-brand earning 2% as NeuCoins at partner Tata brands, an extra 5% on selected Tata Neu app purchases and 1% elsewhere; NeuCoins are worth ₹1 each at Tata brands and must now be claimed in the Tata Neu app.",
+  "fees": {
+    "joining": {
+      "amount_inr": 499,
+      "gst_extra": true,
+      "note": "Read from a merged cell in the MITC fee table (the Plus row has no figure of its own) and consistent with the 499-NeuCoin welcome benefit described as a reversal of the first-year fee. Lifetime-free or first-year-free cards pay no joining fee and get no welcome benefit."
+    },
+    "annual": {
+      "amount_inr": 499,
+      "gst_extra": true,
+      "note": "Same merged-cell reading of the MITC fee table as the joining fee."
+    },
+    "annual_waiver": {
+      "spend_inr": 100000,
+      "period": "card_year",
+      "note": "Spend in the year before the renewal date. The MITC says cash-on-call, balance transfer and cash withdrawal do not count; it does not say whether fuel, rent, wallet or other non-earning spends count."
+    },
+    "forex_markup_pct": 3.5,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 45,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 500
+    },
+    "late_payment": [
+      {
+        "due_from_inr": 0,
+        "due_to_inr": 100,
+        "fee_inr": 0
+      },
+      {
+        "due_from_inr": 101,
+        "due_to_inr": 500,
+        "fee_inr": 100
+      },
+      {
+        "due_from_inr": 501,
+        "due_to_inr": 1000,
+        "fee_inr": 500
+      },
+      {
+        "due_from_inr": 1001,
+        "due_to_inr": 5000,
+        "fee_inr": 600
+      },
+      {
+        "due_from_inr": 5001,
+        "due_to_inr": 10000,
+        "fee_inr": 750
+      },
+      {
+        "due_from_inr": 10001,
+        "due_to_inr": 25000,
+        "fee_inr": 900
+      },
+      {
+        "due_from_inr": 25001,
+        "due_to_inr": 50000,
+        "fee_inr": 1100
+      },
+      {
+        "due_from_inr": 50001,
+        "due_to_inr": null,
+        "fee_inr": 1300
+      }
+    ],
+    "reward_redemption_fee_inr": 0,
+    "note": "The MITC exempts Tata Neu Plus from the ₹99 catalogue redemption fee; NeuCoins are redeemed on Tata Neu, not through the bank. The 3.5% forex markup (before GST) is read from a merged cell in the MITC fee table and matches a third-party review. From 15 May 2026 a 1.75% markup applies to transactions billed in rupees abroad or by overseas-registered merchants in India; the schema cannot match on billed currency. Over-limit fee is 2.5% of the over-limit amount (minimum ₹550), payment return 2% (minimum ₹450), card reissue ₹199, add-on cards free.",
+    "source": 2
+  },
+  "reward_currency": {
+    "type": "points",
+    "name": "NeuCoins",
+    "default_value_inr": 1,
+    "default_value_basis": "Purchases at eligible Tata brands through the Tata Neu app or website (1 NeuCoin = ₹1)",
+    "redemption_options": [
+      {
+        "route": "Tata Neu app/website and eligible Tata brands",
+        "value_inr": 1,
+        "note": "Usable online at Air India Express, bigbasket, Croma, IHCL hotels, Tata CLiQ, Tata 1mg, Titan (via Tata Neu only) and Westside, on transactions each brand allows, and in store at Croma, IHCL hotels and Westside. Not currently redeemable at Air India, Tata Play, Cult.fit or on Tata Neu bill payments."
+      }
+    ],
+    "expiry_months": 12,
+    "never_expires": false,
+    "note": "From 25 Nov 2026 NeuCoins are no longer moved to the Tata Neu account automatically: the primary cardholder must claim them in the Tata Neu app (NeuCard section) within 12 months of the statement in which they were earned, in lots of at least 100 and at most three claims a day. Claimed NeuCoins are valid for a further 12 months, to the end of that month. Claims are not allowed on a closed or blocked card. NeuCoins cannot be used for statement credit."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "Other eligible non-UPI spends: 1% as NeuCoins",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 1,
+        "per_inr": 100,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 25000,
+          "unit": "reward_units",
+          "period": "statement_cycle",
+          "beyond_cap": "no_reward",
+          "note": "Fair-usage ceiling per statement cycle; the MITC says it applies only to spend categories without their own fair-usage limit."
+        }
+      ],
+      "min_transaction_inr": 100,
+      "conditions": [
+        "The MITC (26 Nov 2026) says Tata Neu cards earn only on complete ₹100 blocks. The card T&C (24 Oct 2026) instead applies 1% to the whole amount and rounds to a whole NeuCoin. The later document is followed.",
+        "Merchant EMI purchases earn at this rate on the principal only, at any merchant including Tata brands. The T&C credits a purchase later converted to SmartEMI or Dial-an-EMI once, at settlement, with nothing on the monthly EMI billing; the MITC says points are reversed on SmartEMI conversion.",
+        "Education fees paid directly to the school or college earn at this rate."
+      ],
+      "source": 1
+    },
+    {
+      "id": "upi",
+      "label": "UPI payments (RuPay variant): 0.25% as NeuCoins",
+      "match": {
+        "all_spend": true,
+        "modes": [
+          "upi"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 0.25,
+        "per_inr": 100,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 500,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month; one 500-NeuCoin limit covers all UPI earnings, bank-posted and Tata Neu-posted together.",
+          "shared_with": [
+            "upi_tata_neu_id"
+          ]
+        }
+      ],
+      "min_transaction_inr": 100,
+      "conditions": [
+        "Applies to every UPI payment, including at partner Tata brands, which do not get the 2% rate when paid by UPI.",
+        "From 1 Aug 2024."
+      ],
+      "effective_from": "2024-08-01",
+      "source": 4
+    },
+    {
+      "id": "upi_tata_neu_id",
+      "label": "UPI payments made with a Tata Neu UPI ID: 1% as NeuCoins (0.25% from the bank plus 0.75% from Tata Neu)",
+      "match": {
+        "all_spend": true,
+        "modes": [
+          "upi"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Tata Neu UPI ID"
+        }
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 1
+      },
+      "caps": [
+        {
+          "amount": 500,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month; one 500-NeuCoin limit covers all UPI earnings, bank-posted and Tata Neu-posted together.",
+          "shared_with": [
+            "upi"
+          ]
+        }
+      ],
+      "conditions": [
+        "The extra 0.75% is posted by Tata Neu straight to the Tata Neu account, about 10 working days later, and is locked for a further 30 days.",
+        "Collect requests from other apps qualify if the Tata Neu UPI ID is used.",
+        "The ₹100 block rule in the MITC is not applied to this rule because part of it is posted by Tata Neu; treat the rate as approximate."
+      ],
+      "effective_from": "2024-08-01",
+      "source": 4
+    },
+    {
+      "id": "grocery",
+      "label": "Groceries: base rate, capped at 1,000 NeuCoins a month",
+      "match": {
+        "categories": [
+          "groceries"
+        ],
+        "modes": [
+          "online",
+          "offline",
+          "international"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 1,
+        "per_inr": 100,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 1000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month, by settlement date."
+        }
+      ],
+      "min_transaction_inr": 100,
+      "source": 1
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance premiums: base rate, capped at 2,000 NeuCoins a month",
+      "match": {
+        "categories": [
+          "insurance"
+        ],
+        "modes": [
+          "online",
+          "offline",
+          "international"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 1,
+        "per_inr": 100,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month, by settlement date."
+        }
+      ],
+      "min_transaction_inr": 100,
+      "source": 1
+    },
+    {
+      "id": "utilities",
+      "label": "Utility bills: base rate, capped at 2,000 NeuCoins a month",
+      "match": {
+        "categories": [
+          "utilities"
+        ],
+        "modes": [
+          "online",
+          "offline",
+          "international"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 1,
+        "per_inr": 100,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month, by settlement date."
+        }
+      ],
+      "min_transaction_inr": 100,
+      "source": 1
+    },
+    {
+      "id": "telecom",
+      "label": "Telecom and cable: base rate, capped at 2,000 NeuCoins a month",
+      "match": {
+        "categories": [
+          "telecom"
+        ],
+        "modes": [
+          "online",
+          "offline",
+          "international"
+        ],
+        "detail": "Telecom and cable transactions; separate from the utilities cap."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 1,
+        "per_inr": 100,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month, by settlement date."
+        }
+      ],
+      "min_transaction_inr": 100,
+      "source": 1
+    },
+    {
+      "id": "tata_electronics",
+      "label": "Croma: 2% as NeuCoins",
+      "match": {
+        "merchants": [
+          "croma"
+        ],
+        "modes": [
+          "online",
+          "offline",
+          "international"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 100,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 300000,
+          "unit": "spend_inr",
+          "period": "month",
+          "beyond_cap": "base_rate",
+          "note": "Fair-usage limit on spend eligible for 2% in this brand group; a yearly limit of ₹9,00,000 also applies (year basis not stated). Treatment beyond the limit is read as the 1% base continuing."
+        }
+      ],
+      "min_transaction_inr": 100,
+      "conditions": [
+        "The 2% is 1% base plus 1% additional, on non-EMI purchases only; EMI purchases earn 1%.",
+        "Recognised by merchant and terminal IDs the brands share with the bank; transactions on other IDs earn only the base rate.",
+        "Not earned on UPI payments.",
+        "Additional NeuCoins post within about 5 working days of settlement.",
+        "After a change of variant or network, additional NeuCoins on unbilled transactions made on the previous card are not posted."
+      ],
+      "source": 1
+    },
+    {
+      "id": "tata_fashion",
+      "label": "Tata CLiQ and Westside: 2% as NeuCoins",
+      "match": {
+        "merchants": [
+          "tata_cliq",
+          "westside"
+        ],
+        "modes": [
+          "online",
+          "offline",
+          "international"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 100,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 200000,
+          "unit": "spend_inr",
+          "period": "month",
+          "beyond_cap": "base_rate",
+          "note": "Fair-usage limit on spend eligible for 2% in this brand group; a yearly limit of ₹12,00,000 also applies (year basis not stated). Treatment beyond the limit is read as the 1% base continuing."
+        }
+      ],
+      "min_transaction_inr": 100,
+      "conditions": [
+        "See tata_electronics for the conditions common to all partner Tata brand rules."
+      ],
+      "source": 1
+    },
+    {
+      "id": "tata_travel",
+      "label": "IHCL (Taj) hotels, Air India Express and Air India: 2% as NeuCoins",
+      "match": {
+        "merchants": [
+          "taj_ihcl",
+          "air_india_express",
+          "air_india"
+        ],
+        "modes": [
+          "online",
+          "offline",
+          "international"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 100,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 400000,
+          "unit": "spend_inr",
+          "period": "month",
+          "beyond_cap": "base_rate",
+          "note": "Fair-usage limit on spend eligible for 2% in this brand group; a yearly limit of ₹15,00,000 also applies (year basis not stated). Treatment beyond the limit is read as the 1% base continuing."
+        }
+      ],
+      "min_transaction_inr": 100,
+      "conditions": [
+        "See tata_electronics for the conditions common to all partner Tata brand rules."
+      ],
+      "source": 1
+    },
+    {
+      "id": "tata_health_and_play",
+      "label": "Tata 1mg, Cult and Tata Play: 2% as NeuCoins",
+      "match": {
+        "merchants": [
+          "tata_1mg",
+          "cult_fit",
+          "tata_play"
+        ],
+        "modes": [
+          "online",
+          "offline",
+          "international"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 100,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 100000,
+          "unit": "spend_inr",
+          "period": "month",
+          "beyond_cap": "base_rate",
+          "note": "Fair-usage limit on spend eligible for 2% in this brand group; a yearly limit of ₹7,50,000 also applies (year basis not stated). Treatment beyond the limit is read as the 1% base continuing."
+        }
+      ],
+      "min_transaction_inr": 100,
+      "conditions": [
+        "See tata_electronics for the conditions common to all partner Tata brand rules."
+      ],
+      "source": 1
+    },
+    {
+      "id": "tata_grocery",
+      "label": "bigbasket: 2% as NeuCoins",
+      "match": {
+        "merchants": [
+          "bigbasket"
+        ],
+        "modes": [
+          "online",
+          "offline",
+          "international"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 100,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 50000,
+          "unit": "spend_inr",
+          "period": "month",
+          "beyond_cap": "base_rate",
+          "note": "Fair-usage limit on spend eligible for 2% in this brand group; a yearly limit of ₹6,00,000 also applies (year basis not stated). Treatment beyond the limit is read as the 1% base continuing."
+        }
+      ],
+      "min_transaction_inr": 100,
+      "conditions": [
+        "See tata_electronics for the conditions common to all partner Tata brand rules."
+      ],
+      "source": 1
+    },
+    {
+      "id": "tata_jewellery",
+      "label": "Titan and Tanishq: 2% as NeuCoins",
+      "match": {
+        "merchants": [
+          "titan",
+          "tanishq"
+        ],
+        "modes": [
+          "online",
+          "offline",
+          "international"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 100,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 300000,
+          "unit": "spend_inr",
+          "period": "month",
+          "beyond_cap": "base_rate",
+          "note": "Fair-usage limit on spend eligible for 2% in this brand group; a yearly limit of ₹9,00,000 also applies (year basis not stated). Treatment beyond the limit is read as the 1% base continuing."
+        }
+      ],
+      "min_transaction_inr": 100,
+      "conditions": [
+        "See tata_electronics for the conditions common to all partner Tata brand rules."
+      ],
+      "source": 1
+    },
+    {
+      "id": "tata_food",
+      "label": "Qmin and food delivery via Tata Neu: 2% as NeuCoins",
+      "match": {
+        "merchants": [
+          "qmin"
+        ],
+        "modes": [
+          "online",
+          "offline",
+          "international"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 100,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 50000,
+          "unit": "spend_inr",
+          "period": "month",
+          "beyond_cap": "base_rate",
+          "note": "Fair-usage limit on spend eligible for 2% in this brand group; a yearly limit of ₹6,00,000 also applies (year basis not stated). Treatment beyond the limit is read as the 1% base continuing."
+        }
+      ],
+      "min_transaction_inr": 100,
+      "conditions": [
+        "See tata_electronics for the conditions common to all partner Tata brand rules."
+      ],
+      "source": 1
+    },
+    {
+      "id": "tata_pay",
+      "label": "Tata Pay bill payments and gift card purchases on Tata Neu: 2% as NeuCoins",
+      "match": {
+        "merchants": [
+          "tata_neu"
+        ],
+        "modes": [
+          "online",
+          "offline",
+          "international"
+        ],
+        "detail": "Bill payments through Tata Pay and gift cards bought on Tata Neu. Education fees, municipal tax/e-challan/NPS and housing society or rent payments made this way earn nothing."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 100,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 100000,
+          "unit": "spend_inr",
+          "period": "month",
+          "beyond_cap": "base_rate",
+          "note": "Fair-usage limit on spend eligible for 2% in this brand group; a yearly limit of ₹6,00,000 also applies (year basis not stated). Treatment beyond the limit is read as the 1% base continuing."
+        }
+      ],
+      "min_transaction_inr": 100,
+      "conditions": [
+        "See tata_electronics for the conditions common to all partner Tata brand rules."
+      ],
+      "source": 1
+    },
+    {
+      "id": "neupass_tata_neu",
+      "label": "Selected categories bought on the Tata Neu app/website: additional 5% from Tata Neu on top of the 2% card rate (7% in all)",
+      "match": {
+        "merchants": [
+          "tata_neu"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Tata Neu app / website (NeuPass)"
+        },
+        "detail": "Eligible categories are set and changed by Tata Neu and are not listed in the bank documents. Tata Pay bill payments, Tanishq, Cult.fit, Air India and Tata Play are currently not eligible for the additional 5%."
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 7
+      },
+      "conditions": [
+        "The additional 5% is credited by Tata Neu to the Tata Neu account, not by the bank, and no cap for it is given in the bank documents; the card-side 2% stays subject to the brand fair-usage limits.",
+        "Only when logged in to Tata Neu (and the brand app) with the primary cardholder’s mobile number from the card application, paying with this card; some brands need the benefit activated in the Tata Neu app first (valid 24 hours).",
+        "Enrolment can take up to 45 working days after card issuance; earlier purchases do not get it.",
+        "The card must be active on the day Tata Neu credits the coins."
+      ],
+      "source": 3,
+      "cap_unmodelled": true
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Fuel",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Wallet loads and gift or prepaid card loads",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Voucher purchases",
+      "match": {
+        "categories": [
+          "brand_vouchers"
+        ],
+        "detail": "Gift cards bought on Tata Neu are treated under the Tata Pay 2% rule instead."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Government and tax payments",
+      "match": {
+        "categories": [
+          "government"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps (CRED, Cheq, MobiKwik and similar)"
+        },
+        "detail": "Education fees paid directly on the school/college website or at their POS still earn."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Online skill-based gaming",
+      "match": {
+        "categories": [
+          "gaming"
+        ],
+        "detail": "MCC 5816, from 1 Jul 2025."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Cash withdrawals",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ]
+      },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": null,
+      "source": 1
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Fuel transactions above ₹15,000",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": 15000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Utility payments above ₹50,000 in a calendar month",
+      "match": {
+        "categories": [
+          "utilities"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 50000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total utility spend once it crosses the threshold; the ₹4,999 cap is per calendar month.",
+      "source": 2
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps (CRED, NoBroker, Cheq and similar)"
+        },
+        "detail": "No fee on payments made directly on the school/college website or POS, or on international education payments."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Online skill-based gaming above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total gaming spend once it crosses the threshold; the ₹4,999 cap is per calendar month.",
+      "source": 2
+    },
+    {
+      "label": "Wallet loads above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "Loads to HDFC's own PayZapp wallet are exempt."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total wallet-load spend once it crosses the threshold; the ₹4,999 cap is per calendar month.",
+      "source": 2
+    },
+    {
+      "label": "Railway ticket purchases",
+      "match": {
+        "merchants": [
+          "irctc"
+        ],
+        "detail": "Railway ticket bookings."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": 400,
+    "max_txn_inr": 5000,
+    "cap_inr": 250,
+    "cap_period": "statement_cycle",
+    "note": "GST on the surcharge is not refunded. Fuel transactions above ₹15,000 also attract the 1% fuel spend charge.",
+    "source": 1
+  },
+  "welcome_benefits": [
+    {
+      "benefit": "499 NeuCoins in the Tata Neu app, offsetting the first-year fee",
+      "reward_units": 499,
+      "value_inr": null,
+      "condition": "First transaction within 30 days of issuance; claimable in the Tata Neu app within 60 days of that transaction, for 180 days, and valid 365 days from claim. Not given on lifetime-free or first-year-free cards.",
+      "source": 1
+    }
+  ],
+  "lounge_access": [
+    {
+      "type": "domestic_airport",
+      "visits": 1,
+      "unlimited": false,
+      "period": "quarter",
+      "program": "Lounge vouchers through the claim portal",
+      "spend_condition_inr": 50000,
+      "spend_condition_period": "quarter",
+      "guest_visits": null,
+      "note": "Up to 4 a calendar year, on Visa and RuPay. Spending ₹50,000 or more in a calendar quarter earns one voucher, which must be claimed within 120 days and used within 180 days of issue at the listed lounges. Swipe-in access ended in June 2025. Spends are net of reversals, EMI purchases count only as the monthly principal is billed, and spends on a previous card do not carry over after an upgrade or reissue.",
+      "source": 0
+    }
+  ],
+  "other_benefits": [
+    {
+      "type": "emi",
+      "description": "Merchant EMI purchases still earn 1% NeuCoins on the principal. Purchases converted to SmartEMI or Dial-an-EMI earn nothing on the monthly EMI billing, and the MITC says points on the original purchase are reversed on conversion.",
+      "source": 1
+    },
+    {
+      "type": "other",
+      "description": "Zero liability for fraudulent use after a lost card is reported.",
+      "source": 0
+    }
+  ],
+  "eligibility": {
+    "min_income_salaried_monthly_inr": 25000,
+    "min_itr_self_employed_annual_inr": 600000,
+    "invite_only": false,
+    "note": "Age 21 to 60 for salaried and 21 to 65 for self-employed applicants. The self-employed figure is from the product page FAQ (₹6 lakh a year); the eligibility list on the same page shows a garbled ITR figure. The page calls the salaried figure gross in one place and net in another."
+  },
+  "community_notes": [
+    {
+      "type": "devaluation",
+      "note": "Holders of Tata Neu HDFC cards see the 25 Nov 2026 change as an added chore: NeuCoins no longer reach the Tata Neu account on their own and must be claimed in the app within a year. Members suggest a recurring reminder, for example quarterly, so unclaimed coins do not lapse.",
+      "source": 10,
+      "reported": null,
+      "issuer_confirmed": true
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.hdfc.bank.in/credit-cards/tata-neu-plus-hdfc-bank-credit-card",
+      "title": "Tata Neu Plus HDFC Bank Credit Card product page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/tata-neu-plus-hdfc-bank-credit-card/pdfs/tata_neu_plus_card_tnc.pdf",
+      "title": "Tata Neu Plus HDFC Bank Credit Card terms and conditions (updated 24 Oct 2026)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+      "title": "HDFC Bank Key Fact Statement cum Most Important Terms & Conditions for Credit Cards, version 4.20 (updated 26 Nov 2026)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/tata-neu-plus-hdfc-bank-credit-card/pdfs/tata-neu-pass-neucoins-tnc.pdf",
+      "title": "Additional 5% NeuCoins via NeuPass / Tata Neu Rewards terms (updated 19 Sep 2026)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/tata-neu-plus-hdfc-bank-credit-card/pdfs/additional-upi-neucoins-plus-new.pdf",
+      "title": "NeuCoins on UPI transactions, Tata Neu Plus (updated 27 Oct 2025)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/tata-neu-plus-hdfc-bank-credit-card/pdfs/TATA_Neu_List_Brands.pdf",
+      "title": "List of Tata brands eligible for additional NeuCoins (updated 14 Nov 2025)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/tata-neu-plus-hdfc-bank-credit-card/pdfs/complimentary-domestic-airport-lounge-access-tata-neu-plus.pdf",
+      "title": "Tata Neu Plus domestic lounge list and notes (updated 21 Jul 2026)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/tata-neu-plus-hdfc-bank-credit-card/pdfs/milestone_lounge_tata-neu-cc.pdf",
+      "title": "Milestone-based domestic lounge voucher programme for Tata Neu HDFC Bank Credit Cards (updated 10 Jul 2026)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/pdfs/TataNeuCC_neucoins_Claim.pdf",
+      "title": "Tata NeuCoins claim and redemption process for Tata Neu HDFC Bank Credit Cards (updated 21 Oct 2026)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://cardinsider.com/hdfc-bank/tata-neu-plus-hdfc-credit-card/",
+      "title": "Card Insider: Tata Neu Plus HDFC Credit Card (updated 18 Dec 2025)",
+      "kind": "third_party",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.desidime.com/discussions/important-update-on-tata-neucoins-2186380",
+      "title": "DesiDime thread: Important update on Tata NeuCoins",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "Where issuer documents disagree, the most recent is followed (MITC v4.20, 26 Nov 2026), notably for the ₹100 block rule. The joining/annual fee and forex markup are read from merged cells in the MITC fee table and agree with a third-party review; the product page text that could be read did not show a fees section. HDFC SmartBuy offer terms for Tata Neu cards could not be read (the offers site refused automated access), so no SmartBuy rules are recorded. No international lounge, Priority Pass or insurance benefit for this card was found in any document read; milestone and renewal benefits were not found either, and those fields are omitted rather than recorded as none. The partner-brand fair-usage table also carries yearly spend limits per brand group, kept in cap notes because the year basis is not stated; the grocery, utility and telecom caps may also bite on bigbasket and Tata Play spends but the documents do not say how they combine with the 2% rate. The additional 5% via NeuPass is paid by Tata Neu and its eligible categories are not enumerated by the bank, so the neupass rule is indicative. HDFC documents give 9, 10 and 11 Jun 2025 variously as the date swipe-in lounge access ended."
+}

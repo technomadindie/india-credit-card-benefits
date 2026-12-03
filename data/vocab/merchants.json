@@ -91,5 +91,7 @@
   {"id":"qmin","name":"Qmin","category":"food_delivery"},
   {"id":"netmeds","name":"Netmeds","category":"healthcare"},
   {"id":"bharat_gas","name":"Bharat Gas (LPG booking on website/app)","category":"utilities"},
-  {"id":"scapia","name":"Scapia","category":"travel_agencies"}
+  {"id":"scapia","name":"Scapia","category":"travel_agencies"},
+  {"id":"pvr_inox_fnb","name":"PVR INOX food & beverages","category":"entertainment"},
+  {"id":"shopsy","name":"Shopsy","category":"online_shopping"}
 ]

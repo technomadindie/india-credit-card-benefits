@@ -1,0 +1,454 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "sbi-flipkart",
+  "issuer": "sbi",
+  "name": "Flipkart SBI Card",
+  "status": "active",
+  "networks": ["visa", "mastercard"],
+  "tier": "entry",
+  "cobrand_partner": "flipkart",
+  "upi_enabled": false,
+  "summary": "Co-brand cashback card: 7.5% on Myntra, 5% on Flipkart and Shopsy, 5% on Cleartrip and 4% at Zomato, Uber, Netmeds and PVR, each group capped at Rs 4,000 a statement quarter, and 1% elsewhere. Cashback is credited to the card account automatically.",
+  "fees": {
+    "joining": {
+      "amount_inr": 500,
+      "gst_extra": true,
+      "note": "The product page calls this the annual fee in its fee list and the joining fee in its FAQ. It is waived on first-year-free cards, which the issuer offers in select periods."
+    },
+    "annual": {
+      "amount_inr": 500,
+      "gst_extra": true,
+      "note": "Renewal fee, charged from the second year. Add-on cards are free."
+    },
+    "annual_waiver": {
+      "spend_inr": 350000,
+      "period": "card_year",
+      "note": "Renewal fee is reversed when spend in the preceding year is Rs 3.5 lakh or more; the T&C says the reversal is posted within 30 days of the fee being charged. The documents read do not say which spends are left out of the count."
+    },
+    "forex_markup_pct": 3.5,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 45,
+    "cash_advance": { "pct": 2.5, "min_inr": 500 },
+    "late_payment": [
+      { "due_from_inr": 0, "due_to_inr": 100, "fee_inr": 0 },
+      { "due_from_inr": 100, "due_to_inr": 500, "fee_inr": 100 },
+      { "due_from_inr": 500, "due_to_inr": 1000, "fee_inr": 500 },
+      { "due_from_inr": 1000, "due_to_inr": 10000, "fee_inr": 750 },
+      { "due_from_inr": 10000, "due_to_inr": 25000, "fee_inr": 950 },
+      { "due_from_inr": 25000, "due_to_inr": 50000, "fee_inr": 1100 },
+      { "due_from_inr": 50000, "due_to_inr": null, "fee_inr": 1300 }
+    ],
+    "reward_redemption_fee_inr": null,
+    "note": "Joining and renewal fee and the waiver are on the product page and in the MITC fee table. Everything else here is the MITC's general figure (sources[6]), not a card-specific one: interest is the 'up to' ceiling; forex markup is the general 3.5% rate, and this card is not among those listed with a lower rate; late-payment slabs are 'above X up to Y', with a further Rs 100 when the minimum due is missed in two consecutive cycles. The MITC's Rs 99 redemption fee concerns reward-point redemptions; this card's cashback is credited automatically, so none is recorded. The MITC also applies the same 3.5% as a markup on rupee-billed transactions of Rs 1,000 or more made abroad or with overseas-registered merchants; the schema has no field for it.",
+    "source": 6
+  },
+  "reward_currency": {
+    "type": "cashback",
+    "name": "Card Cashback",
+    "default_value_inr": 1,
+    "default_value_basis": "Cashback credited to the card account at face value",
+    "redemption_options": [
+      { "route": "Automatic credit to card account", "value_inr": 1, "note": "Posted after the statement is generated; no action needed." }
+    ],
+    "expiry_months": null,
+    "never_expires": true,
+    "note": "Cashback for a statement cycle is credited to the primary cardholder's account after that statement is generated and shows in the following statement. The T&C booklet gives the timing two ways: within two working days of the statement date (with a worked example) and, in another clause, within 15 days after the statement cycle. Cashback is rounded down to the whole rupee on each transaction. It is reversed on refunds, cancellations and later EMI conversion, and is not restored if the EMI is foreclosed. Unposted cashback is forfeited if the card is closed, overdue or blocked at the time of posting. Moving between this card and other SBI Card variants at the cardholder's request is not allowed."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "1% cashback on other eligible spend",
+      "match": { "all_spend": true },
+      "rate": { "type": "percent", "pct": 1 },
+      "min_transaction_inr": 100,
+      "below_minimum": "no_reward",
+      "conditions": [
+        "No cap on 1% cashback.",
+        "Transactions under Rs 100 earn no cashback.",
+        "Cashback is rounded down per transaction.",
+        "Cashback accrues by posting/settlement date, not transaction date.",
+        "Personal use only; cashback can be withheld and the card cancelled for commercial or resale use."
+      ],
+      "source": 1
+    },
+    {
+      "id": "myntra",
+      "label": "7.5% cashback on Myntra",
+      "match": {
+        "merchants": ["myntra"],
+        "detail": "Identified by the merchant ids Myntra supplies to SBI Card."
+      },
+      "rate": { "type": "percent", "pct": 7.5 },
+      "caps": [
+        { "amount": 4000, "unit": "inr", "period": "quarter", "beyond_cap": "no_reward", "note": "Separate limit for Myntra. The quarter is three billing cycles counted from the first transaction after the account is opened, not a calendar quarter; it resets after the third statement. Spend past the limit earns nothing for the rest of that quarter." }
+      ],
+      "min_transaction_inr": 100,
+      "below_minimum": "no_reward",
+      "conditions": [
+        "Transactions under Rs 100 earn no cashback.",
+        "EMI purchases and gift card or voucher purchases earn nothing.",
+        "Cashback does not accrue on a transaction until the partner's merchant ids are on file with SBI Card.",
+        "If a purchase is cancelled after the quarter's limit was reached, its cashback is reversed and no other purchase in that quarter takes its place."
+      ],
+      "source": 1
+    },
+    {
+      "id": "flipkart",
+      "label": "5% cashback on Flipkart and Shopsy",
+      "match": {
+        "merchants": ["flipkart", "shopsy"],
+        "detail": "Flipkart merchant ids, which the T&C says include Shopsy and Flipkart Travel. Flipkart's own page (sources[7]) also names Flipkart Minutes and Flipkart Grocery under this rate; the issuer documents do not name them."
+      },
+      "rate": { "type": "percent", "pct": 5 },
+      "caps": [
+        { "amount": 4000, "unit": "inr", "period": "quarter", "beyond_cap": "no_reward", "note": "One limit across Flipkart, Shopsy and Flipkart Travel, separate from Myntra and Cleartrip. The quarter is three billing cycles counted from the first transaction after the account is opened, not a calendar quarter; it resets after the third statement. Spend past the limit earns nothing for the rest of that quarter." }
+      ],
+      "min_transaction_inr": 100,
+      "below_minimum": "no_reward",
+      "conditions": [
+        "Transactions under Rs 100 earn no cashback.",
+        "EMI purchases and gift card or voucher purchases earn nothing.",
+        "The 5% rate is identified by Flipkart merchant ids and the exclusions by merchant category code; the documents do not say which prevails when a Flipkart purchase carries an excluded code.",
+        "If a purchase is cancelled after the quarter's limit was reached, its cashback is reversed and no other purchase in that quarter takes its place."
+      ],
+      "source": 1
+    },
+    {
+      "id": "cleartrip",
+      "label": "5% cashback on Cleartrip",
+      "match": {
+        "merchants": ["cleartrip"],
+        "detail": "Identified by the merchant ids Cleartrip supplies to SBI Card."
+      },
+      "rate": { "type": "percent", "pct": 5 },
+      "caps": [
+        { "amount": 4000, "unit": "inr", "period": "quarter", "beyond_cap": "no_reward", "note": "Separate limit for Cleartrip. The T&C booklet counts the quarter as three billing cycles from the first transaction; the Cleartrip offer sheet (sources[4]) says calendar quarter. The booklet is followed. Spend past the limit earns nothing for the rest of that quarter." }
+      ],
+      "min_transaction_inr": 100,
+      "below_minimum": "no_reward",
+      "conditions": [
+        "The T&C booklet says transactions under Rs 100 earn no cashback; the Cleartrip offer sheet says there is no minimum transaction value.",
+        "The '12% off on Cleartrip' on the product page is this 5% cashback plus a 7% instant discount on flights with a coupon code; the discount is not part of this rate (see other benefits).",
+        "EMI purchases earn nothing."
+      ],
+      "source": 1
+    },
+    {
+      "id": "preferred_partners",
+      "label": "4% cashback at preferred partners (Zomato, Uber, Netmeds, PVR)",
+      "match": {
+        "merchants": ["zomato", "uber", "netmeds", "pvr_inox"],
+        "detail": "Read from the brand logos on the issuer's partner sheet, which shows the PVR brand. Covers all products and platforms of the partner, identified by merchant ids the partner supplies to SBI Card."
+      },
+      "rate": { "type": "percent", "pct": 4 },
+      "caps": [
+        { "amount": 4000, "unit": "inr", "period": "quarter", "beyond_cap": "no_reward", "note": "One limit across the four partners. Quarter as for the other groups: three billing cycles, not a calendar quarter. Spend past the limit earns nothing for the rest of that quarter." }
+      ],
+      "min_transaction_inr": 100,
+      "below_minimum": "no_reward",
+      "conditions": [
+        "The T&C booklet says transactions under Rs 100 earn nothing; the partner terms say cashback applies to transactions above Rs 100.",
+        "The partner list and offers can change without notice.",
+        "Cashback does not accrue on a transaction until the partner's merchant ids are on file with SBI Card."
+      ],
+      "source": 2
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Fuel",
+      "match": { "categories": ["fuel"], "detail": "MCC 5172, 5541, 5542, 5983" },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Wallet loads",
+      "match": { "categories": ["wallet_load"], "detail": "MCC 6540, 6541" },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Gift card and prepaid card loads, voucher purchases",
+      "match": { "categories": ["brand_vouchers"], "detail": "Named as a category in the T&C table without merchant codes; MCC 5947 (gift, card and novelty shops) appears in its list under the school heading." },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Rent and property management",
+      "match": { "categories": ["rent"], "detail": "MCC 6513, 7349" },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Government payments",
+      "match": { "categories": ["government"], "detail": "MCC 9311, 9399" },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "School and educational services",
+      "match": { "categories": ["education"], "detail": "MCC 5111, 5192, 5942, 5943, 5947, 8211, 8220, 8241, 8244, 8249, 8299, 8351. Wider than fees alone: also covers stationery, book and periodical sellers, gift and card shops and child care." },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Jewellery",
+      "match": { "categories": ["jewellery"], "detail": "MCC 5051, 5094, 5944, 7631" },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Insurance",
+      "match": { "categories": ["insurance"], "detail": "MCC 6300. The T&C lists MCC 4225 (warehousing and storage) and 5962-5966, 5968, 5969 (direct marketing) under the same heading." },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Gaming",
+      "match": { "categories": ["gaming"], "detail": "MCC 5816, 7993, 7994" },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Merchant EMI, Flexipay and purchases later converted to EMI",
+      "match": { "categories": ["emi"], "detail": "EMI taken at the merchant, Flexipay conversions, and any purchase converted to EMI afterwards (cashback already earned is reversed, and is not restored if the EMI is foreclosed). Applies to EMI purchases on Flipkart, Myntra and Cleartrip too." },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Cash advances, balance transfers, Encash and card fees",
+      "match": { "categories": ["cash_withdrawal"], "detail": "ATM withdrawals and cash advances, balance transfers (including on EMI), Encash, payment of card dues, card fees and finance charges, and disputed transactions." },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Bill payments made through SBI Card's own platforms",
+      "match": { "all_spend": true, "via": { "type": "issuer_portal", "name": "SBI Card Standing Instructions / Fetch and Pay (website, app, chatbot)" } },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent payment processing fee",
+      "match": { "categories": ["rent"] },
+      "fee_pct": null,
+      "fee_fixed_inr": 199,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": null,
+      "gst_extra": true,
+      "note": "Flat fee per rent transaction; not refunded if the transaction is reversed.",
+      "source": 6
+    },
+    {
+      "label": "Utility bill fee above Rs 50,000 per billing cycle",
+      "match": { "categories": ["utilities"], "detail": "MCC 4900 only" },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 50000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the whole of the cycle's utility payments once their total crosses the threshold. In force since 1 December 2024.",
+      "source": 6
+    },
+    {
+      "label": "Education payments through third-party apps",
+      "match": { "categories": ["education"], "via": { "type": "partner_app", "name": "Third-party payment apps" }, "detail": "MCC 8211, 8220, 8241, 8244, 8249, 8299. Paying the school or college directly is not charged." },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "In force since 1 November 2025.",
+      "source": 6
+    },
+    {
+      "label": "Wallet loads above Rs 1,000",
+      "match": { "categories": ["wallet_load"], "detail": "MCC 6540, 6541" },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 1000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "The MITC describes the fee as a percentage of the transaction amount, read here as the full amount rather than the excess over Rs 1,000. In force since 1 November 2025.",
+      "source": 6
+    },
+    {
+      "label": "Fuel fee above Rs 50,000 per billing cycle",
+      "match": { "categories": ["fuel"], "detail": "MCC 5172, 5541, 5542, 5983" },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 50000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on total fuel spend in the cycle once it crosses the threshold. In force since 1 December 2026.",
+      "source": 6
+    },
+    {
+      "label": "Transportation transactions above Rs 30,000",
+      "match": { "categories": ["rail_bus", "tolls"], "detail": "MCC 4111 (local/commuter transport), 4131 (bus lines) and 4784 (tolls)." },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 30000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Applies to each qualifying transaction over the threshold. In force since 1 December 2026.",
+      "source": 6
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": 500,
+    "max_txn_inr": 4000,
+    "cap_inr": 400,
+    "cap_period": "statement_cycle",
+    "note": "At petrol pumps across India; cap is per card account. The Rs 500 lower bound is on the product page only; the T&C booklet gives transactions up to Rs 4,000 and the Rs 400 per statement cycle limit. Fuel earns no cashback.",
+    "source": 0
+  },
+  "milestones": [],
+  "welcome_benefits": [
+    {
+      "benefit": "Flipkart e-gift card",
+      "reward_units": null,
+      "value_inr": 250,
+      "condition": "Tied to payment of the joining fee; the documents do not say what first-year-free cards get. The T&C booklet says within 60 days of fee realisation, valid for one year. The welcome-offer terms run it to 31 December 2026 for applications made through the Flipkart or Myntra app and add a first transaction on that app within 30 days of approval.",
+      "source": 5
+    },
+    {
+      "benefit": "Flipkart e-gift card on the first Flipkart transaction (limited-period offer)",
+      "reward_units": null,
+      "value_inr": 500,
+      "condition": "Only for applications made through the Flipkart app, with a first Flipkart transaction on the card within 30 days of approval; credited to the Flipkart gift card balance 30 to 45 days later. Running since 12 June 2026 with no end date stated.",
+      "source": 5
+    },
+    {
+      "benefit": "Myntra e-gift card on the first Myntra transaction",
+      "reward_units": null,
+      "value_inr": 500,
+      "condition": "Only for applications made through the Myntra app, with a first Myntra transaction on the card within 30 days of approval; credited 30 to 45 days later. Offer runs to 31 December 2026.",
+      "source": 5
+    }
+  ],
+  "lounge_access": [],
+  "other_benefits": [
+    {
+      "type": "travel",
+      "description": "Instant discount on Cleartrip with the issuer's coupon code, on top of the 5% cashback: 7% on flights (up to Rs 1,500 domestic, Rs 4,000 international per booking), 20% on hotels (up to Rs 5,000) and 10% on buses (up to Rs 150). The offer terms give its validity as 30 June 2026; the product page still advertises 12% off on Cleartrip, so check that it is running before relying on it.",
+      "source": 4
+    },
+    {
+      "type": "emi",
+      "description": "Flexipay on purchases of Rs 2,500 or more, merchant EMI and balance transfer on EMI are available; purchases converted to EMI lose their cashback.",
+      "source": 0
+    }
+  ],
+  "eligibility": {
+    "min_income_salaried_monthly_inr": null,
+    "min_itr_self_employed_annual_inr": null,
+    "invite_only": false,
+    "note": "The issuer publishes no age or income criteria in the pages read. Applications are taken on sbicard.com and in the Flipkart, Myntra and Cleartrip apps."
+  },
+  "sources": [
+    {
+      "url": "https://www.sbicard.com/en/personal/credit-cards/rewards/flipkart-sbi-card.page",
+      "title": "Flipkart SBI Card - product page (read through the content data file the page loads)",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/personal/cards/Flipkart-SBI-CreditCard-TandC-Booklet.pdf",
+      "title": "Flipkart SBI Credit Card terms and conditions booklet (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/personal/cards/Preferred-Partner.pdf",
+      "title": "Preferred Partners for Flipkart SBI Credit Card (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/personal/cards/Preferred-Partners-TandC.pdf",
+      "title": "Flipkart SBI Credit Card - cashback terms for preferred partners (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/personal/cards/Cleartrip-SBIC-TnCs.pdf",
+      "title": "Flipkart SBI Credit Card - Cleartrip offer terms (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/personal/cards/Detailed-TCs-Rs-1000.pdf",
+      "title": "Flipkart SBI Credit Card - welcome benefit offer terms (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.sbicard.com/en/most-important-terms-and-conditions.page",
+      "title": "SBI Card Most Important Terms and Conditions",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://stories.flipkart.com/flipkart-sbi-credit-card-2025",
+      "title": "Flipkart Stories: Flipkart SBI Credit Card (25 August 2025)",
+      "kind": "partner_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/who-we-are/news/2025/Business-Standard-20250827.pdf",
+      "title": "Business Standard article on the Flipkart SBI Card launch, 27 August 2025 (copy hosted by SBI Card)",
+      "kind": "third_party",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://cardinsider.com/sbi-card/flipkart-sbi-credit-card/",
+      "title": "Card Insider: Flipkart SBI Credit Card",
+      "kind": "third_party",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.desidime.com/discussions/sbi-flipkart-card-charged-1-188-75-as-rp-forfeit-despite-0-reward-points-anyone-faced-this",
+      "title": "DesiDime discussion: SBI Flipkart card charged a reward-point forfeit despite a zero points balance",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "Name: the product page and the MITC fee table call the card Flipkart SBI Card; the T&C booklet and offer sheets call it Flipkart SBI Credit Card. It is one product with a single set of terms, launched 26 August 2025 and open to new applicants. Networks: the T&C booklet refers to Visa / Mastercard throughout and the launch article hosted by SBI Card (sources[8]) says it is issued on both; the product page mentions only Visa contactless. upi_enabled is false by inference: no issuer document mentions RuPay or UPI linking, and a third-party page (sources[9]) says the card has no RuPay version and cannot be used on UPI. Issuer documents disagree in several places. (1) Quarter: the booklet counts each Rs 4,000 limit over three billing cycles from the first transaction, while the Cleartrip offer sheet says calendar quarter; the booklet is followed, with period \"quarter\" because the schema has no statement-quarter period. (2) Crediting: the booklet says both within two working days of the statement and within 15 days after the statement cycle. (3) Minimum transaction: the booklet excludes transactions under Rs 100, the partner terms say above Rs 100, and the Cleartrip sheet says no minimum. (4) Cleartrip: the product page advertises 12% off, which the offer sheet breaks into a 7% instant discount on flights plus the 5% cashback, with a validity date of 30 June 2026 that has passed. (5) Welcome benefit: the product page speaks of Rs 250 on fee payment plus a Rs 1,000 additional benefit on the first Flipkart transaction; the linked offer terms list Rs 250 and Rs 500 Flipkart gift cards and a Rs 750 Cleartrip flight coupon whose stated end date (31 October 2026) has passed, so the coupon and the Cleartrip-app channel offers are not recorded. Flipkart's launch page (sources[7]) gave Rs 500 Flipkart and Rs 500 Cleartrip gift cards on the first Flipkart transaction, which matches the product page's Rs 1,000 and the launch-era Rs 1,250 total; the product page appears to show the launch figure while the linked terms have since been revised. (6) Closure: one booklet clause forfeits unposted cashback immediately when the card is closed, another allows 30 days after a voluntary closure. Welcome gift cards are fulfilled by Flipkart, Myntra or Cleartrip, and queries about them go to the app the card was applied through. Launch material (sources[7] and [8]) put the welcome benefits at Rs 1,250. Flipkart Minutes and Flipkart Grocery are named for the 5% rate only on Flipkart's page; the issuer names Shopsy and Flipkart Travel. Utilities and telecom are not in this card's exclusion list, unlike some other SBI cards, so they earn the 1% rate unless paid through SBI Card's own bill-pay. MCC 5947 is listed under the school heading and MCC 4225 and 5962-5969 under insurance in the T&C; 4225 and the direct-marketing codes have no category id. counts_towards_fee_waiver is null throughout because the issuer does not say which spends count. Lounge access and milestones are empty because the product page and T&C describe none (the only spend-linked benefit is the renewal fee reversal) and the third-party page (sources[9]) lists none, not because a document says there are none. Tier is our own classification from the Rs 500 fee. Eligibility is not published in the pages read. No issuer fee on online gaming was found in the MITC. The digital membership kit linked from the product page is a script-driven flipbook and was not read.",
+  "community_notes": [
+    {
+      "type": "service_issue",
+      "note": "A holder found a debit of about Rs 1,190 described as a reward-point forfeit on a December 2025 statement, although this card earns cashback, not points. Customer care said it reversed points credited in error alongside the 5% cashback on festive-sale purchases. A few others reported similar debits, some linking them to purchases that also carried an instant bank discount. Frontline support did not help; an email to the grievance team got it reversed. Small sample.",
+      "source": 10,
+      "reported": null,
+      "issuer_confirmed": null
+    }
+  ]
+}

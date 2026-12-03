@@ -30,7 +30,7 @@ Each card records:
 
 ## Coverage
 
-36 cards from 12 issuers so far (HDFC Bank, SBI Card, ICICI Bank, Axis Bank, Kotak, IDFC FIRST, American Express, IndusInd, HSBC, Standard Chartered, Federal Bank, BOBCARD). This is a starting set from the larger issuers, not every card in India. See the site's "All cards" page or the [`data/cards/`](data/cards/) folders for the current list. Fields that could not be confirmed from a source are `null` and shown as "not verified".
+42 cards from 12 issuers so far (HDFC Bank, SBI Card, ICICI Bank, Axis Bank, Kotak, IDFC FIRST, American Express, IndusInd, HSBC, Standard Chartered, Federal Bank, BOBCARD). This is a starting set from the larger issuers, not every card in India. See the site's "All cards" page or the [`data/cards/`](data/cards/) folders for the current list. Fields that could not be confirmed from a source are `null` and shown as "not verified".
 
 ## Run it locally
 

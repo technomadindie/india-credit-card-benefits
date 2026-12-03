@@ -1,0 +1,469 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "kotak-pvr-platinum",
+  "issuer": "kotak",
+  "name": "PVR Kotak Platinum Credit Card",
+  "status": "closed_to_new",
+  "networks": [],
+  "tier": "entry",
+  "cobrand_partner": "pvr_inox",
+  "upi_enabled": null,
+  "summary": "Closed to new applicants. Gives two PVR INOX ticket coupons (up to ₹400 each) on ₹10,000 of monthly spend, plus 5% off tickets and 20% off food at PVR INOX. No points on other spend; ₹999 annual fee, no waiver.",
+  "fees": {
+    "joining": {
+      "amount_inr": 0,
+      "gst_extra": true
+    },
+    "annual": {
+      "amount_inr": 999,
+      "gst_extra": true,
+      "note": "The Key Fact Statement and MITC give no spend-based waiver (shown as NA)."
+    },
+    "annual_waiver": null,
+    "forex_markup_pct": 3.5,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 45,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 500
+    },
+    "late_payment": [
+      {
+        "due_from_inr": 0,
+        "due_to_inr": 100,
+        "fee_inr": 0
+      },
+      {
+        "due_from_inr": 100,
+        "due_to_inr": 500,
+        "fee_inr": 100
+      },
+      {
+        "due_from_inr": 500,
+        "due_to_inr": 1000,
+        "fee_inr": 500
+      },
+      {
+        "due_from_inr": 1000,
+        "due_to_inr": 5000,
+        "fee_inr": 600
+      },
+      {
+        "due_from_inr": 5000,
+        "due_to_inr": 10000,
+        "fee_inr": 750
+      },
+      {
+        "due_from_inr": 10000,
+        "due_to_inr": 25000,
+        "fee_inr": 900
+      },
+      {
+        "due_from_inr": 25000,
+        "due_to_inr": 50000,
+        "fee_inr": 1100
+      },
+      {
+        "due_from_inr": 50000,
+        "due_to_inr": null,
+        "fee_inr": 1300
+      }
+    ],
+    "reward_redemption_fee_inr": null,
+    "note": "annual_waiver is null because the issuer states there is no waiver, not because it is unverified. No fee is stated today for claiming ticket coupons; the MITC (sources[3]) announces ₹99 per reward redemption from 10 Jan 2027 without saying whether a coupon claim counts, so the redemption fee is null. Late-payment slabs are by outstanding balance, each \"above X up to Y\". Dynamic currency conversion is charged 3.5%. Over-limit fee ₹500; add-on card ₹299; card replacement ₹100; cash payment at a branch ₹100. GST applies to all fees and interest.",
+    "source": 2
+  },
+  "reward_currency": {
+    "type": "cashback",
+    "name": "Instant discount",
+    "default_value_inr": 1,
+    "default_value_basis": "Discount taken off the PVR INOX bill at the time of payment (₹1 off = ₹1)",
+    "expiry_months": null,
+    "never_expires": null,
+    "note": "There are no points and nothing is credited to the statement. The percentages shown are instant discounts at PVR INOX; the main reward is free movie-ticket coupons earned on monthly spend, listed under milestones and not included in the calculator's figure."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "All other spends: no points or cashback",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 0
+      },
+      "conditions": [
+        "The card has no points or cashback programme. Spend other than the PVR INOX discounts is rewarded only through the monthly free-ticket slabs (see milestones)."
+      ],
+      "source": 0
+    },
+    {
+      "id": "pvr_tickets",
+      "label": "Movie tickets at PVR INOX: 5% instant discount",
+      "match": {
+        "merchants": [
+          "pvr_inox"
+        ],
+        "detail": "Movie tickets bought from PVR INOX directly, at the cinema or on its app or website."
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 5
+      },
+      "conditions": [
+        "An instant discount on the bill, not a credit to the statement: the price is reduced when the card is verified and the reduced amount is paid on the card.",
+        "Available at PVR INOX counters and on the PVR INOX app or website (choose Bank Offers, then the PVR Kotak Credit Card).",
+        "No cap, minimum spend or limit on the number of uses is stated by the issuer; taxes are paid by the cardholder.",
+        "The MITC excludes franchise cinemas and a list of named PVR and INOX properties from all card offers."
+      ],
+      "source": 0
+    },
+    {
+      "id": "pvr_food",
+      "label": "Food and beverages at PVR INOX: 20% instant discount",
+      "match": {
+        "merchants": [
+          "pvr_inox_fnb"
+        ],
+        "detail": "Food and beverages bought at a PVR INOX cinema or ordered on its app or website."
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 20
+      },
+      "conditions": [
+        "An instant discount on the bill, not a credit to the statement: the price is reduced when the card is verified and the reduced amount is paid on the card.",
+        "Available at PVR INOX counters and on the PVR INOX app or website (choose Bank Offers, then the PVR Kotak Credit Card).",
+        "No cap, minimum spend or limit on the number of uses is stated by the issuer; taxes are paid by the cardholder.",
+        "The MITC excludes franchise cinemas and a list of named PVR and INOX properties from all card offers."
+      ],
+      "source": 0
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Rent",
+      "match": {
+        "categories": [
+          "rent"
+        ],
+        "detail": "MCC 6513"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": false,
+      "source": 0
+    },
+    {
+      "label": "Wallet loads",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "MCC 6540"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": false,
+      "source": 0
+    },
+    {
+      "label": "Online skill-based gaming",
+      "match": {
+        "categories": [
+          "gaming"
+        ],
+        "detail": "Online skill-based gaming, MCC 5816"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": false,
+      "source": 0
+    },
+    {
+      "label": "Utility and telecom bills",
+      "match": {
+        "categories": [
+          "utilities",
+          "telecom"
+        ],
+        "detail": "Kotak's bank-wide MCC list gives utility as MCC 4900, 4814, 4899."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": false,
+      "note": "Listed on the card's own page and repeated in the MITC dated 1 Dec 2026 (which words it as effective 20 Dec 2026).",
+      "source": 0
+    },
+    {
+      "label": "Education",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "detail": "Kotak's bank-wide MCC list gives education as MCC 8211, 8220, 8241, 8244, 8249, 8299."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": false,
+      "note": "Listed on the card's own page and repeated in the MITC dated 1 Dec 2026 (which words it as effective 20 Dec 2026).",
+      "source": 0
+    },
+    {
+      "label": "EMI transactions",
+      "match": {
+        "categories": [
+          "emi"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": false,
+      "source": 3
+    },
+    {
+      "label": "Cash withdrawals",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": false,
+      "source": 3
+    },
+    {
+      "label": "Railway bookings (from 20 Dec 2026)",
+      "match": {
+        "merchants": [
+          "irctc"
+        ],
+        "detail": "All railway spends (Kotak's MCC list gives passenger railways as MCC 4111, 4112), not only IRCTC."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": false,
+      "note": "Added by the MITC dated 1 Dec 2026; the product page does not list it.",
+      "source": 3,
+      "effective_from": "2026-12-20"
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ],
+        "detail": "MCC 6513"
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Education fees paid through third-party apps or sites",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps and websites"
+        },
+        "detail": "MCC 8211, 8220, 8241, 8244, 8249, 8299. No fee when paying on the institution's own website or terminal."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Utility and telecom bills above ₹35,000 in a statement cycle",
+      "match": {
+        "categories": [
+          "utilities",
+          "telecom"
+        ],
+        "detail": "MCC 4900, 4814, 4899"
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 35000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": "amount_above_threshold",
+      "gst_extra": true,
+      "note": "Charged in the following statement on the part of the cycle's net spend in this category that exceeds the threshold.",
+      "source": 2
+    },
+    {
+      "label": "Fuel above ₹25,000 in a statement cycle",
+      "match": {
+        "categories": [
+          "fuel"
+        ],
+        "detail": "MCC 5172, 5541, 5542, 5983"
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 25000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": "amount_above_threshold",
+      "gst_extra": true,
+      "note": "Charged in the following statement on the part of the cycle's net spend in this category that exceeds the threshold.",
+      "source": 2
+    },
+    {
+      "label": "Wallet loads above ₹10,000 in a statement cycle",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "MCC 6540"
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 10000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": "amount_above_threshold",
+      "gst_extra": true,
+      "note": "Charged in the following statement on the part of the cycle's net spend in this category that exceeds the threshold.",
+      "source": 2
+    },
+    {
+      "label": "Online skill-based gaming above ₹10,000 in a statement cycle",
+      "match": {
+        "categories": [
+          "gaming"
+        ],
+        "detail": "MCC 5816"
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 10000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": "amount_above_threshold",
+      "gst_extra": true,
+      "note": "Charged in the following statement on the part of the cycle's net spend in this category that exceeds the threshold.",
+      "source": 2
+    },
+    {
+      "label": "Tolls and bridges above ₹25,000 in a statement cycle (from 10 Jan 2027)",
+      "match": {
+        "categories": [
+          "tolls"
+        ],
+        "detail": "MCC 4784"
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 25000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": "amount_above_threshold",
+      "gst_extra": true,
+      "note": "Announced in the MITC; not yet in force on the date of verification.",
+      "source": 3,
+      "effective_from": "2027-01-10"
+    },
+    {
+      "label": "Passenger railway spends above ₹25,000 in a statement cycle (from 10 Jan 2027)",
+      "match": {
+        "merchants": [
+          "irctc"
+        ],
+        "detail": "All passenger railway bookings (MCC 4111, 4112), not only IRCTC."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 25000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": "amount_above_threshold",
+      "gst_extra": true,
+      "note": "Announced in the MITC; not yet in force on the date of verification.",
+      "source": 3,
+      "effective_from": "2027-01-10"
+    }
+  ],
+  "fuel_surcharge_waiver": null,
+  "milestones": [
+    {
+      "spend_inr": 10000,
+      "period": "statement_cycle",
+      "benefit": "Two PVR INOX movie-ticket coupons worth up to ₹400 each on ₹10,000 or more of billed spend in the monthly cycle; two a month is the maximum. Tickets come as M-Coupon codes that the cardholder must claim in the Kotak mobile banking app or net banking within two monthly billing cycles; a claimed coupon is valid for 60 days from the claim date. One coupon covers one ticket of any format or seat category, booked on the PVR INOX app or website; any price above the cap, the convenience fee and taxes are paid on the card. Franchise cinemas and a list of named PVR and INOX properties are excluded. Only settled transactions billed in the cycle count, net of reversals, and add-on card spends pool with the primary card. If the spend behind an already used coupon is later cancelled, ₹250 per ticket is debited.",
+      "reward_units": null,
+      "value_inr": 800,
+      "source": 3
+    }
+  ],
+  "welcome_benefits": [],
+  "lounge_access": [],
+  "other_benefits": [],
+  "eligibility": null,
+  "sources": [
+    {
+      "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/pvr-platinum-credit-card.html",
+      "title": "PVR Kotak Platinum Credit Card product page (marked discontinued)",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/pvr-platinum-credit-card/how-to-use.html",
+      "title": "PVR Kotak Platinum Credit Card: how to use coupons and discounts",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.kotak.bank.in/content/dam/Kotak/files/key-fact-statement/key-fact-statement-kfs-pvr.pdf",
+      "title": "Key Fact Statement: PVR Gold and Platinum Kotak Credit Card (version KFSPGP12032026)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.kotak.bank.in/content/dam/Kotak/files/english-rcas.pdf",
+      "title": "Kotak Credit Cards Most Important Terms and Conditions and Cardholder Agreement (version 4, dated 1 Dec 2026), including the PVR INOX Kotak Program terms",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.kotak.bank.in/content/dam/Kotak/gsfcfiles/credit-cards/list-of-mccs-with-respect-to-revised-fees-and-rewards_june_01_2025.pdf",
+      "title": "Kotak list of MCCs for transaction fees and for reward, milestone and fee-waiver exclusions",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards.html",
+      "title": "Kotak credit cards listing (shows which cards are discontinued for new applications)",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://images.kotak.bank.in/bank/mailers/2023/files/Lounge%20MITC%2012-5%20Revised.pdf",
+      "title": "Complimentary Airport Lounge Access Program for Kotak Credit Cards: terms and conditions",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/pvr-platinum-credit-card/claim-your-pvr-coupon.html",
+      "title": "PVR Kotak Platinum Credit Card: claim your PVR coupon",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/pvr-platinum-credit-card/visa-paywave.html",
+      "title": "PVR Kotak Platinum Credit Card: Visa payWave contactless page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "Closed to new applicants but still serviced: Kotak's card listing marks it \"discontinued for new applications\", its product page is titled discontinued and has no application link, yet the bank still publishes a Key Fact Statement (March 2026) and covers the card in the MITC dated 1 Dec 2026. Kotak names no successor; the page merely links to the PVR INOX Kotak and League Platinum cards, so successor_cards is omitted. The card earns no points or cashback, so the base rule is 0%; the 5% and 20% figures are instant discounts at PVR INOX, recorded as percent rules so the calculator can show them, with food and beverages given its own merchant id (pvr_inox_fnb). Free tickets are recorded only as milestones, which the calculator does not value. Exclusions list spends that do not count towards tickets. Issuer documents disagree in places. (1) The card's own page gives 20% off food and 5% off tickets as instant discounts, while the \"related products\" blurb for this card on sibling Kotak pages still shows 15% cashback on food; the card's own page is followed. (2) The MITC co-brand clause writes \"Privy Platinum\" where PVR Platinum is evidently meant. The how-to-use page says coupons stopped being accepted at the box office in January 2017. (3) A Kotak blog article dated Oct 2025 about this card quotes 3.50% monthly interest and claiming coupons by SMS; the Key Fact Statement and MITC are followed. The card's contactless page calls it a Kotak Visa payWave card, which points to Visa, but the network is never stated outright. The card network is not stated plainly on any issuer page read, so networks is empty and upi_enabled is null (unverified). fuel_surcharge_waiver is null because the Key Fact Statement says fuel and railway surcharges are charged and the card is absent from both MITC waiver lists: confirmed no waiver, not unverified. Lounge access is recorded as none because the card is absent from Kotak's airport lounge programme list. The page lists no welcome benefit, and eligibility is null because the card can no longer be applied for. The in-cinema lounge entry advertised for the PVR INOX Kotak card is not mentioned for this card. Whether the ₹99 redemption fee from 10 Jan 2027 applies to coupon claims is not stated. No community notes: the only readable discussion found (CardExpert reader comments on the Gold card) dates from 2018 and 2019 and describes superseded terms; Reddit and TechnoFino were not attempted because they block automated reading."
+}
