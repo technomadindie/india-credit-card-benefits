@@ -1,0 +1,873 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "hdfc-diners-club-black",
+  "issuer": "hdfc",
+  "name": "HDFC Bank Diners Club Black Metal Edition Credit Card",
+  "status": "active",
+  "networks": [
+    "diners"
+  ],
+  "tier": "super_premium",
+  "cobrand_partner": null,
+  "upi_enabled": null,
+  "summary": "Metal Diners Club card earning 5 points per ₹150 (worth ₹1 each on SmartBuy travel), double points on weekend dining, 10,000 bonus points on ₹4 lakh of quarterly spend, unlimited lounge access for primary and add-on cards and six golf games a quarter.",
+  "fees": {
+    "joining": {
+      "amount_inr": 10000,
+      "gst_extra": true
+    },
+    "annual": {
+      "amount_inr": 10000,
+      "gst_extra": true
+    },
+    "annual_waiver": {
+      "spend_inr": 800000,
+      "period": "card_year",
+      "note": "Spend in the 12 months before the renewal date. The MITC says cash-on-call, balance transfer and cash withdrawal do not count; it does not say whether fuel, rent, wallet or other non-earning spends count."
+    },
+    "forex_markup_pct": 2,
+    "interest_monthly_pct": 1.99,
+    "interest_annual_pct": 23.88,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 500
+    },
+    "late_payment": [
+      {
+        "due_from_inr": 0,
+        "due_to_inr": 100,
+        "fee_inr": 0
+      },
+      {
+        "due_from_inr": 101,
+        "due_to_inr": 500,
+        "fee_inr": 100
+      },
+      {
+        "due_from_inr": 501,
+        "due_to_inr": 1000,
+        "fee_inr": 500
+      },
+      {
+        "due_from_inr": 1001,
+        "due_to_inr": 5000,
+        "fee_inr": 600
+      },
+      {
+        "due_from_inr": 5001,
+        "due_to_inr": 10000,
+        "fee_inr": 750
+      },
+      {
+        "due_from_inr": 10001,
+        "due_to_inr": 25000,
+        "fee_inr": 900
+      },
+      {
+        "due_from_inr": 25001,
+        "due_to_inr": 50000,
+        "fee_inr": 1100
+      },
+      {
+        "due_from_inr": 50001,
+        "due_to_inr": null,
+        "fee_inr": 1300
+      }
+    ],
+    "reward_redemption_fee_inr": 0,
+    "note": "The MITC exempts Diners Black Metal Edition from the ₹99 catalogue and ₹50 cashback redemption fees. Forex markup of 2% is before GST; from 15 May 2026 a 1.75% markup also applies to transactions billed in rupees abroad or by overseas-registered merchants in India, which the schema cannot match on. Over-limit fee is 2.5% of the over-limit amount (minimum ₹550), payment return 2% (minimum ₹450, capped at ₹4,999), reissue of a metal card ₹3,500, add-on cards free. The joining fee and forex cells in the MITC table are merged across several premium cards; the product and fees pages state ₹10,000 and 2% for this card directly.",
+    "source": 1
+  },
+  "reward_currency": {
+    "type": "points",
+    "name": "Reward Points",
+    "default_value_inr": 1,
+    "default_value_basis": "Flight and hotel bookings on the SmartBuy portal (1 point = ₹1, points can cover at most 70% of the booking)",
+    "redemption_options": [
+      {
+        "route": "Flights and hotels via SmartBuy",
+        "value_inr": 1,
+        "note": "Points can pay for up to 70% of the booking; the rest goes on the card. Limit of 75,000 points per calendar month (MITC)."
+      },
+      {
+        "route": "Airmiles conversion",
+        "value_inr": null,
+        "note": "Up to 1 airmile per point; rupee value depends on the programme. Partner list and per-programme ratios were not available in the documents read."
+      },
+      {
+        "route": "Products and vouchers catalogue",
+        "value_inr": 0.5,
+        "value_is_max": true
+      },
+      {
+        "route": "Statement credit (cashback)",
+        "value_inr": 0.3,
+        "value_is_max": true,
+        "note": "Limit of 50,000 points per calendar month (MITC)."
+      }
+    ],
+    "expiry_months": 36,
+    "never_expires": false,
+    "note": "All points lapse if the card is unused for more than 365 days. On a closed card, points can be redeemed for 30 days and only for products/vouchers. No redemption fee on this card."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "All eligible retail spend: 5 points per ₹150",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 5,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 75000,
+          "unit": "reward_units",
+          "period": "statement_cycle",
+          "beyond_cap": "no_reward",
+          "note": "Fair-usage ceiling on all points earned on the card in a statement cycle (MITC)."
+        }
+      ],
+      "min_transaction_inr": 150,
+      "conditions": [
+        "Points accrue only on complete ₹150 blocks of each transaction; the remainder earns nothing (MITC).",
+        "Weekend dining earns double (10 points per ₹150) at standalone restaurants (MCC 5812, 5813, 5814) on Saturdays and Sundays, paid directly with the card, not through a wallet and not on EMI. The schema has no day-of-week field, so this is not a separate rule and the calculator shows the weekday rate. The current terms state no cap on the extra points.",
+        "Points are reversed if the purchase is later converted to SmartEMI or was made with an HDFC instant discount/cashback offer.",
+        "The 5-point base is taken from the card's terms, which describe 2X as 10 points per ₹150 made of 5 base and 5 additional points; the product page does not state the base rate on its own."
+      ],
+      "source": 2
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance premiums: base rate, capped at 5,000 points a month",
+      "match": {
+        "categories": [
+          "insurance"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 5,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 5000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "From 1 Jul 2025."
+        }
+      ],
+      "min_transaction_inr": 150,
+      "source": 1,
+      "effective_from": "2025-07-01"
+    },
+    {
+      "id": "grocery",
+      "label": "Groceries: base rate, capped at 2,000 points a month",
+      "match": {
+        "categories": [
+          "groceries"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 5,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month."
+        }
+      ],
+      "min_transaction_inr": 150,
+      "source": 1
+    },
+    {
+      "id": "utilities",
+      "label": "Utility bills: base rate, capped at 2,000 points a month",
+      "match": {
+        "categories": [
+          "utilities"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 5,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month."
+        }
+      ],
+      "min_transaction_inr": 150,
+      "source": 1
+    },
+    {
+      "id": "telecom",
+      "label": "Telecom: base rate, capped at 2,000 points a month",
+      "match": {
+        "categories": [
+          "telecom"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 5,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month; separate from the utilities cap."
+        }
+      ],
+      "min_transaction_inr": 150,
+      "source": 1
+    },
+    {
+      "id": "smartbuy_hotels",
+      "label": "Hotels via SmartBuy: 10X (45 bonus points per ₹150 on top of base)",
+      "match": {
+        "categories": [
+          "hotels"
+        ],
+        "via": {
+          "type": "issuer_portal",
+          "name": "HDFC SmartBuy"
+        },
+        "detail": "Hotel bookings started from SmartBuy's hotel comparison section (Cleartrip, Yatra, MakeMyTrip)."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 45,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "includes_base": false,
+      "caps": [
+        {
+          "amount": 10000,
+          "unit": "reward_units",
+          "period": "month",
+          "shared_with": [
+            "smartbuy_flights",
+            "smartbuy_vouchers"
+          ],
+          "beyond_cap": "base_rate",
+          "note": "Calendar month; counts bonus points only, pooled across SmartBuy categories. Third-party figure: two articles (sources 10 and 11) give 10,000 for Diners Black Metal, against 7,500 for the older non-metal Diners Black. One of them also reports a daily cap equal to the monthly cap."
+        }
+      ],
+      "conditions": [
+        "The issuer's SmartBuy terms page that carries the caps (offers.smartbuy.hdfc.bank.in) refused automated access on 3 Dec 2026. The multiplier is from an HDFC offer page that names the 'Diners Black/Diners Black Metal' tier; the caps are from a third-party guide (source 10) and should be treated as indicative.",
+        "Bonus points are derived as (multiplier − 1) × the card's base points; the issuer states only the multiplier and the 1X + bonus split.",
+        "The HDFC offer page shows validity from 2 Nov 2026 to 30 Jun 2027; the bank has been renewing these offers."
+      ],
+      "effective_from": "2026-11-02",
+      "effective_to": "2027-06-30",
+      "renewed_periodically": true,
+      "source": 7
+    },
+    {
+      "id": "smartbuy_flights",
+      "label": "Flights via SmartBuy: 5X (20 bonus points per ₹150 on top of base)",
+      "match": {
+        "categories": [
+          "flights"
+        ],
+        "via": {
+          "type": "issuer_portal",
+          "name": "HDFC SmartBuy"
+        },
+        "detail": "Flight bookings started from SmartBuy's flight comparison section (Goibibo, Cleartrip, Yatra, EaseMyTrip)."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 20,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "includes_base": false,
+      "caps": [
+        {
+          "amount": 10000,
+          "unit": "reward_units",
+          "period": "month",
+          "shared_with": [
+            "smartbuy_hotels",
+            "smartbuy_vouchers"
+          ],
+          "beyond_cap": "base_rate",
+          "note": "Calendar month; counts bonus points only, pooled across SmartBuy categories. Third-party figure: two articles (sources 10 and 11) give 10,000 for Diners Black Metal, against 7,500 for the older non-metal Diners Black. One of them also reports a daily cap equal to the monthly cap."
+        }
+      ],
+      "conditions": [
+        "The issuer's SmartBuy terms page that carries the caps (offers.smartbuy.hdfc.bank.in) refused automated access on 3 Dec 2026. The multiplier is from an HDFC offer page that names the 'Diners Black/Diners Black Metal' tier; the caps are from a third-party guide (source 10) and should be treated as indicative.",
+        "Bonus points are derived as (multiplier − 1) × the card's base points; the issuer states only the multiplier and the 1X + bonus split.",
+        "The HDFC offer page shows validity from 2 Nov 2026 to 30 Jun 2027; the bank has been renewing these offers."
+      ],
+      "effective_from": "2026-11-02",
+      "effective_to": "2027-06-30",
+      "renewed_periodically": true,
+      "source": 8
+    },
+    {
+      "id": "smartbuy_vouchers",
+      "label": "Brand vouchers (Gyftr) via SmartBuy: 3X (10 bonus points per ₹150 on top of base)",
+      "match": {
+        "categories": [
+          "brand_vouchers"
+        ],
+        "merchants": [
+          "gyftr"
+        ],
+        "via": {
+          "type": "voucher_portal",
+          "name": "SmartBuy Instant Vouchers (Gyftr)"
+        },
+        "detail": "E-vouchers bought in the Instant Vouchers section of SmartBuy."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 10,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "includes_base": false,
+      "caps": [
+        {
+          "amount": 3000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "base_rate",
+          "note": "Brand-voucher sub-cap per calendar month, reported in force from 1 Jul 2026; it sits inside the pooled SmartBuy cap. Third-party figure (source 10)."
+        },
+        {
+          "amount": 10000,
+          "unit": "reward_units",
+          "period": "month",
+          "shared_with": [
+            "smartbuy_hotels",
+            "smartbuy_flights"
+          ],
+          "beyond_cap": "base_rate",
+          "note": "Calendar month; counts bonus points only, pooled across SmartBuy categories. Third-party figure: two articles (sources 10 and 11) give 10,000 for Diners Black Metal, against 7,500 for the older non-metal Diners Black. One of them also reports a daily cap equal to the monthly cap."
+        }
+      ],
+      "conditions": [
+        "The issuer's SmartBuy terms page that carries the caps (offers.smartbuy.hdfc.bank.in) refused automated access on 3 Dec 2026. The multiplier is from an HDFC offer page that names the 'Diners Black/Diners Black Metal' tier; the caps are from a third-party guide (source 10) and should be treated as indicative.",
+        "Bonus points are derived as (multiplier − 1) × the card's base points; the issuer states only the multiplier and the 1X + bonus split.",
+        "The HDFC offer page shows validity from 2 Nov 2026 to 30 Jun 2027; the bank has been renewing these offers.",
+        "Read on the HDFC offer page for one voucher brand (Only); other brands in the Instant Vouchers section are assumed to carry the same 3X for this tier."
+      ],
+      "effective_from": "2026-11-02",
+      "effective_to": "2027-06-30",
+      "renewed_periodically": true,
+      "source": 9
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Fuel",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    },
+    {
+      "label": "Wallet loads",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": false,
+      "note": "The card's terms leave wallet loads out of welcome and quarterly milestone spends.",
+      "source": 1
+    },
+    {
+      "label": "EasyEMI purchases and spends converted to SmartEMI",
+      "match": {
+        "categories": [
+          "emi"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": false,
+      "note": "EasyEMI earns nothing and points on a purchase later converted to SmartEMI are reversed. The card's terms also leave EMI principal and interest out of welcome and quarterly milestone spends.",
+      "source": 1
+    },
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "From 1 Jan 2023.",
+      "source": 1
+    },
+    {
+      "label": "Government and tax payments",
+      "match": {
+        "categories": [
+          "government"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "From 1 Jan 2023.",
+      "source": 1
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps (CRED, Cheq, MobiKwik and similar)"
+        },
+        "detail": "Education fees paid directly on the school/college website or at their POS still earn points."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "From 1 Sep 2024; points earned through such apps are reversed.",
+      "source": 1
+    },
+    {
+      "label": "Online skill-based gaming",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "From 1 Jul 2025.",
+      "source": 1
+    },
+    {
+      "label": "Cash withdrawals",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ]
+      },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": null,
+      "note": "The card's terms list cash advances among spends that earn no points; the MITC states that cash withdrawals do not count towards the fee waiver.",
+      "source": 2
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_transaction",
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Fuel transactions above ₹15,000",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_transaction",
+      "threshold_inr": 15000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Utility payments above ₹50,000 in a calendar month",
+      "match": {
+        "categories": [
+          "utilities"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 50000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total utility spend once it crosses the threshold; the ₹4,999 cap is per calendar month.",
+      "source": 1
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps (CRED, NoBroker, Cheq and similar)"
+        },
+        "detail": "No fee on payments made directly on the school/college website or POS, or on international education payments."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_transaction",
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Online skill-based gaming above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total gaming spend once it crosses the threshold; the ₹4,999 cap is per calendar month.",
+      "source": 1
+    },
+    {
+      "label": "Wallet loads above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "Loads to HDFC's own PayZapp wallet are exempt."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total wallet-load spend once it crosses the threshold; the ₹4,999 cap is per calendar month.",
+      "source": 1
+    },
+    {
+      "label": "Railway ticket purchases",
+      "match": {
+        "merchants": [
+          "irctc"
+        ],
+        "detail": "Railway ticket bookings."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 0,
+    "min_txn_inr": null,
+    "max_txn_inr": null,
+    "cap_inr": null,
+    "cap_period": null,
+    "note": "The MITC fee table marks the fuel surcharge waiver as not applicable for Diners Black Metal Edition (the older non-metal Diners Black has a 1% waiver).",
+    "source": 1
+  },
+  "milestones": [
+    {
+      "spend_inr": 400000,
+      "period": "quarter",
+      "benefit": "10,000 bonus Reward Points for ₹4 lakh of spend in a calendar quarter, posted within 7 working days of reaching it",
+      "reward_units": 10000,
+      "value_inr": null,
+      "source": 2
+    }
+  ],
+  "welcome_benefits": [
+    {
+      "benefit": "Complimentary annual memberships of Club Marriott, Amazon Prime and Swiggy One",
+      "reward_units": null,
+      "value_inr": null,
+      "condition": "Net retail spends of ₹1.5 lakh within 90 days of card issuance (or of the last upgrade/downgrade); memberships must be downloaded from SmartBuy within 90 days after that window. EMI and wallet loads do not count. Amazon Prime only for non-members; one line of the product page describes Swiggy One as 3 months.",
+      "source": 2
+    }
+  ],
+  "lounge_access": [
+    {
+      "type": "domestic_airport",
+      "visits": null,
+      "unlimited": true,
+      "period": null,
+      "program": "Diners Club participating lounges (card swipe)",
+      "spend_condition_inr": null,
+      "spend_condition_period": null,
+      "guest_visits": 0,
+      "note": "Primary and add-on cardholders, each presenting their own card. Guests are charged by the lounge. The MITC describes a ₹2 card validation transaction per visit.",
+      "source": 4
+    },
+    {
+      "type": "international_airport",
+      "visits": null,
+      "unlimited": true,
+      "period": null,
+      "program": "Diners Club participating lounges (the card itself; list in the Diners Travel Tool app)",
+      "spend_condition_inr": null,
+      "spend_condition_period": null,
+      "guest_visits": 0,
+      "note": "Primary and add-on cardholders. No Priority Pass is involved; the Diners card is used at the lounge. Guests are charged.",
+      "source": 0
+    }
+  ],
+  "other_benefits": [
+    {
+      "type": "golf",
+      "description": "Six complimentary golf games per calendar quarter with a full green-fee waiver at partner courses in India and abroad, for the primary cardholder only (add-on holders are treated as paying guests). Booked through the golf concierge 4 clear days ahead for domestic courses and 15 for international; one booking held at a time; ₹500 plus taxes for late cancellation, no-show or changes; a ₹5 card authentication is taken at the course.",
+      "source": 5
+    },
+    {
+      "type": "dining_program",
+      "description": "Double points on weekend dining at standalone restaurants (10 points per ₹150 on Saturdays and Sundays). The product page also advertises up to 40% off dining through Swiggy Dineout.",
+      "source": 2
+    },
+    {
+      "type": "membership",
+      "description": "Club Marriott (welcome benefit, one year): up to 25% off food and beverage and up to 20% off room rates at participating Marriott hotels in India (weekend rates elsewhere in Asia Pacific), up to 20% off at select spas, plus one room-upgrade certificate and one 30%-off-room-rate certificate.",
+      "source": 2
+    },
+    {
+      "type": "concierge",
+      "description": "24x7 concierge desk.",
+      "source": 0
+    },
+    {
+      "type": "insurance",
+      "description": "Air accident cover of ₹2 crore, emergency overseas hospitalisation up to ₹50 lakh, baggage delay cover up to ₹55,000 on international flights (delays beyond 8 hours, US$10 per hour) and credit liability cover up to ₹9 lakh, for the primary cardholder. The policy summary states the travel covers in US dollars (250,000, 62,500 and 688).",
+      "source": 0
+    },
+    {
+      "type": "travel",
+      "description": "Optional Global Value Program (₹199 + GST a year, auto-renewed): 1% cashback on foreign-currency spends up to ₹1,000 per statement cycle, 500 bonus points on the first international transaction, and a ₹2,000 travel-portal voucher after ₹1.5 lakh of international spend in a year.",
+      "source": 0
+    },
+    {
+      "type": "emi",
+      "description": "SmartEMI conversion of large purchases after the transaction (points on converted spends are reversed).",
+      "source": 0
+    },
+    {
+      "type": "other",
+      "description": "Up to 50 days interest-free credit and contactless payments.",
+      "source": 0
+    }
+  ],
+  "eligibility": {
+    "min_income_salaried_monthly_inr": 250000,
+    "min_itr_self_employed_annual_inr": 3000000,
+    "invite_only": false,
+    "note": "Salaried: net monthly income above ₹2.5 lakh, age 21 to 60. Self-employed: ITR above ₹30 lakh a year, age 21 to 65. Indian nationals."
+  },
+  "sources": [
+    {
+      "url": "https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card",
+      "title": "HDFC Bank Diners Club Black Metal Edition Credit Card product page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+      "title": "HDFC Bank Key Fact Statement cum Most Important Terms & Conditions for Credit Cards, version 4.20 (updated 26 Nov 2026)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/diners-club-black-metal-edition-credit-card/diners-club-metal-tandc.pdf",
+      "title": "Diners Club Black Metal Edition terms and conditions (dated 1 Jun 2026): welcome benefit, quarterly milestone, weekend dining, reward exclusions",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card/fees-and-charges",
+      "title": "Diners Club Black Metal Edition fees and charges page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/diners-club-black-credit-card/pdfs/lounge-tnc.pdf",
+      "title": "Diners Club complimentary lounge access terms (dated 8 Dec 2025)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/diners-club-black-metal-edition-credit-card/diners-club-golf-t-and-c.pdf",
+      "title": "Diners Club Black / Black Metal golf programme terms (6 Aug 2025)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/diners-club-black-metal-edition-credit-card/insurance.pdf",
+      "title": "Diners cards insurance benefit summary (policy period 23 Jul 2026 to 22 Jul 2027)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/ps/offers/make-my-trip-10x-reward-points-on-hotel-booking-912654",
+      "title": "HDFC Bank offer page: 10X reward points on hotel bookings via SmartBuy for Diners Black / Diners Black Metal",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/ps/offers/ease-my-trip-5x-reward-points-on-flights-booking-912634",
+      "title": "HDFC Bank offer page: 5X reward points on flight bookings via SmartBuy for Diners Black / Diners Black Metal",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/ps/offers/only-3x-reward-points-on-e-voucher-purchase-913035",
+      "title": "HDFC Bank offer page: 3X reward points on Gyftr e-vouchers via SmartBuy for Diners Black / Diners Black Metal",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://cardadvisor.in/articles/hdfc-smartbuy-guide",
+      "title": "CardAdvisor: HDFC SmartBuy guide (updated 13 Nov 2026), used for SmartBuy caps",
+      "kind": "third_party",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://livefromalounge.com/hdfc-bank-credit-cards-devalues-smartbuy-gift-vouchers-accelerated-rewards-with-new-monthly-cap-effective-today/",
+      "title": "Live From A Lounge: SmartBuy gift voucher monthly cap (1 Jul 2026), used for SmartBuy caps",
+      "kind": "third_party",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/credit-cards/diners-club-black-metal-edition-credit-card/eligibility",
+      "title": "Diners Club Black Metal Edition eligibility page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/credit-cards/diners-club-black-credit-card",
+      "title": "HDFC Bank Diners Club Black Credit Card (non-metal) product page, showing sourcing stopped",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.desidime.com/discussions/hdfc-diners-club-black-diners-club-black-metal-the-ultimate-card-duo-for-smart-spenders",
+      "title": "DesiDime discussion: HDFC Diners Club Black and Diners Club Black Metal",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.desidime.com/discussions/hdfc-credit-card-big-changes-2107582",
+      "title": "DesiDime discussion: HDFC credit card changes from 15 May 2026",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.desidime.com/discussions/hdfc-diners-club-privilege-devaluation-2095564",
+      "title": "DesiDime discussion: HDFC Diners Club Privilege devaluation",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.desidime.com/discussions/hdfc-bank-offering-premium-credit-2196270",
+      "title": "DesiDime discussion: HDFC Bank offering premium credit cards against fixed deposits",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "Which product this file records: HDFC lists two cards. The non-metal Diners Club Black page says sourcing has stopped and existing holders keep their benefits, so it is closed to new applicants; only the Diners Club Black Metal Edition has an apply link, and it is recorded here. The older card differs (per its page and the MITC: ₹5 lakh fee-waiver spend, a 1% fuel surcharge waiver, memberships on ₹8 lakh of annual spend, two ₹500 vouchers on ₹80,000 of spend, and third-party sites report a 7,500-point SmartBuy cap) and has no file. SmartBuy: the issuer's terms page with the card-wise caps (offers.smartbuy.hdfc.bank.in/offer_details/smartbuy/15282) refused automated access, as did the Global Value Program page on the same host; multipliers for hotels, flights and vouchers come from HDFC offer pages on hdfc.bank.in and the caps from third-party articles. Third-party guides also list 3X on trains and Apple, 5X on buses, Myntra, holidays and Drivado, and 10X on PharmEasy, IGP, Jockey and FernsNPetals for the Diners Black tier; these were not confirmed on an issuer page and are left out. No renewal benefit was found in any document, so renewal_benefits is omitted. The insurance cap, grocery, utility and telecom caps, exclusions and spend charges are from the general MITC, which names this card where the term is card-specific. An older copy of the card terms (July 2024) is still linked from the fees page; the June 2026 version is followed.",
+  "community_notes": [
+    {
+      "type": "gotcha",
+      "note": "Members point out that the headline returns quoted for this card assume points are spent on SmartBuy flights or hotels at ₹1 each. Taken as statement credit they are worth only about ₹0.30 each, so the real return is a fraction of the advertised figure.",
+      "source": 14,
+      "reported": null,
+      "issuer_confirmed": true
+    },
+    {
+      "type": "tip",
+      "note": "On brand vouchers bought through SmartBuy the card earns 3X, which members work out as roughly 10% back before costs and about 6 to 7% after the voucher platform's fee of around 3.5% that they cite.",
+      "source": 14,
+      "reported": null,
+      "issuer_confirmed": null
+    },
+    {
+      "type": "hidden_benefit",
+      "note": "When HDFC cut rewards and lounge access on Regalia Gold, Diners Club Privilege and BizPower in May 2026, one member asked whether Diners Black was affected and another relayed that the premium card help desk had said nothing was changing on Diners Black Metal.",
+      "source": 15,
+      "reported": null,
+      "issuer_confirmed": null
+    },
+    {
+      "type": "gotcha",
+      "note": "A Black Metal holder reported receiving only the notice about the 1.75% fee on rupee-billed foreign transactions, which also mentioned a ₹3,500 charge to reissue the metal card, far above the ₹199 charged on plastic cards.",
+      "source": 16,
+      "reported": null,
+      "issuer_confirmed": true
+    },
+    {
+      "type": "tip",
+      "note": "In November 2026 members noticed HDFC briefly listing Diners Black Metal among cards that could be opened against a fixed deposit (one cited a deposit of about ₹5.5 lakh) before it disappeared from the options. Several said existing HDFC cardholders were turned away.",
+      "source": 17,
+      "reported": null,
+      "issuer_confirmed": null
+    }
+  ]
+}

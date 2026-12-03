@@ -1,0 +1,538 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "sbi-elite",
+  "issuer": "sbi",
+  "name": "SBI Card ELITE",
+  "status": "active",
+  "networks": [
+    "visa",
+    "mastercard",
+    "amex"
+  ],
+  "tier": "premium",
+  "cobrand_partner": null,
+  "upi_enabled": null,
+  "summary": "Premium lifestyle card: 10 points per Rs 100 on dining, department stores and groceries and 2 per Rs 100 elsewhere, with up to 50,000 bonus points a year from spend milestones, monthly movie ticket discounts, lounge access and a 1.99% forex markup.",
+  "fees": {
+    "joining": {
+      "amount_inr": 4999,
+      "gst_extra": true
+    },
+    "annual": {
+      "amount_inr": 4999,
+      "gst_extra": true,
+      "note": "Renewal fee from the second year."
+    },
+    "annual_waiver": {
+      "spend_inr": 1000000,
+      "period": "card_year",
+      "note": "Fee reversed on Rs 10 lakh of net retail spend (spend minus reversals) on eligible transactions in the 365 days before the fee billing date. Ineligible categories are not listed."
+    },
+    "forex_markup_pct": 1.99,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 45,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 500
+    },
+    "late_payment": [
+      {
+        "due_from_inr": 0,
+        "due_to_inr": 100,
+        "fee_inr": 0
+      },
+      {
+        "due_from_inr": 100,
+        "due_to_inr": 500,
+        "fee_inr": 100
+      },
+      {
+        "due_from_inr": 500,
+        "due_to_inr": 1000,
+        "fee_inr": 500
+      },
+      {
+        "due_from_inr": 1000,
+        "due_to_inr": 10000,
+        "fee_inr": 750
+      },
+      {
+        "due_from_inr": 10000,
+        "due_to_inr": 25000,
+        "fee_inr": 950
+      },
+      {
+        "due_from_inr": 25000,
+        "due_to_inr": 50000,
+        "fee_inr": 1100
+      },
+      {
+        "due_from_inr": 50000,
+        "due_to_inr": null,
+        "fee_inr": 1300
+      }
+    ],
+    "reward_redemption_fee_inr": 99,
+    "note": "Interest is the MITC ceiling for unsecured cards (up to 3.75% a month). Late-payment slabs read 'above X up to Y'; a further Rs 100 applies when the minimum due is missed in two cycles running. The Rs 99 redemption fee (plus tax) applies to physical products, statement credit and physically delivered vouchers only. The MITC lists Elite among the cards with the 1.99% forex markup.",
+    "source": 2
+  },
+  "reward_currency": {
+    "type": "points",
+    "name": "Reward Points",
+    "default_value_inr": 0.25,
+    "default_value_basis": "Statement credit against the card bill at 4 points to Re 1 (product page)",
+    "redemption_options": [
+      {
+        "route": "Statement credit",
+        "value_inr": 0.25,
+        "note": "Rs 99 plus tax per request. Since 1 April 2026 only in multiples of 4,000 points and at most 60,000 points per calendar month."
+      },
+      {
+        "route": "Vouchers and products from the Shop & Smile catalogue",
+        "value_inr": null,
+        "note": "Catalogue values not checked. Rs 99 fee on physical products."
+      }
+    ],
+    "expiry_months": 24,
+    "never_expires": false,
+    "note": "Points lapse 24 months after accrual. Only the primary cardholder can redeem."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "2 points per Rs 100 on all other spend",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 100
+      },
+      "min_transaction_inr": null,
+      "conditions": [
+        "International spend earns this same rate."
+      ],
+      "source": 1
+    },
+    {
+      "id": "accelerated_5x",
+      "label": "10 points per Rs 100 on dining, department stores and groceries (5X)",
+      "match": {
+        "categories": [
+          "dining",
+          "department_stores",
+          "groceries"
+        ],
+        "detail": "MCC 5812, 5813, 5814 (dining); 5311 (department stores); 5411 (grocery stores and supermarkets). Other merchant codes in these categories earn the base rate."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 10,
+        "per_inr": 100
+      },
+      "includes_base": true,
+      "caps": [
+        {
+          "amount": 10000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "base_rate",
+          "note": "Calendar month, across all three categories together. After the cap these spends earn 2 points per Rs 100."
+        }
+      ],
+      "min_transaction_inr": null,
+      "conditions": [
+        "Wholesale merchants Metro Cash & Carry, Flipkart Wholesale and Walmart do not get the accelerated rate."
+      ],
+      "source": 1
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Fuel",
+      "match": {
+        "categories": [
+          "fuel"
+        ],
+        "detail": "MCC 5172, 5541, 5542, 5983"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Wallet loads",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "MCC 6540, 6541; also prepaid card purchases and account funding under these codes"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 3
+    },
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ],
+        "detail": "MCC 6513"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "No points since 1 April 2024 (card is on the notice list).",
+      "source": 4
+    },
+    {
+      "label": "Government-related transactions",
+      "match": {
+        "categories": [
+          "government"
+        ],
+        "detail": "MCC 9399, 9311"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "No points since 1 June 2024 (card is on the notice list).",
+      "source": 4
+    },
+    {
+      "label": "Digital gaming platforms",
+      "match": {
+        "categories": [
+          "gaming"
+        ],
+        "detail": "MCC 5816, 7993, 7994"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "No points since 1 December 2024 (card is on the notice list).",
+      "source": 4
+    },
+    {
+      "label": "Cash advances, ATM withdrawals, balance transfers and Encash",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ],
+        "detail": "Includes balance transfer on EMI. Fees, finance charges and disputed transactions also earn nothing."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 3
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent payment processing fee",
+      "match": {
+        "categories": [
+          "rent"
+        ],
+        "detail": "MCC 6513"
+      },
+      "fee_pct": null,
+      "fee_fixed_inr": 199,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": null,
+      "gst_extra": true,
+      "note": "Flat fee on every rent transaction; kept even if the transaction is reversed.",
+      "source": 2
+    },
+    {
+      "label": "Utility bill fee above Rs 50,000 per billing cycle",
+      "match": {
+        "categories": [
+          "utilities"
+        ],
+        "detail": "MCC 4900 only"
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 50000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Once the cycle's utility payments total more than the threshold, the fee applies to all of them. In force since 1 December 2024.",
+      "source": 2
+    },
+    {
+      "label": "Education payments through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps"
+        },
+        "detail": "MCC 8211, 8220, 8241, 8244, 8249, 8299. Paying the institution directly on its website or card machine is not charged."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "In force since 1 November 2025.",
+      "source": 2
+    },
+    {
+      "label": "Wallet loads above Rs 1,000",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "MCC 6540, 6541"
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 1000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "The MITC states the fee as a percentage of the transaction amount, read here as the whole amount and not just the part above Rs 1,000. In force since 1 November 2025.",
+      "source": 2
+    },
+    {
+      "label": "Fuel fee above Rs 50,000 per billing cycle",
+      "match": {
+        "categories": [
+          "fuel"
+        ],
+        "detail": "MCC 5172, 5541, 5542, 5983"
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 50000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Applies to the cycle's total fuel spend once it passes the threshold. In force since 1 December 2026.",
+      "source": 2
+    },
+    {
+      "label": "Transportation transactions above Rs 30,000",
+      "match": {
+        "categories": [
+          "rail_bus",
+          "tolls"
+        ],
+        "detail": "MCC 4111 (local/commuter transport), 4131 (bus lines) and 4784 (tolls) only."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 30000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Per qualifying transaction over the threshold. In force since 1 December 2026.",
+      "source": 2
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": null,
+    "max_txn_inr": null,
+    "cap_inr": 250,
+    "cap_period": "statement_cycle",
+    "note": "All fuel stations. The issuer page gives no transaction range; a third-party page (sources[5]) quotes Rs 500 to Rs 4,000.",
+    "source": 0
+  },
+  "milestones": [
+    {
+      "spend_inr": 300000,
+      "period": "card_year",
+      "benefit": "10,000 bonus Reward Points",
+      "reward_units": 10000,
+      "value_inr": null,
+      "source": 1
+    },
+    {
+      "spend_inr": 400000,
+      "period": "card_year",
+      "benefit": "10,000 bonus Reward Points",
+      "reward_units": 10000,
+      "value_inr": null,
+      "source": 1
+    },
+    {
+      "spend_inr": 500000,
+      "period": "card_year",
+      "benefit": "15,000 bonus Reward Points",
+      "reward_units": 15000,
+      "value_inr": null,
+      "source": 1
+    },
+    {
+      "spend_inr": 800000,
+      "period": "card_year",
+      "benefit": "15,000 bonus Reward Points",
+      "reward_units": 15000,
+      "value_inr": null,
+      "source": 1
+    }
+  ],
+  "welcome_benefits": [
+    {
+      "benefit": "E-gift voucher worth Rs 5,000 from one of Yatra, Hush Puppies/Bata, Pantaloons, Aditya Birla Fashion or Shoppers Stop",
+      "reward_units": null,
+      "value_inr": 5000,
+      "condition": "Per the kit, welcome gifts are given only after the annual fee is paid.",
+      "source": 0
+    }
+  ],
+  "lounge_access": [
+    {
+      "type": "domestic_airport",
+      "visits": 2,
+      "period": "quarter",
+      "program": null,
+      "spend_condition_inr": null,
+      "guest_visits": null,
+      "note": "Run by the card network; the card is swiped at the lounge for a small validation charge. No spend condition is stated.",
+      "source": 0
+    },
+    {
+      "type": "international_airport",
+      "visits": 6,
+      "period": "calendar_year",
+      "program": "Priority Pass",
+      "spend_condition_inr": null,
+      "guest_visits": 0,
+      "note": "At most 2 visits a quarter, lounges outside India only, primary cardholder only. Membership is issued on request and lasts 24 months. Guests, extra visits and any Priority Pass visit inside India are charged USD 27 plus tax.",
+      "source": 1
+    }
+  ],
+  "other_benefits": [
+    {
+      "type": "movies",
+      "description": "BookMyShow: Rs 500 off, or the price of two tickets if lower, on a booking of at least two tickets; discount on at most two tickets a month (about Rs 6,000 a year). Primary card only; convenience fee payable.",
+      "source": 1
+    },
+    {
+      "type": "membership",
+      "description": "Club ITC Silver tier for one year, after a first transaction within 60 days of card issue and enrolment on the ITC Hotels site.",
+      "source": 0
+    },
+    {
+      "type": "golf",
+      "description": "Mastercard variant only: 4 rounds of complimentary green fees, up to 50% off games and one free lesson a month at selected courses in India.",
+      "source": 0
+    },
+    {
+      "type": "concierge",
+      "description": "Concierge help with flower and gift delivery and online doctor consultation.",
+      "source": 0
+    },
+    {
+      "type": "insurance",
+      "description": "Fraud liability cover up to Rs 1 lakh for lost, stolen or misused cards.",
+      "source": 1
+    },
+    {
+      "type": "dining_program",
+      "description": "American Express variant only: network dining offers of up to 25% off at participating restaurants and app discounts on Swiggy, Zomato and Blinkit.",
+      "source": 0
+    }
+  ],
+  "community_notes": [
+    {
+      "type": "gotcha",
+      "note": "Readers stress that the movie benefit only works on a booking of two or more tickets and is worth the headline Rs 6,000 a year only where tickets cost about Rs 250 each; some describe it as closer to buy-one-get-one, and others report trouble applying the offer on BookMyShow.",
+      "source": 6,
+      "reported": "2025-09-07",
+      "issuer_confirmed": true
+    },
+    {
+      "type": "gotcha",
+      "note": "Several readers note there is no voucher or other benefit on renewal, so from the second year the fee is only offset by reaching the Rs 10 lakh waiver, which many call hard to reach.",
+      "source": 6,
+      "reported": null,
+      "issuer_confirmed": null
+    },
+    {
+      "type": "gotcha",
+      "note": "Cardholders report that the Priority Pass is not renewed automatically or free of effort after its two-year validity and has to be requested again.",
+      "source": 6,
+      "reported": null,
+      "issuer_confirmed": true
+    },
+    {
+      "type": "devaluation",
+      "note": "Forum members say the Trident Privilege membership was withdrawn in mid-2024 and the Club Vistara membership later that year; neither appears on the current product page.",
+      "source": 7,
+      "reported": null,
+      "issuer_confirmed": null
+    },
+    {
+      "type": "tip",
+      "note": "Members treat the Rs 5,000 welcome voucher as cancelling the first-year fee, leaving GST as the real joining cost, and suggest judging the card on whether yearly spend reaches the Rs 5 to 8 lakh milestones.",
+      "source": 7,
+      "reported": null,
+      "issuer_confirmed": true
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.sbicard.com/en/personal/credit-cards/lifestyle/sbi-card-elite.page",
+      "title": "SBI Card ELITE product page (content read from the page data file)",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/personal/credit-cards/lifestyle/sbi-card-elite/elite-terms-and-conditions-2016.pdf",
+      "title": "SBI Card ELITE welcome kit and cardholder terms (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.sbicard.com/en/most-important-terms-and-conditions.page",
+      "title": "SBI Card Most Important Terms and Conditions",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/Shop-Smile-TC-updated.pdf",
+      "title": "Shop & Smile Rewards Program terms (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.sbicard.com/en/customer-notices.page",
+      "title": "SBI Card customer notices, with linked lists of cards for the rent, government and gaming reward exclusions",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://cardinsider.com/sbi-card/sbi-elite-credit-card/",
+      "title": "Card Insider: SBI Elite Credit Card",
+      "kind": "third_party",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.cardexpert.in/sbi-elite-credit-card-powered-by-mastercard-review/",
+      "title": "CardExpert: SBI Elite review and reader comments (comments to September 2025)",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.desidime.com/discussions/suggestion-for-sbi-elite-credit-card",
+      "title": "DesiDime discussion: suggestions on upgrading to SBI Elite (about 2 years old)",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "The 5X categories are defined by merchant code, so food delivery and quick commerce are not assumed to qualify. This card's documents do not list EMI conversions as a reward exclusion, so none is recorded. Whether excluded spends count towards milestones or the fee waiver is not stated beyond 'eligible' net retail spend. The complimentary air accident cover ended on 15 July 2025 per a customer notice. The issuer's page data file carries a flag marking the card as not shown in website listings, yet the product page, the catalogue entry and the apply link were all live, so status is active. A RuPay variant is mentioned only by a third-party page. The Rs 500 to Rs 4,000 fuel waiver range is third-party only and left null. Community research: Reddit and TechnoFino could not be opened."
+}

@@ -1,0 +1,552 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "icici-hpcl-super-saver",
+  "issuer": "icici",
+  "name": "ICICI Bank HPCL Super Saver Credit Card",
+  "status": "active",
+  "networks": [
+    "visa",
+    "rupay",
+    "amex"
+  ],
+  "tier": "entry",
+  "cobrand_partner": "hpcl",
+  "upi_enabled": null,
+  "summary": "Fuel co-brand card: 4% cashback on HPCL fuel (up to ₹200 a month) plus a 1% surcharge waiver, 20 reward points per ₹100 on groceries, utilities and department stores (up to 400 points a cycle), and 2 points per ₹100 on other spend.",
+  "fees": {
+    "joining": {
+      "amount_inr": 500,
+      "gst_extra": true
+    },
+    "annual": {
+      "amount_inr": 500,
+      "gst_extra": true
+    },
+    "annual_waiver": {
+      "spend_inr": 150000,
+      "period": "card_year",
+      "note": "Spend in the previous anniversary year, primary and add-on cards together, reverses the next year's fee from the second year. EMI transactions do not count; the MITC also leaves out rent, government and education payments, fees, interest and reversed transactions. Roadside assistance is not provided in a year where the fee is waived."
+    },
+    "forex_markup_pct": 3.5,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 45,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 500
+    },
+    "late_payment": [
+      {
+        "due_from_inr": 0,
+        "due_to_inr": 100,
+        "fee_inr": 0
+      },
+      {
+        "due_from_inr": 101,
+        "due_to_inr": 500,
+        "fee_inr": 100
+      },
+      {
+        "due_from_inr": 501,
+        "due_to_inr": 1000,
+        "fee_inr": 500
+      },
+      {
+        "due_from_inr": 1001,
+        "due_to_inr": 5000,
+        "fee_inr": 600
+      },
+      {
+        "due_from_inr": 5001,
+        "due_to_inr": 10000,
+        "fee_inr": 750
+      },
+      {
+        "due_from_inr": 10001,
+        "due_to_inr": 25000,
+        "fee_inr": 900
+      },
+      {
+        "due_from_inr": 25001,
+        "due_to_inr": 50000,
+        "fee_inr": 1100
+      },
+      {
+        "due_from_inr": 50001,
+        "due_to_inr": null,
+        "fee_inr": 1300
+      }
+    ],
+    "reward_redemption_fee_inr": 99,
+    "note": "Joining and annual fee and the waiver threshold agree across the product page, card T&C and MITC fee table. Other charges are the MITC's rates for cards without a stated exception. Late-payment slabs are measured on the total amount due less payments received by the due date. The Rs 99 redemption handling fee is the MITC's ICICI Bank Rewards rate per request (Rs 25 for redemptions at online partner brands). A separate 3.5% fee applies to rupee-billed transactions made abroad or with overseas-registered merchants (dynamic currency conversion); the schema has no field for it. Add-on card fee is Rs 199 a year; over-limit fee 2.5% (minimum Rs 550); card replacement Rs 200, rising to Rs 300 from 11 December 2026. GST of 18% applies on fees and interest.",
+    "source": 2
+  },
+  "reward_currency": {
+    "type": "points",
+    "name": "ICICI Bank Reward Points",
+    "default_value_inr": 0.25,
+    "default_value_basis": "Implied by the issuer describing 20 points per ₹100 as a 5% benefit; a third-party page (sources[3]) states 1 point = ₹0.25. Not an issuer-published redemption rate.",
+    "redemption_options": [
+      {
+        "route": "ICICI Bank Rewards catalogue and vouchers (iMobile or internet banking)",
+        "value_inr": 0.25,
+        "note": "Value inferred as above; actual value by item was not checked. Each request carries the handling fee."
+      }
+    ],
+    "expiry_months": 36,
+    "never_expires": false,
+    "note": "Expiry is from the general ICICI MITC (36 months from issuance). Points are credited to the primary cardholder's rewards account after statement generation (the MITC says within 5 working days, the card T&C within 45 business days) and lapse when the card account is cancelled. The fuel benefit on this card is rupee cashback, not points."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "Other retail spend: 2 points per ₹100",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 100,
+        "whole_blocks_only": null
+      },
+      "min_transaction_inr": null,
+      "conditions": [
+        "Same rate for domestic and international transactions.",
+        "Points on each transaction are rounded to the nearest whole number.",
+        "Reversed transactions earn nothing."
+      ],
+      "source": 1
+    },
+    {
+      "id": "essentials",
+      "label": "Groceries, utilities, telecom, government payments and department stores: 20 points per ₹100",
+      "match": {
+        "categories": [
+          "groceries",
+          "department_stores",
+          "utilities",
+          "telecom",
+          "government"
+        ],
+        "detail": "The T&C lists the accelerated categories as utilities (groceries, telecom, government, tax) and departmental stores, decided by MCC."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 20,
+        "per_inr": 100,
+        "whole_blocks_only": null
+      },
+      "caps": [
+        {
+          "amount": 400,
+          "unit": "reward_units",
+          "period": "statement_cycle",
+          "beyond_cap": null,
+          "note": "One cap across all the accelerated categories, reached at ₹2,000 of such spend. The T&C does not say what further spend in these categories earns. The product page FAQ calls the same cap 'per month'."
+        }
+      ],
+      "min_transaction_inr": null,
+      "source": 1
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance: base rate, capped per statement cycle",
+      "match": {
+        "categories": [
+          "insurance"
+        ],
+        "detail": "MCC 5960, 6300, 6381, 6399"
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 100,
+        "whole_blocks_only": null
+      },
+      "caps": [
+        {
+          "amount": 40000,
+          "unit": "spend_inr",
+          "period": "statement_cycle",
+          "beyond_cap": "no_reward",
+          "note": "The MITC lists ₹40,000 against this card for insurance under its reward-capping table; read as insurance spend that earns points per cycle, in line with the 'spend' columns for other cards."
+        }
+      ],
+      "source": 2
+    },
+    {
+      "id": "hpcl_fuel",
+      "label": "HPCL fuel: 4% cashback (rupees, not points)",
+      "match": {
+        "merchants": [
+          "hpcl"
+        ],
+        "detail": "Fuel bought at HPCL pumps on any bank's card machine, or paid through the HP Pay app. Fuel at other companies' pumps earns nothing."
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 4
+      },
+      "caps": [
+        {
+          "amount": 200,
+          "unit": "inr",
+          "period": "month",
+          "beyond_cap": "no_reward"
+        }
+      ],
+      "min_transaction_inr": null,
+      "conditions": [
+        "This is cashback in rupees credited to the card, not reward points; the percentage should not be multiplied by the point value.",
+        "Cashback is tracked by posting date; transactions in the last two days before the statement are counted in the next cycle.",
+        "Paying through the HP Pay app also earns 6 Happy Coins per ₹100 in the HP Pay wallet, which the issuer describes as a further 1.5%; that is HPCL's own currency and is not included in this rate."
+      ],
+      "source": 1
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Fuel (no reward points; HPCL fuel earns cashback instead)",
+      "match": {
+        "categories": [
+          "fuel"
+        ],
+        "detail": "Indicative MCC 1361, 3851, 5172, 5541, 5542, 5983, 9752, 5555"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Rent",
+      "match": {
+        "categories": [
+          "rent"
+        ],
+        "detail": "Indicative MCC 7014, 7407, 5271, 6513"
+      },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": null,
+      "source": 2
+    },
+    {
+      "label": "Wallet loads",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "MCC 6540"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    },
+    {
+      "label": "EMI transactions, balance transfers and personal loan on card",
+      "match": {
+        "categories": [
+          "emi"
+        ]
+      },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Cash advances",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ],
+        "detail": "Includes anything the bank treats as a cash advance. Card fees, late-payment charges and interest also earn nothing."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent payment fee",
+      "match": {
+        "categories": [
+          "rent"
+        ],
+        "detail": "Transactions routed through MCC 6513, at any merchant"
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Education payments through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps"
+        },
+        "detail": "MCC 8211, 8220, 8241, 8244, 8249, 8299, 8493, 8494, 7911"
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "In force since 15 November 2024.",
+      "source": 2
+    },
+    {
+      "label": "Utility payments exceeding Rs 50,000",
+      "match": {
+        "categories": [
+          "utilities"
+        ],
+        "detail": "MCC 4899, 4900, 4901, 4814, 4821"
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 50000,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "The MITC speaks of utility payment transactions exceeding the amount and charges 1% of the transaction amount; it does not say whether the threshold is per transaction or cumulative over a cycle. In force since 15 November 2024.",
+      "source": 2
+    },
+    {
+      "label": "Fuel transactions exceeding Rs 10,000",
+      "match": {
+        "categories": [
+          "fuel"
+        ],
+        "detail": "MCC 1361, 5172, 5541, 5542, 5983, 9752, 5555, 3851"
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 10000,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Threshold basis (per transaction or cumulative) is not spelled out. In force since 15 November 2024.",
+      "source": 2
+    },
+    {
+      "label": "Transportation transactions exceeding Rs 50,000",
+      "match": {
+        "categories": [
+          "rail_bus",
+          "tolls"
+        ],
+        "detail": "Transportation merchant category; MCC 4111, 4112, 4784, 4131."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 50000,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Threshold basis (per transaction or cumulative) is not spelled out. In force since 15 January 2026.",
+      "source": 2
+    },
+    {
+      "label": "Skill-based gaming",
+      "match": {
+        "categories": [
+          "gaming"
+        ],
+        "detail": "MCC 5816"
+      },
+      "fee_pct": 2,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "In force since 15 January 2026.",
+      "source": 2
+    },
+    {
+      "label": "Wallet loads of Rs 5,000 or more",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "MCC 6540"
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 5000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "The fee starts at exactly Rs 5,000 (the wording is 'Rs 5,000 or more'), whereas the schema's threshold means 'above'. In force since 15 January 2026.",
+      "source": 2,
+      "threshold_inclusive": true
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": 400,
+    "max_txn_inr": 4000,
+    "cap_inr": null,
+    "cap_period": null,
+    "note": "Only at HPCL outlets, on top of the 4% cashback. No rupee cap is stated; the MITC limits the waiver to fuel spend of up to Rs 50,000 per statement cycle and ties the Rs 4,000 maximum to ICICI Merchant Services card machines. Wallet loads in the HP Pay app do not qualify. GST on the surcharge is not refunded on other banks' terminals.",
+    "source": 1
+  },
+  "milestones": [],
+  "welcome_benefits": [
+    {
+      "benefit": "2,000 reward points",
+      "reward_units": 2000,
+      "value_inr": null,
+      "condition": "Joining fee paid within two statement cycles and at least ₹5,000 spent within 45 days of issuance (primary and add-on spend together); credited after two statement cycles to the primary cardholder. Not given on cards issued without a joining fee.",
+      "source": 1
+    }
+  ],
+  "lounge_access": [
+    {
+      "type": "domestic_airport",
+      "visits": 1,
+      "unlimited": false,
+      "period": "quarter",
+      "program": null,
+      "spend_condition_inr": 75000,
+      "spend_condition_period": "quarter",
+      "guest_visits": null,
+      "note": "Primary cardholder only. Spend in one quarter (measured from the 26th to the 25th) unlocks the visit in the next calendar quarter. Rent, government and education payments and EMI transactions do not count. A Rs 2 validation charge is taken at the lounge.",
+      "source": 1
+    }
+  ],
+  "other_benefits": [
+    {
+      "type": "other",
+      "description": "24x7 roadside assistance for one vehicle of the primary cardholder: on-site minor repairs, towing to the nearest authorised workshop, flat tyre and battery help, spare key retrieval, up to 5 litres of fuel delivered at cost, and a taxi up to 50 km. Available in years where the joining or annual fee is paid, not where it is waived on spend.",
+      "source": 1
+    },
+    {
+      "type": "movies",
+      "description": "25% off up to ₹100 on movie tickets (minimum two tickets), twice a month each on BookMyShow and INOX. From 1 April 2026 the BookMyShow offer needs ₹25,000 of spend in the preceding spend quarter.",
+      "source": 0
+    },
+    {
+      "type": "insurance",
+      "description": "RuPay variant only: personal accident cover of up to ₹2 lakh, provided through the RuPay network.",
+      "source": 1
+    },
+    {
+      "type": "concierge",
+      "description": "RuPay variant only: 24x7 concierge service provided through the RuPay network.",
+      "source": 1
+    }
+  ],
+  "eligibility": {
+    "min_income_salaried_monthly_inr": 20000,
+    "min_itr_self_employed_annual_inr": 240000,
+    "invite_only": false,
+    "note": "Issuer page: Indian citizen aged 21 to 65. The self-employed figure is stated as annual income of at least Rs 2,40,000, not specifically an ITR amount."
+  },
+  "sources": [
+    {
+      "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/hpcl-super-saver",
+      "title": "ICICI Bank: HPCL Super Saver Credit Card product page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/docs/pdf/hpcl-super-saver-credit-card-tnc-updated.pdf",
+      "title": "ICICI Bank HPCL Super Saver Credit Card terms and conditions, last updated 16 December 2025 (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/docs/pdf/mitc_cc.pdf",
+      "title": "ICICI Bank Credit Cards Most Important Terms and Conditions, last updated 19 November 2026 (PDF)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://cardinsider.com/icici-bank/icici-bank-hpcl-super-saver-credit-card/",
+      "title": "Card Insider: ICICI Bank HPCL Super Saver Credit Card",
+      "kind": "third_party",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.cardexpert.in/icici-hpcl-super-saver-credit-card-review/",
+      "title": "CardExpert review and reader comments: ICICI Bank HPCL Super Saver Credit Card",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.desidime.com/discussions/w-e-f-15th-jan-2026-all-icici-credit-card-devaluation-emeralde-metal-credit-card-to-coral-credit-card",
+      "title": "DesiDime discussion: ICICI credit card changes from 15 January 2026",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/docs/pdf/offer-doc.pdf",
+      "title": "ICICI Bank iShop current offers sheet (PDF)",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "The card mixes two currencies: rupee cashback on HPCL fuel and reward points on everything else. The schema has one reward currency per card, so the fuel rule is a percent rate on a points card and a calculator that multiplies by the point value will understate it. The product page links two T&C PDFs; the one dated 16 December 2025 is followed over the 2021 version (which paid the accelerated rewards as Payback points). Networks: the issuer page refers to RuPay and American Express variants; Visa rests only on the third-party page (sources[3]). UPI linkage is left null: the MITC covers UPI on ICICI RuPay credit cards in general but does not name this card. The point value of ₹0.25 is inferred, not published by the issuer. The MITC also caps reward accrual on transportation transactions at ₹10,000 per statement cycle for 'HPCL' cards from 1 February 2026; it is not recorded because it is unclear whether that row covers the Super Saver and whether the figure is spend or points. The general MITC says government transactions are treated as utility payments. Milestones are recorded as none because the card T&C sets out the full benefit list and includes no spend milestone other than the fee waiver and lounge unlock. The ICICI iShop portal groups HPCL cards under other credit cards with a bonus-point ceiling of 15,000 a month and 8,000 a day; the offers sheet quotes up to 6X points on flights and vouchers and up to 12X on hotels for credit cards in general. No portal rule is recorded because neither sheet names the Super Saver variant or gives its rate.",
+  "community_notes": [
+    {
+      "type": "service_issue",
+      "note": "Around four commenters in the card's first year said the fuel cashback or points did not arrive as expected, and one found that fuel paid through the HP Pay app earned only the app's own 1.5% coins and not the 4%. The card terms say HP Pay fuel payments qualify for the cashback. These reports are from 2021-22.",
+      "source": 4,
+      "reported": null,
+      "issuer_confirmed": false
+    },
+    {
+      "type": "gotcha",
+      "note": "Several commenters who loaded the HP Pay wallet with the card were charged a fee of roughly 0.85% to 1% and got no surcharge refund; whether a wallet load earns the 4% was asked and not settled. The card terms confirm wallet loads in the app do not get the surcharge waiver.",
+      "source": 4,
+      "reported": null,
+      "issuer_confirmed": true
+    },
+    {
+      "type": "gotcha",
+      "note": "A recurring complaint is that the caps are small: ₹200 a month on fuel is used up at ₹5,000 of fuel, and the 400-point ceiling on groceries and bills is worth about ₹100. Some readers also found the wording on that second cap confusing. The figures match the card terms.",
+      "source": 4,
+      "reported": null,
+      "issuer_confirmed": true
+    },
+    {
+      "type": "tip",
+      "note": "Commenters value a point at about ₹0.25 and treat the 2,000 joining points as roughly ₹500. Reports on redemption charges differ, with one reader citing a ₹25 fee per redemption. The MITC lists ₹99 for standard redemptions and ₹25 at online partner brands; it does not publish a point value.",
+      "source": 4,
+      "reported": null,
+      "issuer_confirmed": null
+    },
+    {
+      "type": "service_issue",
+      "note": "A few readers, including one in late 2024, reported difficulty getting the roadside assistance service to respond when needed. The issuer documents describe the service but say nothing on performance.",
+      "source": 4,
+      "reported": null,
+      "issuer_confirmed": null
+    },
+    {
+      "type": "gotcha",
+      "note": "Posters note the BookMyShow discount now needs ₹25,000 of spend in the previous quarter, which the issuer page confirms from 1 April 2026. One poster felt the RuPay variant makes that easier to reach than other networks; another thought the bar too high for the benefit.",
+      "source": 5,
+      "reported": null,
+      "issuer_confirmed": true
+    }
+  ]
+}

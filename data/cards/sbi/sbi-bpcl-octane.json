@@ -1,0 +1,528 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "sbi-bpcl-octane",
+  "issuer": "sbi",
+  "name": "BPCL SBI Card OCTANE",
+  "status": "active",
+  "networks": [
+    "visa",
+    "rupay"
+  ],
+  "tier": "mid",
+  "cobrand_partner": "bpcl",
+  "upi_enabled": true,
+  "summary": "BPCL co-brand fuel card: 25 points per Rs 100 on BPCL fuel (capped at 2,500 points a cycle) and Bharat Gas bookings, 10 per Rs 100 on dining, groceries, department stores and movies, and 1 per Rs 100 elsewhere. Points redeem for fuel at 4 to Re 1.",
+  "fees": {
+    "joining": {
+      "amount_inr": 1499,
+      "gst_extra": true
+    },
+    "annual": {
+      "amount_inr": 1499,
+      "gst_extra": true,
+      "note": "Renewal fee from the second year."
+    },
+    "annual_waiver": {
+      "spend_inr": 200000,
+      "period": "card_year",
+      "note": "Renewal fee reversed, within 30 days of being charged, when spend in the previous year is Rs 2 lakh or more."
+    },
+    "forex_markup_pct": 3.5,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 45,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 500
+    },
+    "late_payment": [
+      {
+        "due_from_inr": 0,
+        "due_to_inr": 100,
+        "fee_inr": 0
+      },
+      {
+        "due_from_inr": 100,
+        "due_to_inr": 500,
+        "fee_inr": 100
+      },
+      {
+        "due_from_inr": 500,
+        "due_to_inr": 1000,
+        "fee_inr": 500
+      },
+      {
+        "due_from_inr": 1000,
+        "due_to_inr": 10000,
+        "fee_inr": 750
+      },
+      {
+        "due_from_inr": 10000,
+        "due_to_inr": 25000,
+        "fee_inr": 950
+      },
+      {
+        "due_from_inr": 25000,
+        "due_to_inr": 50000,
+        "fee_inr": 1100
+      },
+      {
+        "due_from_inr": 50000,
+        "due_to_inr": null,
+        "fee_inr": 1300
+      }
+    ],
+    "reward_redemption_fee_inr": 99,
+    "note": "Interest is the MITC ceiling for unsecured cards (up to 3.75% a month). Late-payment slabs read 'above X up to Y'; a further Rs 100 applies when the minimum due is missed in two cycles running. The Rs 99 redemption fee (plus tax) applies to physical products, statement credit and physically delivered vouchers only. Forex markup is the MITC general rate; this card is not on the lower-rate list.",
+    "source": 2
+  },
+  "reward_currency": {
+    "type": "points",
+    "name": "Reward Points",
+    "default_value_inr": 0.25,
+    "default_value_basis": "Fuel at BPCL outlets (instant redemption at the pump or BPCL fuel e-vouchers) at 4 points to Re 1",
+    "redemption_options": [
+      {
+        "route": "Instant redemption for fuel at select BPCL outlets",
+        "value_inr": 0.25,
+        "note": "No minimum points; part or full payment of the fuel bill. Only at outlets on the issuer list."
+      },
+      {
+        "route": "BPCL fuel e-vouchers",
+        "value_inr": 0.25,
+        "note": "Requested through SBI Card; the kit allows several weeks for delivery."
+      },
+      {
+        "route": "Shop & Smile catalogue",
+        "value_inr": null,
+        "note": "Catalogue values not checked."
+      },
+      {
+        "route": "Statement credit",
+        "value_inr": null,
+        "note": "Not confirmed for this card in the issuer documents read; a third-party page says it is possible."
+      }
+    ],
+    "expiry_months": 24,
+    "never_expires": false,
+    "note": "The MITC gives 24 months from accrual. The card kit words it differently (unused points lapse at the end of the second enrolment year); the MITC is followed."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "1 point per Rs 100 on other retail spend",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 1,
+        "per_inr": 100
+      },
+      "min_transaction_inr": null,
+      "source": 1
+    },
+    {
+      "id": "bpcl_fuel",
+      "label": "25 points per Rs 100 on fuel and lubricants at BPCL pumps (25X)",
+      "match": {
+        "merchants": [
+          "bpcl"
+        ],
+        "detail": "BPCL outlets on the merchant ID list SBI Card maintains"
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 25,
+        "per_inr": 100
+      },
+      "includes_base": true,
+      "caps": [
+        {
+          "amount": 2500,
+          "unit": "reward_units",
+          "period": "statement_cycle",
+          "beyond_cap": "no_reward",
+          "note": "Equivalent to Rs 10,000 of BPCL fuel spend; the kit says points are earned on at most that much spend a month."
+        }
+      ],
+      "min_transaction_inr": null,
+      "conditions": [
+        "Credited when the transaction posts, for outlets on the merchant ID list, which is updated monthly on a best-effort basis.",
+        "Paying by UPI on the RuPay card at BPCL pumps earns nothing.",
+        "The issuer's 7.25% value-back figure is 6.25% in points plus the 1% surcharge waiver."
+      ],
+      "source": 1
+    },
+    {
+      "id": "bharat_gas",
+      "label": "25 points per Rs 100 on Bharat Gas LPG bookings on its website or app",
+      "match": {
+        "merchants": [
+          "bharat_gas"
+        ],
+        "modes": [
+          "online"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 25,
+        "per_inr": 100
+      },
+      "includes_base": true,
+      "caps": [
+        {
+          "amount": 500,
+          "unit": "reward_units",
+          "period": "statement_cycle",
+          "beyond_cap": null
+        }
+      ],
+      "min_transaction_inr": null,
+      "source": 1
+    },
+    {
+      "id": "accelerated_10x",
+      "label": "10 points per Rs 100 on dining, groceries, department stores and movies (10X)",
+      "match": {
+        "categories": [
+          "dining",
+          "groceries",
+          "department_stores",
+          "entertainment"
+        ],
+        "detail": "MCC 5812, 5813, 5814 (dining); 5411 (groceries); 5311 (department stores); 7832, 7922 (cinemas and ticketing). Streaming and other entertainment are not covered."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 10,
+        "per_inr": 100
+      },
+      "includes_base": true,
+      "caps": [
+        {
+          "amount": 7500,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": null,
+          "note": "One cap across all four categories. The card terms do not say what is earned past it; the generic Shop & Smile terms say base points continue after accelerated caps."
+        }
+      ],
+      "min_transaction_inr": null,
+      "conditions": [
+        "Metro Cash & Carry and Walmart do not get the accelerated rate."
+      ],
+      "source": 1
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Fuel at non-BPCL pumps",
+      "match": {
+        "categories": [
+          "fuel"
+        ],
+        "detail": "All petrol pump and service station purchases other than BPCL"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "BPCL fuel paid by UPI on the RuPay card",
+      "match": {
+        "merchants": [
+          "bpcl"
+        ],
+        "modes": [
+          "upi"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "Also gets no surcharge waiver.",
+      "source": 1
+    },
+    {
+      "label": "Wallet loads",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "MCC 6540, 6541; also prepaid card purchases and account funding under these codes"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ],
+        "detail": "MCC 6513"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "No points since 15 April 2024.",
+      "source": 1
+    },
+    {
+      "label": "Flexipay and merchant EMI",
+      "match": {
+        "categories": [
+          "emi"
+        ],
+        "detail": "Points are reversed on conversion and restored only if the EMI is cancelled, not if it is foreclosed."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Cash advances, ATM withdrawals, balance transfers and Encash",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ],
+        "detail": "Includes balance transfer on EMI. Fees, finance charges and disputed transactions also earn nothing."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent payment processing fee",
+      "match": {
+        "categories": [
+          "rent"
+        ],
+        "detail": "MCC 6513"
+      },
+      "fee_pct": null,
+      "fee_fixed_inr": 199,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": null,
+      "gst_extra": true,
+      "note": "Flat fee on every rent transaction; kept even if the transaction is reversed.",
+      "source": 2
+    },
+    {
+      "label": "Utility bill fee above Rs 50,000 per billing cycle",
+      "match": {
+        "categories": [
+          "utilities"
+        ],
+        "detail": "MCC 4900 only"
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 50000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Once the cycle's utility payments total more than the threshold, the fee applies to all of them. In force since 1 December 2024.",
+      "source": 2
+    },
+    {
+      "label": "Education payments through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps"
+        },
+        "detail": "MCC 8211, 8220, 8241, 8244, 8249, 8299. Paying the institution directly on its website or card machine is not charged."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "In force since 1 November 2025.",
+      "source": 2
+    },
+    {
+      "label": "Wallet loads above Rs 1,000",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "MCC 6540, 6541"
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 1000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "The MITC states the fee as a percentage of the transaction amount, read here as the whole amount and not just the part above Rs 1,000. In force since 1 November 2025.",
+      "source": 2
+    },
+    {
+      "label": "Fuel fee above Rs 50,000 per billing cycle",
+      "match": {
+        "categories": [
+          "fuel"
+        ],
+        "detail": "MCC 5172, 5541, 5542, 5983"
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 50000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Applies to the cycle's total fuel spend once it passes the threshold. In force since 1 December 2026.",
+      "source": 2
+    },
+    {
+      "label": "Transportation transactions above Rs 30,000",
+      "match": {
+        "categories": [
+          "rail_bus",
+          "tolls"
+        ],
+        "detail": "MCC 4111 (local/commuter transport), 4131 (bus lines) and 4784 (tolls) only."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 30000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Per qualifying transaction over the threshold. In force since 1 December 2026.",
+      "source": 2
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": null,
+    "max_txn_inr": 4000,
+    "cap_inr": 100,
+    "cap_period": "statement_cycle",
+    "note": "BPCL pumps only, on card-machine transactions up to Rs 4,000 (before GST and other charges); not on UPI payments. The kit states no minimum transaction and words the cap as per month.",
+    "source": 0
+  },
+  "milestones": [
+    {
+      "spend_inr": 300000,
+      "period": null,
+      "benefit": "E-gift voucher worth Rs 2,000 from Aditya Birla Fashion, Yatra or Bata/Hush Puppies on Rs 3 lakh of annual spend",
+      "reward_units": null,
+      "value_inr": 2000,
+      "source": 0
+    }
+  ],
+  "welcome_benefits": [
+    {
+      "benefit": "6,000 bonus Reward Points (worth Rs 1,500 in fuel)",
+      "reward_units": 6000,
+      "value_inr": null,
+      "condition": "Credited within 30 days of paying the annual fee.",
+      "source": 0
+    }
+  ],
+  "lounge_access": [
+    {
+      "type": "domestic_airport",
+      "visits": 4,
+      "period": "calendar_year",
+      "program": null,
+      "spend_condition_inr": null,
+      "guest_visits": null,
+      "note": "At most 1 visit per quarter, at lounges on the issuer list for this card group (revised 10 January 2026). The page describes it as a Visa lounge benefit; a small validation charge is taken at entry.",
+      "source": 0
+    }
+  ],
+  "other_benefits": [
+    {
+      "type": "insurance",
+      "description": "Fraud liability cover up to Rs 1 lakh.",
+      "source": 0
+    }
+  ],
+  "community_notes": [
+    {
+      "type": "service_issue",
+      "note": "A recurring complaint is that the 25X points and the surcharge waiver are not credited for fills at some BPCL pumps, with support saying the outlet or its card machine is not mapped as BPCL. Most say the points were added one to two weeks after a complaint.",
+      "source": 5,
+      "reported": null,
+      "issuer_confirmed": true
+    },
+    {
+      "type": "tip",
+      "note": "Members advise checking the points a day or two after a fill settles, sticking to pumps and card machines that have credited correctly, and keeping the fuel slip to support a complaint.",
+      "source": 5,
+      "reported": null,
+      "issuer_confirmed": null
+    },
+    {
+      "type": "gotcha",
+      "note": "Members say fuel can be bought at any BPCL pump for points but points can be spent only at the limited list of outlets set up for redemption.",
+      "source": 5,
+      "reported": null,
+      "issuer_confirmed": true
+    },
+    {
+      "type": "gotcha",
+      "note": "Forum members say the 6,000 bonus points come only in the first year, not on renewal; a third-party review says they repeat each paid renewal. The issuer wording does not settle it.",
+      "source": 5,
+      "reported": null,
+      "issuer_confirmed": null
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.sbicard.com/en/personal/credit-cards/travel/bpcl-sbi-card-octane.page",
+      "title": "BPCL SBI Card OCTANE product page (content read from the page data file)",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/ekit-tncs/BPCLOctanetnc.pdf",
+      "title": "BPCL SBI Card OCTANE welcome kit and cardholder terms (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.sbicard.com/en/most-important-terms-and-conditions.page",
+      "title": "SBI Card Most Important Terms and Conditions",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.sbicard.com/en/customer-notices.page",
+      "title": "SBI Card customer notices, with linked lists of cards for the rent, government and gaming reward exclusions",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://cardinsider.com/sbi-card/bpcl-sbi-card-octane/",
+      "title": "Card Insider: BPCL SBI Card Octane",
+      "kind": "third_party",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.desidime.com/discussions/sbi-bpcl-octane-card",
+      "title": "DesiDime discussion: SBI BPCL Octane card (started over 4 years ago)",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "The kit also says points are earned on at most Rs 10,000 of spend a month; this is read as the BPCL fuel cap (2,500 points at 25 per Rs 100), not a card-wide ceiling, since the 10X categories carry their own 7,500-point cap. Government and gaming spends are not recorded as exclusions: this card appears only on SBI Card's rent exclusion list, not on the government or gaming lists. Whether the 6,000 points repeat on renewal is unclear, so renewal_benefits is omitted. The product page FAQ mentions Visa or Mastercard acceptance while the kit shows Visa and RuPay; the kit is followed, and UPI linkage is inferred from the kit's reference to UPI on the RuPay card. The entertainment category is broader than the two cinema merchant codes that qualify. The documents do not define the year for the Rs 3 lakh milestone, so its period is null. Counting of excluded spends towards the fee waiver and milestone is not stated. Community research: Reddit and TechnoFino pages could not be opened; notes rest on an older DesiDime thread."
+}

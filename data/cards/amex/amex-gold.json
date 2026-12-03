@@ -1,0 +1,476 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "amex-gold",
+  "issuer": "amex",
+  "name": "American Express Gold Card",
+  "status": "closed_to_new",
+  "networks": [
+    "amex"
+  ],
+  "tier": "mid",
+  "cobrand_partner": null,
+  "upi_enabled": null,
+  "summary": "A charge card, not a credit card: no pre-set spending limit and the full balance is due every month. Earns 1 Membership Rewards point per ₹50 (utility bills included), 1,000 bonus points for six transactions of ₹1,000 or more a month, and 5X on ShopWise e-vouchers.",
+  "fees": {
+    "joining": {
+      "amount_inr": 1000,
+      "gst_extra": true,
+      "note": "First-year fee; the MITC says no separate joining fee is charged."
+    },
+    "annual": {
+      "amount_inr": 4500,
+      "gst_extra": true,
+      "note": "Charged from the second year."
+    },
+    "annual_waiver": null,
+    "forex_markup_pct": 3.5,
+    "interest_monthly_pct": 0,
+    "interest_annual_pct": 0,
+    "cash_advance": {
+      "pct": 3.5,
+      "min_inr": 250
+    },
+    "late_payment": null,
+    "reward_redemption_fee_inr": null,
+    "note": "Charge card: the balance cannot be revolved, so the issuer states that no finance or overdue interest charges apply; the zero interest figures record that, not a free credit line. Late payment does not fit the slab format and is left null: a delinquency fee of 5% of the unpaid balance (minimum ₹300 a month) is billed each month until the statement is paid in full, and the points for that billing cycle are forfeited (₹200 to reinstate them, per statement). Redemption fee is left null because the only stated fee is ₹250 for each transfer of points to air miles; no fee is listed for other redemptions. No spend-based fee waiver is described in any document read, so annual_waiver is null (unverified). Up to two supplementary cards are free, then ₹1,500 each. Cash withdrawal works only overseas (₹13,000 per 30 days). Taxes apply on all fees. From the charge card MITC, key fact statement and fee schedule (sources[3], sources[4], sources[5]).",
+    "source": 3
+  },
+  "reward_currency": {
+    "type": "points",
+    "name": "Membership Rewards Points",
+    "default_value_inr": 0.3333,
+    "default_value_basis": "18 Karat Gold Collection: an Amazon, Flipkart or Reliance Digital voucher worth ₹6,000 for 18,000 points",
+    "redemption_options": [
+      {
+        "route": "18 Karat Gold Collection: Amazon, Flipkart or Reliance Digital voucher of ₹6,000 for 18,000 points",
+        "value_inr": 0.3333,
+        "note": "Other 18,000-point choices: Taj voucher ₹9,000 (₹0.50 a point) and Shoppers Stop, Tata CLiQ or Myntra vouchers of ₹7,000 (₹0.39). One voucher per 18,000 points. (sources[7])"
+      },
+      {
+        "route": "24 Karat Gold Collection: Taj voucher of ₹14,000 for 24,000 points",
+        "value_inr": 0.5833,
+        "value_is_max": true,
+        "note": "Other 24,000-point choices: Shoppers Stop ₹10,000 (₹0.42 a point), Tata CLiQ or Tanishq ₹9,000 (₹0.375), Amazon, Flipkart or Reliance Digital ₹8,000 (₹0.33)."
+      },
+      {
+        "route": "Credit against card charges (Cover Card Charges with Points)",
+        "value_inr": 0.25,
+        "note": "Minimum 1,000 points per redemption. The 4 points = ₹1 ratio is stated in the programme terms for redemptions after card cancellation; the live ratio is displayed at redemption."
+      },
+      {
+        "route": "E-vouchers from the general rewards catalogue",
+        "value_inr": null,
+        "note": "Up to four e-vouchers per redemption; points needed per voucher are shown only in the logged-in catalogue."
+      },
+      {
+        "route": "Transfer to airline and hotel loyalty programmes",
+        "value_inr": null,
+        "note": "Partner list and ratios are shown only inside the logged-in account and were not read. Each transfer to air miles costs ₹250 on this card."
+      },
+      {
+        "route": "Travel with Points (flights and hotels on the travel booking platform)",
+        "value_inr": null,
+        "note": "Resumed on 15 November 2026 after a pause; the conversion rate is not published in the documents read."
+      }
+    ],
+    "expiry_months": null,
+    "never_expires": true,
+    "note": "The programme terms set no expiry date for points. From 15 November 2026 each basic card keeps its own points balance (no pooling across cards), and earning and redemption are suspended while a payment is still due when the next statement is generated. On this charge card, points for a billing cycle are forfeited if that statement is not paid in full by the due date. After a card is cancelled, points must be redeemed within 30 days or they lapse."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "1 Membership Rewards point per ₹50 on all eligible spend",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 1,
+        "per_inr": 50,
+        "whole_blocks_only": null
+      },
+      "min_transaction_inr": null,
+      "conditions": [
+        "Telecom bills earn at this rate.",
+        "Points are adjusted for refunds and reversals."
+      ],
+      "source": 2
+    },
+    {
+      "id": "utilities",
+      "label": "Household electricity, gas and water bills: 1 point per ₹50, capped at 10,000 points a month",
+      "match": {
+        "categories": [
+          "utilities"
+        ],
+        "detail": "Providers of household electricity, gas and water, including government bodies, housing societies and apartment associations."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 1,
+        "per_inr": 50,
+        "whole_blocks_only": null
+      },
+      "includes_base": true,
+      "caps": [
+        {
+          "amount": 10000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Per calendar month, in force since 1 July 2021."
+        }
+      ],
+      "source": 2
+    },
+    {
+      "id": "shopwise_vouchers",
+      "label": "Brand e-vouchers bought on ShopWise: 5X (4 bonus points per ₹50 on top of base)",
+      "match": {
+        "categories": [
+          "brand_vouchers"
+        ],
+        "via": {
+          "type": "voucher_portal",
+          "name": "American Express ShopWise"
+        },
+        "detail": "E-vouchers of the brands listed on the ShopWise storefront (run by a third party), paid with this card. The brand list changes with merchant offers."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 4,
+        "per_inr": 50,
+        "whole_blocks_only": null
+      },
+      "includes_base": false,
+      "caps": [
+        {
+          "amount": 25000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "base_rate",
+          "note": "Ceiling on ShopWise bonus points per month; base points are outside it."
+        }
+      ],
+      "conditions": [
+        "The bonus rate actually applied is the one shown on ShopWise for each brand; the issuer pages describe the multiple as an upper figure.",
+        "Bonus points normally post within 24-48 hours and can take up to 30 days; they are reversed if the purchase is cancelled.",
+        "Amazon Pay gift cards and Amazon shopping vouchers are each limited to ₹20,000 of purchases per calendar month per card account, supplementary cards included.",
+        "The product page labels the 5X ShopWise earn a limited-period offer without giving an end date."
+      ],
+      "effective_from": "2026-02-01",
+      "source": 6
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Fuel",
+      "match": {
+        "categories": [
+          "fuel"
+        ],
+        "detail": "Petrol, diesel and CNG from oil marketing companies."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "Fuel stopped earning on this card from 12 June 2025; it previously earned 1 point per ₹50 up to 5,000 points a month.",
+      "effective_from": "2025-06-12",
+      "source": 2
+    },
+    {
+      "label": "Insurance",
+      "match": {
+        "categories": [
+          "insurance"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    },
+    {
+      "label": "Cash advances, cash withdrawals, balance transfers and foreign exchange purchases",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ],
+        "detail": "Also emergency cheque cashing. Card fees, surcharges, finance and late charges earn nothing either."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Fuel convenience fee at HPCL on transactions of ₹5,000 or more",
+      "match": {
+        "merchants": [
+          "hpcl"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 5000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "No fee on HPCL transactions below ₹5,000; a transaction of exactly ₹5,000 is already charged.",
+      "source": 3,
+      "threshold_inclusive": true
+    },
+    {
+      "label": "Fuel convenience fee at BPCL and IOCL",
+      "match": {
+        "merchants": [
+          "bpcl",
+          "iocl"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Minimum ₹10 per transaction.",
+      "source": 3
+    },
+    {
+      "label": "Surcharge on railway tickets booked online on IRCTC",
+      "match": {
+        "merchants": [
+          "irctc"
+        ],
+        "modes": [
+          "online"
+        ]
+      },
+      "fee_pct": 1.8,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Minimum ₹10 per transaction; payment gateway charges are added separately.",
+      "source": 3
+    },
+    {
+      "label": "Convenience fee on payments to the Government Receipt Accounting System (GRAS)",
+      "match": {
+        "categories": [
+          "government"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "SBI ePay (GRAS payments)"
+        },
+        "detail": "Only payments to GRAS routed through SBI ePay."
+      },
+      "fee_pct": 0.94,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "American Express charges 0.94% up to ₹90 lakh and 0.99% above that. SBI ePay separately adds 1% up to ₹90 lakh (0.87% including taxes above it).",
+      "source": 5
+    },
+    {
+      "label": "Convenience fee on Amazon vouchers bought on ShopWise",
+      "match": {
+        "merchants": [
+          "amazon",
+          "amazon_pay"
+        ],
+        "via": {
+          "type": "voucher_portal",
+          "name": "American Express ShopWise"
+        },
+        "detail": "Amazon Pay gift cards and Amazon shopping vouchers on the ShopWise e-voucher store."
+      },
+      "fee_pct": 1.5,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged by ShopWise, which may add a convenience fee on other brands at its discretion without notice.",
+      "source": 6
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": null,
+    "min_txn_inr": null,
+    "max_txn_inr": 5000,
+    "cap_inr": null,
+    "cap_period": null,
+    "note": "Not a refund of a surcharge: American Express sets its own fuel convenience fee, which is nil only at HPCL on transactions below ₹5,000. At HPCL from ₹5,000 it is 1%, at BPCL and IOCL 1% (minimum ₹10), and at every other fuel company 2.5% (minimum ₹10), all plus taxes. The HPCL, BPCL and IOCL fees are in spend_charges; the 2.5% rate for other fuel companies is recorded only here.",
+    "source": 3
+  },
+  "milestones": [
+    {
+      "spend_inr": 6000,
+      "period": "month",
+      "benefit": "1,000 bonus points for six transactions of ₹1,000 or more in a calendar month. The condition is a transaction count, not a spend total; ₹6,000 is the least spend that can meet it.",
+      "reward_units": 1000,
+      "value_inr": null,
+      "source": 0
+    }
+  ],
+  "welcome_benefits": [
+    {
+      "benefit": "4,000 bonus Membership Rewards points",
+      "reward_units": 4000,
+      "value_inr": null,
+      "condition": "First year only, after paying the annual fee and spending ₹10,000 within 90 days of card membership.",
+      "source": 0
+    }
+  ],
+  "renewal_benefits": [
+    {
+      "benefit": "5,000 Membership Rewards points on the first-year renewal",
+      "reward_units": 5000,
+      "value_inr": null,
+      "condition": "Only at the first renewal, on payment of the annual fee. Credited within 90 days of renewal.",
+      "source": 0
+    }
+  ],
+  "lounge_access": [],
+  "other_benefits": [
+    {
+      "type": "other",
+      "description": "No pre-set spending limit: charges are approved case by case from spending pattern, financials, credit record and account history. This is not unlimited spending, and the issuer asks for advance notice of unusually large purchases.",
+      "source": 0
+    },
+    {
+      "type": "insurance",
+      "description": "Air accident cover of up to ₹30 lakh for the basic cardmember when the air ticket is bought on the card, underwritten by a general insurer.",
+      "source": 1
+    },
+    {
+      "type": "dining_program",
+      "description": "Up to 20% off at selected partner restaurants (the benefits page advertises up to 25% on current dining offers).",
+      "source": 0
+    },
+    {
+      "type": "other",
+      "description": "Zero liability for fraudulent use reported within 3 working days (capped at ₹1,000 if reported later), 24x7 card assistance and card replacement.",
+      "source": 1
+    }
+  ],
+  "eligibility": {
+    "min_income_salaried_monthly_inr": 50000,
+    "min_itr_self_employed_annual_inr": 600000,
+    "invite_only": false,
+    "note": "The issuer states a personal annual income of ₹6 lakh (the monthly figure is that divided by 12) without separating salaried and self-employed applicants; self-employed applicants need a business trading for over 12 months. Age 18 or over and resident in one of the serviced cities. New applications are paused at present."
+  },
+  "sources": [
+    {
+      "url": "https://www.americanexpress.com/in/charge-cards/gold-card/",
+      "title": "American Express Gold Card product page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.americanexpress.com/in/benefits/the-gold-card/index.html",
+      "title": "American Express Gold Card benefits page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.americanexpress.com/content/dam/amex/in/benefits/Membership_Rewards_Terms_Others.pdf",
+      "title": "American Express Membership Rewards Program terms and conditions (PDF, with changes effective 15 November 2026)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.americanexpress.com/content/dam/amex/in/legal/mitc/charge-english-mitc.pdf",
+      "title": "American Express Charge Card Most Important Terms and Conditions (PDF, updated 15 November 2026)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.americanexpress.com/content/dam/amex/in/legal/mitc/key_fact_statement_charge.pdf",
+      "title": "Key Fact Statement for American Express Charge Cards (PDF, updated 15 November 2026)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.americanexpress.com/content/dam/amex/in/legal-disclosures/Schedule-of-Fee-and-Charges.pdf",
+      "title": "American Express Schedule of Fees and Charges (PDF, updated 15 November 2026)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.americanexpress.com/content/dam/amex/in/benefits/Shopwise_MR_Aug26.pdf",
+      "title": "ShopWise terms and conditions (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.americanexpress.com/in/rewards/membership-rewards/redeem-points/gold-collection.html",
+      "title": "American Express 18 and 24 Karat Gold Collection",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.cardexpert.in/amex-gold-charge-card-review/",
+      "title": "CardExpert: American Express Gold Charge Card review and reader comments (2022 to May 2025)",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "This is a charge card: there is no revolving credit, the statement balance is payable in full each month, and the interest fields are zero because the issuer states no interest applies. Status: the product page says American Express has temporarily paused new card applications in India while it updates its domestic issuing platform, so the card is recorded as closed_to_new although the pause is described as temporary. Fuel: the product page headline still mentions rewards on fuel, but its dated text and the programme terms say fuel stopped earning on 12 June 2025; the dated text is followed. The rule that merchant-site and terminal EMI earns nothing is worded for personal credit cards, so it is not recorded as an exclusion for this charge card (unverified). The Reward Multiplier portal was discontinued on 30 September 2026; accelerated earn now comes only through ShopWise e-vouchers. The programme terms mention a revised spend-milestone structure for transactions posted from 15 November 2026 without describing it; the monthly bonus here is the one on the product page as read today. The charge card key fact statement prints the HPCL nil-fee limit as 50,000 in one place; every other issuer document says ₹5,000, which is used. No lounge access is mentioned on any issuer page for this card; the empty list rests on that silence. No issuer fee on rent, wallet loads, education or online gaming appears in the MITC or fee schedule.",
+  "community_notes": [
+    {
+      "type": "devaluation",
+      "note": "Commenters flag the end of fuel points in 2025 as a loss for a card that used to be recommended for fuel at HPCL. The issuer terms confirm fuel stopped earning on 12 June 2025.",
+      "source": 8,
+      "reported": null,
+      "issuer_confirmed": true
+    },
+    {
+      "type": "gotcha",
+      "note": "Older comments say points from the Gold Card and other American Express cards sit in one pooled balance. That no longer holds: the programme terms keep a separate balance for each basic card from 15 November 2026.",
+      "source": 8,
+      "reported": null,
+      "issuer_confirmed": false
+    },
+    {
+      "type": "tip",
+      "note": "The reviewer counts gift-card purchases of about ₹1,000 each towards the six monthly transactions and treats that bonus as the main source of the card's value. The issuer does not say which transaction types qualify.",
+      "source": 8,
+      "reported": null,
+      "issuer_confirmed": null
+    },
+    {
+      "type": "tip",
+      "note": "Preferred redemptions reported are the 24 Karat Taj voucher (about ₹0.58 a point, matching the issuer page) and transfers to a hotel programme valued by the reviewer at about ₹0.50 a point; the transfer ratio was not verified. Credit against charges is seen as poor value.",
+      "source": 8,
+      "reported": null,
+      "issuer_confirmed": null
+    },
+    {
+      "type": "gotcha",
+      "note": "There is no spend-based fee waiver. Several commenters say a renewal waiver or discount comes only as a retention offer after calling, and not everyone gets one.",
+      "source": 8,
+      "reported": null,
+      "issuer_confirmed": null
+    },
+    {
+      "type": "gotcha",
+      "note": "Despite no pre-set limit, holders describe an internal ceiling that moves with usage and say it has been lowered for many. They also report a fuel fee of about 1% plus tax at BPCL, in line with the issuer schedule, so HPCL below ₹5,000 is the only fee-free fuel option.",
+      "source": 8,
+      "reported": null,
+      "issuer_confirmed": null
+    }
+  ]
+}

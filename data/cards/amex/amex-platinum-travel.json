@@ -1,0 +1,538 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "amex-platinum-travel",
+  "issuer": "amex",
+  "name": "American Express Platinum Travel Credit Card",
+  "status": "closed_to_new",
+  "networks": [
+    "amex"
+  ],
+  "tier": "mid",
+  "cobrand_partner": null,
+  "upi_enabled": null,
+  "summary": "Travel-oriented points card earning 1 Membership Rewards point per ₹50, whose value sits in annual milestones: 10,000 points at ₹4 lakh and a ₹20,000 Taj gift card at ₹7 lakh of spend in a card year, plus spend-linked domestic lounge visits.",
+  "fees": {
+    "joining": {
+      "amount_inr": 5000,
+      "gst_extra": true,
+      "note": "First-year membership fee; the MITC says no separate joining fee is charged."
+    },
+    "annual": {
+      "amount_inr": 5000,
+      "gst_extra": true
+    },
+    "annual_waiver": null,
+    "forex_markup_pct": 3.5,
+    "interest_monthly_pct": 3.5,
+    "interest_annual_pct": 42,
+    "cash_advance": {
+      "pct": 3.5,
+      "min_inr": 250
+    },
+    "late_payment": [
+      {
+        "due_from_inr": 0,
+        "due_to_inr": 500,
+        "fee_inr": 0
+      },
+      {
+        "due_from_inr": 501,
+        "due_to_inr": 5000,
+        "fee_inr": 500
+      },
+      {
+        "due_from_inr": 5001,
+        "due_to_inr": 10000,
+        "fee_inr": 750
+      },
+      {
+        "due_from_inr": 10001,
+        "due_to_inr": 25000,
+        "fee_inr": 900
+      },
+      {
+        "due_from_inr": 25001,
+        "due_to_inr": 50000,
+        "fee_inr": 1100
+      },
+      {
+        "due_from_inr": 50001,
+        "due_to_inr": null,
+        "fee_inr": 1250
+      }
+    ],
+    "reward_redemption_fee_inr": null,
+    "note": "No spend-based fee waiver is described in any document read, so annual_waiver is null (unverified rather than confirmed absent). Interest rises to 3.99% a month (47.88% a year) for 12 months if the minimum due is missed three times in a 12-month period. Late-payment slabs are by total amount due, capped at ₹1,250. Up to two supplementary cards are free, then ₹1,500 each. Cash withdrawal in India is suspended; the cash advance fee applies to overseas ATM use. No redemption fee appears in the MITC, key fact statement or fee schedule, but none says redemption is free. Taxes apply on all fees. From the MITC and fee schedule (sources[3], sources[4]).",
+    "source": 3
+  },
+  "reward_currency": {
+    "type": "points",
+    "name": "Membership Rewards Points",
+    "default_value_inr": 0.4,
+    "default_value_basis": "Platinum Travel Collection: Taj Hotels vouchers worth ₹5,000 for 12,500 points (or ₹10,000 for 25,000 points)",
+    "redemption_options": [
+      {
+        "route": "Platinum Travel Collection: Taj Hotels vouchers (₹5,000 for 12,500 points, ₹10,000 for 25,000 points)",
+        "value_inr": 0.4
+      },
+      {
+        "route": "Platinum Travel Collection: The Postcard Hotels voucher (₹10,000 for 20,000 points)",
+        "value_inr": 0.5,
+        "value_is_max": true
+      },
+      {
+        "route": "Platinum Travel Collection: Air India vouchers (₹6,000 for 20,000 points, ₹12,000 for 40,000 points)",
+        "value_inr": 0.3
+      },
+      {
+        "route": "Credit against card charges (Cover Card Charges with Points)",
+        "value_inr": 0.25,
+        "note": "Minimum 1,000 points per redemption. The 4 points = ₹1 ratio is stated in the programme terms for redemptions after card cancellation; the live ratio is displayed at redemption."
+      },
+      {
+        "route": "E-vouchers from the general rewards catalogue",
+        "value_inr": null,
+        "note": "Up to four e-vouchers per redemption; points needed per voucher are shown only in the logged-in catalogue."
+      },
+      {
+        "route": "Transfer to airline and hotel loyalty programmes",
+        "value_inr": null,
+        "note": "Partner list and ratios are shown only inside the logged-in account and were not read."
+      },
+      {
+        "route": "Travel with Points (flights and hotels on the travel booking platform)",
+        "value_inr": null,
+        "note": "Resumed on 15 November 2026 after a pause; the conversion rate is not published in the documents read."
+      }
+    ],
+    "expiry_months": null,
+    "never_expires": true,
+    "note": "Points sit on the Frequent Traveler Option tier and do not expire while the card is open. From 15 November 2026 each basic card keeps its own points balance (no pooling across cards), and earning and redemption are suspended while a payment is still due when the next statement is generated. After a card is cancelled, points must be redeemed within 30 days or they lapse. Only the basic cardmember can redeem."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "1 Membership Rewards point per ₹50 on all eligible spend",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 1,
+        "per_inr": 50,
+        "whole_blocks_only": null
+      },
+      "min_transaction_inr": null,
+      "conditions": [
+        "Telecom, broadband and pay TV bills earn at this rate; only household electricity, gas and water are excluded as utilities.",
+        "Points are adjusted for refunds and reversals."
+      ],
+      "source": 2
+    },
+    {
+      "id": "shopwise_vouchers",
+      "label": "Brand e-vouchers bought on ShopWise: 3X (2 bonus points per ₹50 on top of base)",
+      "match": {
+        "categories": [
+          "brand_vouchers"
+        ],
+        "via": {
+          "type": "voucher_portal",
+          "name": "American Express ShopWise"
+        },
+        "detail": "E-vouchers of the brands listed on the ShopWise storefront (run by a third party), paid with this card. The brand list changes with merchant offers."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 50,
+        "whole_blocks_only": null
+      },
+      "includes_base": false,
+      "caps": [
+        {
+          "amount": 25000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "base_rate",
+          "note": "Ceiling on ShopWise bonus points per month; base points are outside it."
+        }
+      ],
+      "conditions": [
+        "The bonus rate actually applied is the one shown on ShopWise for each brand; the issuer pages describe the multiple as an upper figure.",
+        "Bonus points normally post within 24-48 hours and can take up to 30 days; they are reversed if the purchase is cancelled.",
+        "Amazon Pay gift cards and Amazon shopping vouchers are each limited to ₹20,000 of purchases per calendar month per card account, supplementary cards included."
+      ],
+      "effective_from": "2026-02-01",
+      "source": 8
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Fuel",
+      "match": {
+        "categories": [
+          "fuel"
+        ],
+        "detail": "Petrol, diesel, CNG and other products bought from oil marketing companies."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    },
+    {
+      "label": "Insurance",
+      "match": {
+        "categories": [
+          "insurance"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    },
+    {
+      "label": "Household electricity, gas and water bills",
+      "match": {
+        "categories": [
+          "utilities"
+        ],
+        "detail": "Only providers of household electricity, gas and water (including government bodies, housing societies and apartment associations). Telecom, broadband, cable and pay TV earn the base rate, so this is narrower than the utilities category id."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    },
+    {
+      "label": "EMI chosen at the merchant (website or card terminal)",
+      "match": {
+        "categories": [
+          "emi"
+        ],
+        "detail": "EMI plans selected on a merchant website or at a merchant terminal. EMI taken through American Express SafeKey and purchases converted to EMI after the transaction still earn points."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "effective_from": "2020-03-15",
+      "source": 0
+    },
+    {
+      "label": "Cash advances, cash withdrawals, balance transfers and foreign exchange purchases",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ],
+        "detail": "Also emergency cheque cashing. Card fees, surcharges, finance and late charges earn nothing either."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": false,
+      "note": "Cash advances, Express Cash, drafts, balance transfers and fees are left out of the spend counted for the welcome gift and the annual milestones.",
+      "source": 2
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Fuel convenience fee at HPCL on transactions of ₹5,000 or more",
+      "match": {
+        "merchants": [
+          "hpcl"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 5000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "No fee on HPCL transactions below ₹5,000; a transaction of exactly ₹5,000 is already charged.",
+      "source": 3,
+      "threshold_inclusive": true
+    },
+    {
+      "label": "Fuel convenience fee at BPCL and IOCL",
+      "match": {
+        "merchants": [
+          "bpcl",
+          "iocl"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Minimum ₹10 per transaction.",
+      "source": 3
+    },
+    {
+      "label": "Surcharge on railway tickets booked online on IRCTC",
+      "match": {
+        "merchants": [
+          "irctc"
+        ],
+        "modes": [
+          "online"
+        ]
+      },
+      "fee_pct": 1.8,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Minimum ₹10 per transaction; payment gateway charges are added separately.",
+      "source": 3
+    },
+    {
+      "label": "Convenience fee on payments to the Government Receipt Accounting System (GRAS)",
+      "match": {
+        "categories": [
+          "government"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "SBI ePay (GRAS payments)"
+        },
+        "detail": "Only payments to GRAS routed through SBI ePay."
+      },
+      "fee_pct": 0.94,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "American Express charges 0.94% up to ₹90 lakh and 0.99% above that. SBI ePay separately adds 1% up to ₹90 lakh (0.87% including taxes above it).",
+      "source": 4
+    },
+    {
+      "label": "Convenience fee on Amazon vouchers bought on ShopWise",
+      "match": {
+        "merchants": [
+          "amazon",
+          "amazon_pay"
+        ],
+        "via": {
+          "type": "voucher_portal",
+          "name": "American Express ShopWise"
+        },
+        "detail": "Amazon Pay gift cards and Amazon shopping vouchers on the ShopWise e-voucher store."
+      },
+      "fee_pct": 1.5,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged by ShopWise, which may add a convenience fee on other brands at its discretion without notice.",
+      "source": 8
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": null,
+    "min_txn_inr": null,
+    "max_txn_inr": 5000,
+    "cap_inr": null,
+    "cap_period": null,
+    "note": "Not a refund of a surcharge: American Express sets its own fuel convenience fee, which is nil only at HPCL on transactions below ₹5,000. At HPCL from ₹5,000 it is 1%, at BPCL and IOCL 1% (minimum ₹10), and at every other fuel company 2.5% (minimum ₹10), all plus taxes. The HPCL, BPCL and IOCL fees are in spend_charges; the 2.5% rate for other fuel companies is recorded only here.",
+    "source": 3
+  },
+  "milestones": [
+    {
+      "spend_inr": 400000,
+      "period": "card_year",
+      "benefit": "10,000 Membership Rewards points, usable on the Platinum Travel Collection or towards travel bookings with points. Delivered as threshold points plus bonus points, both credited automatically.",
+      "reward_units": 10000,
+      "value_inr": null,
+      "source": 0
+    },
+    {
+      "spend_inr": 700000,
+      "period": "card_year",
+      "benefit": "Taj Experiences e-gift card worth ₹20,000 for stays at Taj, SeleQtions and Vivanta hotels in India. One per card year; single use, with any unused balance forfeited.",
+      "reward_units": null,
+      "value_inr": 20000,
+      "source": 0
+    }
+  ],
+  "welcome_benefits": [
+    {
+      "benefit": "10,000 Membership Rewards points, redeemable on the Platinum Travel Collection",
+      "reward_units": 10000,
+      "value_inr": null,
+      "condition": "First year only, after paying the annual fee and spending ₹15,000 within 90 days of card membership.",
+      "source": 0
+    }
+  ],
+  "lounge_access": [
+    {
+      "type": "domestic_airport",
+      "visits": 2,
+      "unlimited": false,
+      "period": "quarter",
+      "program": "American Express Platinum Travel lounge list (card swipe)",
+      "spend_condition_inr": 100000,
+      "spend_condition_period": "quarter",
+      "guest_visits": 0,
+      "note": "Spend-linked since 1 October 2026: the visits in a calendar quarter are unlocked by net eligible spend posted in the previous calendar quarter, supplementary card spend included. October-December 2026 visits needed only ₹70,000 in July-September 2026; ₹1 lakh applies from the October-December 2026 quarter for January-March 2027 visits onward. Primary cardmember only, at the listed domestic lounges, with a same-day ticket and a ₹2 authorisation on the card. Guests pay the walk-in rate.",
+      "source": 1
+    }
+  ],
+  "other_benefits": [
+    {
+      "type": "membership",
+      "description": "Priority Pass membership with the US$99 annual membership fee waived (digital card, enrolment by phone). Lounge visits themselves are not free: the cardmember and guests pay the prevailing usage fee per visit.",
+      "source": 0
+    },
+    {
+      "type": "travel",
+      "description": "Flights, hotels and car rentals can be booked, and points used, through a digital travel booking platform operated by a third-party service partner.",
+      "source": 1
+    },
+    {
+      "type": "dining_program",
+      "description": "Up to 20% off at selected partner restaurants.",
+      "source": 0
+    },
+    {
+      "type": "emi",
+      "description": "Purchases can be converted to American Express EMI; conversions made after purchase keep their points.",
+      "source": 0
+    },
+    {
+      "type": "other",
+      "description": "Zero liability for fraudulent use reported within 3 working days (capped at ₹1,000 if reported later) and 24x7 card assistance.",
+      "source": 1
+    }
+  ],
+  "eligibility": {
+    "min_income_salaried_monthly_inr": 50000,
+    "min_itr_self_employed_annual_inr": 600000,
+    "invite_only": false,
+    "note": "The issuer states a personal annual income of ₹6 lakh for both salaried and self-employed applicants (the monthly figure is that divided by 12); self-employed applicants need a business trading for over 12 months. Age 18 or over and resident in one of the serviced cities. New applications are paused at present."
+  },
+  "sources": [
+    {
+      "url": "https://www.americanexpress.com/in/credit-cards/platinum-travel-credit-card/",
+      "title": "American Express Platinum Travel Credit Card product page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.americanexpress.com/in/benefits/platinum-travel-credit-card/",
+      "title": "Platinum Travel Credit Card benefits page (Platinum Travel Collection, lounge terms)",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.americanexpress.com/content/dam/amex/in/benefits/Membership_Rewards_Terms_Others.pdf",
+      "title": "American Express Membership Rewards Program terms and conditions (PDF, with changes effective 15 November 2026)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.americanexpress.com/content/dam/amex/in/legal/mitc/Lending_MITC_English.pdf",
+      "title": "Most Important Terms and Conditions for American Express Credit Cards (PDF, updated 15 November 2026)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.americanexpress.com/content/dam/amex/in/legal-disclosures/Schedule-of-Fee-and-Charges.pdf",
+      "title": "American Express Schedule of Fees and Charges (PDF, updated 15 November 2026)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.americanexpress.com/content/dam/amex/in/benefits/PlatTravel_FAQs.pdf",
+      "title": "Platinum Travel Credit Card benefit update FAQs (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.americanexpress.com/content/dam/amex/in/legal/other-disclosures/Platinum-Travel-Lounge-List.pdf",
+      "title": "Eligible lounges and lounge terms for the Platinum Travel Credit Card (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.americanexpress.com/content/dam/amex/in/legal-disclosures/taj-terms-and-conditions.pdf",
+      "title": "Taj stay voucher terms and conditions (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.americanexpress.com/content/dam/amex/in/benefits/Shopwise_MR_Aug26.pdf",
+      "title": "ShopWise terms and conditions (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.americanexpress.com/in/benefits/rewards-program.html",
+      "title": "American Express ShopWise page (carries the notice that Reward Multiplier ended on 30 September 2026)",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.desidime.com/discussions/amex-platinum-travel-devaluation-2149744",
+      "title": "DesiDime discussion: Amex Platinum Travel devaluation (about August 2026)",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.desidime.com/discussions/need-advice-amex-platinum-travel-credit-card",
+      "title": "DesiDime discussion: Need advice, Amex Platinum Travel Credit Card (about 2025)",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://livefromalounge.com/american-express-platinum-travel-card-gets-another-devaluation-inr-1-9-lakh-milestone-removed-inr-7-lakh-milestone-rewards-cut-lounge-access-gets-a-spend-condition/",
+      "title": "Live From A Lounge: Platinum Travel Card devaluation write-up and reader comments (10 August 2026)",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "Status: the product page says American Express has temporarily paused new card applications in India while it updates its domestic issuing platform, so the card is recorded as closed_to_new although the pause is described as temporary. Milestones were restructured on 10 September 2026 (sources[5]): the ₹1.9 lakh milestone lost its 7,500 bonus points and the ₹7 lakh milestone now gives the Taj e-gift card in place of bonus points; whether any threshold points remain at ₹1.9 lakh is not stated on the current pages, so no ₹1.9 lakh milestone is recorded. Milestone spend excludes cash advances, Express Cash, drafts, balance transfers and fees and is net of returns; the issuer does not say whether fuel, insurance and utility spend (which earn no points) counts, so those flags are null. The Reward Multiplier portal was discontinued on 30 September 2026; accelerated earn now comes only through ShopWise e-vouchers (sources[9]). No issuer fee on rent, wallet loads, education or online gaming appears in the MITC or fee schedule.",
+  "community_notes": [
+    {
+      "type": "devaluation",
+      "note": "Members reacted strongly against the September 2026 changes (bonus points removed at ₹1.9 lakh and ₹7 lakh, lounge visits made spend-linked): every vote in the thread's poll was against keeping the card and some said they had already called to close it. The changes themselves match the issuer FAQ.",
+      "source": 10,
+      "reported": null,
+      "issuer_confirmed": true
+    },
+    {
+      "type": "gotcha",
+      "note": "Members point out that the card has no spend-based fee waiver even at the ₹7 lakh milestone, so the ₹5,000 fee plus tax is a fixed cost against the milestone rewards. No issuer document read describes a waiver.",
+      "source": 10,
+      "reported": null,
+      "issuer_confirmed": null
+    },
+    {
+      "type": "tip",
+      "note": "A holder reported being offered half off the renewal fee after calling to discuss cancellation, with nothing further on negotiation. Retention offers are discretionary and not in any issuer document.",
+      "source": 11,
+      "reported": null,
+      "issuer_confirmed": null
+    },
+    {
+      "type": "gotcha",
+      "note": "A detailed write-up of the September 2026 changes stresses that spend of around ₹2 lakh a year now earns only base points, and that milestone and lounge qualification go by the date a transaction posts, not the purchase date. Both points match the issuer FAQ and programme terms.",
+      "source": 12,
+      "reported": "2026-08-10",
+      "issuer_confirmed": true
+    },
+    {
+      "type": "gotcha",
+      "note": "Readers are split on the ₹20,000 Taj e-gift card: one finds it sensible given typical Taj room prices, another says it is worth less than face value because it is set against published rates when cheaper negotiated rates exist. The voucher terms do bar its use with American Express cardmember rates and third-party bookings.",
+      "source": 12,
+      "reported": "2026-08-10",
+      "issuer_confirmed": null
+    }
+  ]
+}

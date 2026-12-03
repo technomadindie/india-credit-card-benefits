@@ -1,0 +1,406 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "sbi-cashback",
+  "issuer": "sbi",
+  "name": "CASHBACK SBI Card",
+  "status": "active",
+  "networks": ["visa"],
+  "tier": null,
+  "cobrand_partner": null,
+  "upi_enabled": null,
+  "summary": "Flat cashback card: 5% on online spend and 1% on offline spend, each capped at Rs 2,000 of cashback per statement cycle, with a long list of excluded categories. Cashback is credited to the card account automatically.",
+  "fees": {
+    "joining": {
+      "amount_inr": 999,
+      "gst_extra": true,
+      "note": "Listed in the MITC fee table as a one-time annual fee."
+    },
+    "annual": {
+      "amount_inr": 999,
+      "gst_extra": true,
+      "note": "Renewal fee, charged from the second year."
+    },
+    "annual_waiver": {
+      "spend_inr": 200000,
+      "period": "card_year",
+      "note": "Renewal fee is reversed when spend in the preceding year is Rs 2 lakh or more. The T&C counts eligible spend over the 365 days before the fee billing date; the documents read do not say which categories are ineligible."
+    },
+    "forex_markup_pct": 3.5,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 45,
+    "cash_advance": { "pct": 2.5, "min_inr": 500 },
+    "late_payment": [
+      { "due_from_inr": 0, "due_to_inr": 100, "fee_inr": 0 },
+      { "due_from_inr": 100, "due_to_inr": 500, "fee_inr": 100 },
+      { "due_from_inr": 500, "due_to_inr": 1000, "fee_inr": 500 },
+      { "due_from_inr": 1000, "due_to_inr": 10000, "fee_inr": 750 },
+      { "due_from_inr": 10000, "due_to_inr": 25000, "fee_inr": 950 },
+      { "due_from_inr": 25000, "due_to_inr": 50000, "fee_inr": 1100 },
+      { "due_from_inr": 50000, "due_to_inr": null, "fee_inr": 1300 }
+    ],
+    "reward_redemption_fee_inr": null,
+    "note": "Interest is the MITC's 'up to' ceiling for unsecured cards. Forex markup is the MITC's general rate; this card is not among the cards listed with a lower rate. Late-payment slabs are 'above X up to Y'; a further Rs 100 applies when the minimum due is missed in two consecutive cycles. The MITC's Rs 99 redemption fee concerns reward-point redemptions; this card's cashback is auto-credited, so no redemption fee is recorded. All from the MITC page (sources[2])."
+  },
+  "reward_currency": {
+    "type": "cashback",
+    "name": "Card Cashback",
+    "default_value_inr": 1,
+    "default_value_basis": "Cashback credited to the card account at face value",
+    "redemption_options": [
+      { "route": "Automatic credit to card account", "value_inr": 1, "note": "Posted within two working days after the statement is generated; no action needed." }
+    ],
+    "expiry_months": null,
+    "never_expires": true,
+    "note": "Cashback for a statement cycle is credited to the primary cardholder's account about two days after that statement date and shows in the following statement. It is reversed on refunds, cancellations and later EMI conversion. The account must not be overdue or blocked at the time of posting."
+  },
+  "earn_rules": [
+    {
+      "id": "base_offline",
+      "label": "1% cashback on offline (point-of-sale) spend",
+      "match": { "all_spend": true },
+      "rate": { "type": "percent", "pct": 1 },
+      "caps": [
+        { "amount": 2000, "unit": "inr", "period": "statement_cycle", "beyond_cap": "no_reward", "note": "Separate sub-cap for offline cashback, in force since 1 April 2026 (sources[1])." },
+        { "amount": 4000, "unit": "inr", "period": "statement_cycle", "shared_with": ["online"], "beyond_cap": "no_reward", "note": "Overall ceiling across online and offline cashback." }
+      ],
+      "min_transaction_inr": null,
+      "conditions": [
+        "Any transaction the network/acquirer does not flag as online is treated as offline.",
+        "Cashback accrues by posting/settlement date, not transaction date.",
+        "Personal use only; cashback can be withheld for commercial or resale use."
+      ],
+      "source": 0
+    },
+    {
+      "id": "online",
+      "label": "5% cashback on online spend",
+      "match": { "all_spend": true, "modes": ["online"] },
+      "rate": { "type": "percent", "pct": 5 },
+      "includes_base": true,
+      "caps": [
+        { "amount": 2000, "unit": "inr", "period": "statement_cycle", "beyond_cap": "no_reward", "note": "Separate sub-cap for online cashback, in force since 1 April 2026 (sources[1]); further online spend in the cycle earns nothing, not the 1% rate." },
+        { "amount": 4000, "unit": "inr", "period": "statement_cycle", "shared_with": ["base_offline"], "beyond_cap": "no_reward", "note": "Overall ceiling across online and offline cashback." }
+      ],
+      "min_transaction_inr": null,
+      "conditions": [
+        "Online is decided by the online indicator sent by the card network and acquirer, not by merchant.",
+        "Cashback accrues by posting/settlement date, not transaction date."
+      ],
+      "source": 0
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Fuel",
+      "match": { "categories": ["fuel"], "detail": "MCC 5172, 5541, 5542, 5983" },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 0
+    },
+    {
+      "label": "Wallet loads",
+      "match": { "categories": ["wallet_load"], "detail": "MCC 6540, 6541" },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 0
+    },
+    {
+      "label": "Rent and property management",
+      "match": { "categories": ["rent"], "detail": "MCC 6513, 7349" },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 0
+    },
+    {
+      "label": "Jewellery",
+      "match": { "categories": ["jewellery"], "detail": "MCC 5051, 5094, 7631, 5944" },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 0
+    },
+    {
+      "label": "School and educational services",
+      "match": { "categories": ["education"], "detail": "MCC 5111, 5192, 5942, 5943, 8211, 8220, 8241, 8244, 8249, 8299, 8351. Wider than fees alone: also covers stationery, book and periodical sellers and child care." },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 0
+    },
+    {
+      "label": "Utilities and telecom",
+      "match": { "categories": ["utilities", "telecom"], "detail": "MCC 4900, 4814, 4816, 4899, 9399. Covers utilities, telecom services, network/information services, cable and pay TV, and miscellaneous government services." },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 0
+    },
+    {
+      "label": "Insurance",
+      "match": { "categories": ["insurance"], "detail": "MCC 5960, 6300, 6381" },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 0
+    },
+    {
+      "label": "Railways",
+      "match": { "categories": ["rail_bus"], "detail": "Only MCC 4011 and 4112 (railways) are excluded; the rail_bus category id is broader than this, bus and metro are not named." },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 0
+    },
+    {
+      "label": "Tolls",
+      "match": { "categories": ["tolls"], "detail": "MCC 4784" },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "Excluded from 1 April 2026.",
+      "source": 1
+    },
+    {
+      "label": "Digital gaming platforms",
+      "match": { "categories": ["gaming"], "detail": "MCC 7993, 7994, 5816" },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "Excluded from 1 April 2026.",
+      "source": 1
+    },
+    {
+      "label": "Government-related transactions",
+      "match": { "categories": ["government"], "detail": "MCC 9222, 9311, 9402" },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "Excluded from 1 April 2026. MCC 9399 is excluded separately under the utility list.",
+      "source": 1
+    },
+    {
+      "label": "Merchant EMI, Flexipay and purchases later converted to EMI",
+      "match": { "categories": ["emi"], "detail": "EMI taken at the merchant, Flexipay conversions, and any purchase converted to EMI afterwards (cashback already earned is reversed)." },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 0
+    },
+    {
+      "label": "Cash advances, quasi-cash, balance transfers and Encash",
+      "match": { "categories": ["cash_withdrawal"], "detail": "ATM withdrawals and cash advances, balance transfers (including on EMI), Encash, and financial-institution/quasi-cash MCC 6011, 6012, 6051. Fees and charges and disputed transactions also earn nothing." },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 0
+    },
+    {
+      "label": "Bill payments made through SBI Card's own platforms",
+      "match": { "all_spend": true, "via": { "type": "issuer_portal", "name": "SBI Card Standing Instructions / Fetch and Pay (website, app, chatbot)" } },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 0
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent payment processing fee",
+      "match": { "categories": ["rent"], "detail": "MCC 6513, through any merchant" },
+      "fee_pct": null,
+      "fee_fixed_inr": 199,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": null,
+      "gst_extra": true,
+      "note": "Flat fee per rent transaction; not refunded if the transaction is reversed.",
+      "source": 2
+    },
+    {
+      "label": "Utility bill fee above Rs 50,000 per billing cycle",
+      "match": { "categories": ["utilities"], "detail": "MCC 4900 only" },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 50000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the whole of the cycle's utility payments once their total crosses the threshold. In force since 1 December 2024.",
+      "source": 2
+    },
+    {
+      "label": "Education payments through third-party apps",
+      "match": { "categories": ["education"], "via": { "type": "partner_app", "name": "Third-party payment apps" }, "detail": "MCC 8211, 8220, 8241, 8244, 8249, 8299. Paying the school or college directly on its website or card machine is not charged." },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "In force since 1 November 2025.",
+      "source": 2
+    },
+    {
+      "label": "Wallet loads above Rs 1,000",
+      "match": { "categories": ["wallet_load"], "detail": "MCC 6540, 6541" },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 1000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "The MITC describes the fee as a percentage of the transaction amount, read here as the full amount rather than the excess over Rs 1,000. In force since 1 November 2025.",
+      "source": 2
+    },
+    {
+      "label": "Fuel fee above Rs 50,000 per billing cycle",
+      "match": { "categories": ["fuel"], "detail": "MCC 5172, 5541, 5542, 5983" },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 50000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on total fuel spend in the cycle once it crosses the threshold. In force since 1 December 2026.",
+      "source": 2
+    },
+    {
+      "label": "Transportation transactions above Rs 30,000",
+      "match": { "categories": ["rail_bus", "tolls"], "detail": "MCC 4111 (local/commuter transport), 4131 (bus lines) and 4784 (tolls). Railway MCCs 4011/4112 are not in this list." },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 30000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Applies to each qualifying transaction over the threshold. In force since 1 December 2026.",
+      "source": 2
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": 500,
+    "max_txn_inr": 3000,
+    "cap_inr": 100,
+    "cap_period": "statement_cycle",
+    "note": "Applies at fuel stations in India (MCC 5172, 5541, 5542, 5983); cap is per card account. From the card T&C (sources[0])."
+  },
+  "welcome_benefits": [],
+  "lounge_access": [],
+  "sources": [
+    {
+      "url": "https://sbicard.com/CashbackCardTnC",
+      "title": "CASHBACK SBI Card welcome guide and cardholder terms (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/cashback-revised.pdf",
+      "title": "Revision in the benefits of CASHBACK SBI Card, effective 1 April 2026 (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.sbicard.com/en/most-important-terms-and-conditions.page",
+      "title": "SBI Card Most Important Terms and Conditions",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://cardinsider.com/sbi-card/cashback-sbi-credit-card/",
+      "title": "Card Insider: Cashback SBI Credit Card",
+      "kind": "third_party",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.desidime.com/discussions/sbi-cashback-credit-card-no-5-cashback-on-flipkart-purchase-mcc-misclassified-as-educational-services",
+      "title": "DesiDime discussion: SBI Cashback Credit Card - no 5% cashback on Flipkart purchase (MCC classified as educational services)",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.desidime.com/discussions/cashback-not-received-on-sbi-cashback-card",
+      "title": "DesiDime discussion: Cashback not received on SBI Cashback card",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.desidime.com/discussions/sbi-cashback-card-not-gives-5-cashback",
+      "title": "DesiDime discussion: SBI cashback card not gives 5% cashback",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.desidime.com/discussions/devalued-sbi-cashback-credit-card",
+      "title": "DesiDime discussion: DEVALUED - SBI Cashback Credit Card",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://technofino.in/community/threads/sbi-cashback-card-changes-effective-1-april-2026.47304/",
+      "title": "TechnoFino thread: SBI Cashback Card Changes (Effective 1 April 2026) (read through search-result summaries only)",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.desidime.com/discussions/did-you-know-you-can-use-your-sbi-cashback-credit-card-for-offline-transactions-and-still-get-5",
+      "title": "DesiDime discussion: using the SBI Cashback card for in-store payments and still getting 5%",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.desidime.com/discussions/sbi-cashback-cc-ltf-or-scam",
+      "title": "DesiDime discussion: SBI Cashback CC LTF or scam?",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "One cashback exclusion has no category id and is not in exclusions[]: card, gift, novelty and souvenir shops (MCC 5947). The issuer documents state no minimum transaction amount for cashback. The issuer documents read describe no welcome benefit or lounge access; the empty lists rest on that silence plus the third-party page (sources[3]), which lists both as not available. Milestones are omitted as unverified: no source read mentions any. The issuer product page could not be read (only navigation was returned), so nothing is taken from it. No issuer fee on online gaming was found in the MITC.",
+  "community_notes": [
+    {
+      "type": "gotcha",
+      "note": "During the autumn 2025 sales several holders got little or no cashback on phones bought on Flipkart because the payment reached SBI Card under a bookshop or education merchant category, which is on the exclusion list. SBI Card told them it does not control the category a merchant sends and Flipkart said the same, so the complaints went nowhere. A couple of others bought similar items in the same sale and got 5%, so the outcome was not consistent.",
+      "source": 4,
+      "reported": null,
+      "issuer_confirmed": true
+    },
+    {
+      "type": "gotcha",
+      "note": "Holders who bought gold on Flipkart report no cashback after the payment settled; customer care pointed to the merchant category, which a commenter says is a stationery code for gold sold on Flipkart, an excluded category. The advice given is to wait a couple of days after settlement, ask customer care which category the payment carried, and cancel before dispatch if it is an excluded one.",
+      "source": 5,
+      "reported": null,
+      "issuer_confirmed": true
+    },
+    {
+      "type": "gotcha",
+      "note": "A few holders report getting no cashback on bookings with online travel agencies, naming Cleartrip, Goibibo and Yatra; one commenter says travel stopped earning long ago and suggests another card for it. The same thread has reports that gold coins bought on Myntra stopped earning once the payment began to be coded as jewellery.",
+      "source": 6,
+      "reported": null,
+      "issuer_confirmed": null
+    },
+    {
+      "type": "devaluation",
+      "note": "The April 2026 cut of the 5% online cashback ceiling to Rs 2,000 per statement drew a strongly negative reaction: several holders said they would close the card or look for another, and one proposed asking the bank to lower the annual fee to match. A minority replied that the card is still worth keeping because regular online spenders clear the Rs 2 lakh fee-waiver spend anyway.",
+      "source": 7,
+      "reported": null,
+      "issuer_confirmed": true
+    },
+    {
+      "type": "devaluation",
+      "note": "Members discussing the April 2026 changes work out that 5% now applies only to roughly the first Rs 40,000 of online spend in a statement cycle, so the most a holder can earn online falls from Rs 60,000 to Rs 24,000 a year, while the separate offline ceiling would take Rs 2 lakh of in-store spend a cycle to reach. Views are split between calling it a serious downgrade for heavy online shoppers and still competitive among 5% cards.",
+      "source": 8,
+      "reported": null,
+      "issuer_confirmed": true
+    },
+    {
+      "type": "tip",
+      "note": "One poster says in-store payments made by scanning a merchant's Bharat QR code from the SBI Card app are treated as online and earn 5% rather than 1%, and one other holder says this has worked for them. Experiences are mixed: another commenter found the shop got no instant confirmation of the payment and gave up on the method. Treat it as unproven.",
+      "source": 9,
+      "reported": null,
+      "issuer_confirmed": null
+    },
+    {
+      "type": "service_issue",
+      "note": "Several commenters warn about sales callers who promise this card lifetime free but first sign the applicant up for a different fee-paying SBI card, saying it will be switched later. Those who went along with it say the switch did not happen. The consistent advice is to apply for the card directly; a few holders say they do hold it lifetime free, without explaining how.",
+      "source": 10,
+      "reported": null,
+      "issuer_confirmed": null
+    }
+  ]
+}

@@ -1,0 +1,1499 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "hdfc-infinia",
+  "issuer": "hdfc",
+  "name": "HDFC Bank Infinia Credit Card (Metal Edition)",
+  "status": "active",
+  "networks": [
+    "visa"
+  ],
+  "tier": "super_premium",
+  "cobrand_partner": null,
+  "upi_enabled": null,
+  "summary": "Invite-only metal card earning 5 points per ₹150 (worth ₹1 each on SmartBuy travel), with bonus points on the SmartBuy portal and unlimited lounge access and golf for primary and add-on cardholders.",
+  "fees": {
+    "joining": {
+      "amount_inr": 12500,
+      "gst_extra": true
+    },
+    "annual": {
+      "amount_inr": 12500,
+      "gst_extra": true
+    },
+    "annual_waiver": {
+      "spend_inr": 1000000,
+      "period": "card_year",
+      "note": "Spend in the 12 months before the renewal date. The MITC says cash-on-call, balance transfer and cash withdrawal do not count; it does not say whether fuel, rent, wallet or other non-earning spends count. Cards issued before 18 Oct 2021 are on an older ₹10,000 fee with an ₹8 lakh waiver."
+    },
+    "forex_markup_pct": 2,
+    "interest_monthly_pct": 1.99,
+    "interest_annual_pct": 23.88,
+    "cash_advance": {
+      "pct": 0,
+      "min_inr": 0
+    },
+    "late_payment": [
+      {
+        "fee_inr": 0
+      }
+    ],
+    "reward_redemption_fee_inr": 0,
+    "note": "Zero values are issuer-stated exemptions, not gaps: the MITC excludes Infinia (Metal Edition) from the 2.5%/₹500 cash advance fee (the wording is slightly ambiguous; interest still accrues from the withdrawal date), from late payment charges, and from the ₹99 catalogue and ₹50 cashback redemption fees. The over-limit fee is unclear: one MITC clause exempts Infinia while the Infinia fees page lists 2.5% of the over-limit amount (minimum ₹550). GST applies on all fees and interest. Add-on cards are free. Reissuing a metal card costs ₹3,500. Forex markup of 2% is before GST. Separately, from 15 May 2026 a 1.75% markup applies to transactions billed in rupees at an international location or by a merchant in India that is registered overseas (dynamic currency conversion); it is recorded here because the schema cannot match on billed currency."
+  },
+  "reward_currency": {
+    "type": "points",
+    "name": "Reward Points",
+    "default_value_inr": 1,
+    "default_value_basis": "Flight and hotel bookings on the SmartBuy portal (1 point = ₹1, points can cover at most 70% of the booking)",
+    "redemption_options": [
+      {
+        "route": "Flights and hotels via SmartBuy",
+        "value_inr": 1,
+        "note": "Points can pay for up to 70% of the booking; the rest goes on the card. Limit of 1,50,000 points per calendar month, shared with airmiles transfers."
+      },
+      {
+        "route": "Apple products and Tanishq vouchers via SmartBuy",
+        "value_inr": 1,
+        "note": "Points can pay for up to 70% of the bill. Apple: one product per calendar quarter. Tanishq vouchers: 50,000 points per calendar quarter."
+      },
+      {
+        "route": "Airmiles / hotel loyalty transfer",
+        "value_inr": null,
+        "note": "Up to 1 airmile per point; 2 points per mile for Turkish Miles&Smiles, Accor and Avianca LifeMiles. Rupee value depends on the programme. Shares the 1,50,000 points per calendar month limit with flight and hotel redemptions."
+      },
+      {
+        "route": "Products and vouchers catalogue",
+        "value_inr": 0.5,
+        "note": "Issuer states 'up to' ₹0.50 per point; actual value varies by item."
+      },
+      {
+        "route": "Statement credit (cashback)",
+        "value_inr": 0.3,
+        "note": "Issuer states 'up to' ₹0.30 per point. Limit of 50,000 points per calendar month."
+      }
+    ],
+    "expiry_months": 36,
+    "never_expires": false,
+    "note": "All points lapse if the card is unused for more than 365 days. On a closed card, points can be redeemed for 30 days and only for products/vouchers."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "All eligible retail spend: 5 points per ₹150",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 5,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 200000,
+          "unit": "reward_units",
+          "period": "statement_cycle",
+          "beyond_cap": "no_reward",
+          "note": "Fair-usage ceiling on all points earned on the card in a statement cycle, not just base-rate points (MITC)."
+        }
+      ],
+      "min_transaction_inr": 150,
+      "conditions": [
+        "Points accrue only on complete ₹150 blocks of each transaction; the remainder earns nothing.",
+        "Points are reversed if the purchase is later converted to SmartEMI or was made with an HDFC instant discount/cashback offer.",
+        "Education fees paid directly to the school or college (website or their POS) earn at this rate.",
+        "The 5-points rate is from the product page; the ₹150 block rule and the statement-cycle ceiling are from the MITC."
+      ],
+      "source": 0
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance premiums: base rate, capped at 10,000 points a month",
+      "match": {
+        "categories": [
+          "insurance"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 5,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 10000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward"
+        }
+      ],
+      "min_transaction_inr": 150,
+      "effective_from": "2025-07-01",
+      "source": 1
+    },
+    {
+      "id": "grocery",
+      "label": "Groceries: base rate, capped at 2,000 points a month",
+      "match": {
+        "categories": [
+          "groceries"
+        ],
+        "detail": "Whether quick-commerce apps fall under the grocery cap depends on the merchant's MCC; the issuer only says 'grocery transactions'."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 5,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month."
+        }
+      ],
+      "min_transaction_inr": 150,
+      "source": 1
+    },
+    {
+      "id": "utilities",
+      "label": "Utility bills: base rate, capped at 2,000 points a month",
+      "match": {
+        "categories": [
+          "utilities"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 5,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month."
+        }
+      ],
+      "min_transaction_inr": 150,
+      "source": 1
+    },
+    {
+      "id": "telecom",
+      "label": "Telecom: base rate, capped at 2,000 points a month",
+      "match": {
+        "categories": [
+          "telecom"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 5,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month; separate from the utilities cap."
+        }
+      ],
+      "min_transaction_inr": 150,
+      "source": 1
+    },
+    {
+      "id": "smartbuy_hotels",
+      "label": "Hotels via SmartBuy: 10X (45 bonus points per ₹150 on top of base)",
+      "match": {
+        "categories": [
+          "hotels"
+        ],
+        "via": {
+          "type": "issuer_portal",
+          "name": "HDFC SmartBuy"
+        }
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 45,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "includes_base": false,
+      "caps": [
+        {
+          "amount": 15000,
+          "unit": "reward_units",
+          "period": "month",
+          "shared_with": [
+            "smartbuy_flights",
+            "smartbuy_vouchers",
+            "smartbuy_trains",
+            "smartbuy_bus",
+            "smartbuy_apple",
+            "smartbuy_myntra",
+            "smartbuy_pharmeasy",
+            "smartbuy_holidays",
+            "smartbuy_10x_shops",
+            "smartbuy_drivado",
+            "smartbuy_duty_free"
+          ],
+          "beyond_cap": "base_rate",
+          "note": "Calendar month; counts bonus points only, base points are extra."
+        },
+        {
+          "amount": 15000,
+          "unit": "reward_units",
+          "period": "day",
+          "shared_with": [
+            "smartbuy_flights",
+            "smartbuy_vouchers",
+            "smartbuy_trains",
+            "smartbuy_bus",
+            "smartbuy_apple",
+            "smartbuy_myntra",
+            "smartbuy_pharmeasy",
+            "smartbuy_holidays",
+            "smartbuy_10x_shops",
+            "smartbuy_drivado",
+            "smartbuy_duty_free"
+          ],
+          "beyond_cap": "base_rate"
+        }
+      ],
+      "conditions": [
+        "Bonus points post within 90 working days after the end of the transaction month.",
+        "The issuer calls this a limited-period offer; the terms page currently shows a 1–31 Dec 2026 window."
+      ],
+      "effective_from": "2026-12-01",
+      "effective_to": "2026-12-31",
+      "source": 3,
+      "renewed_periodically": true
+    },
+    {
+      "id": "smartbuy_flights",
+      "label": "Flights via SmartBuy: 5X (20 bonus points per ₹150 on top of base)",
+      "match": {
+        "categories": [
+          "flights"
+        ],
+        "via": {
+          "type": "issuer_portal",
+          "name": "HDFC SmartBuy"
+        }
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 20,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "includes_base": false,
+      "caps": [
+        {
+          "amount": 15000,
+          "unit": "reward_units",
+          "period": "month",
+          "shared_with": [
+            "smartbuy_hotels",
+            "smartbuy_vouchers",
+            "smartbuy_trains",
+            "smartbuy_bus",
+            "smartbuy_apple",
+            "smartbuy_myntra",
+            "smartbuy_pharmeasy",
+            "smartbuy_holidays",
+            "smartbuy_10x_shops",
+            "smartbuy_drivado",
+            "smartbuy_duty_free"
+          ],
+          "beyond_cap": "base_rate",
+          "note": "Same pooled SmartBuy bonus cap as smartbuy_hotels (all SmartBuy rules)."
+        },
+        {
+          "amount": 15000,
+          "unit": "reward_units",
+          "period": "day",
+          "shared_with": [
+            "smartbuy_hotels",
+            "smartbuy_vouchers",
+            "smartbuy_trains",
+            "smartbuy_bus",
+            "smartbuy_apple",
+            "smartbuy_myntra",
+            "smartbuy_pharmeasy",
+            "smartbuy_holidays",
+            "smartbuy_10x_shops",
+            "smartbuy_drivado",
+            "smartbuy_duty_free"
+          ],
+          "beyond_cap": "base_rate"
+        }
+      ],
+      "effective_from": "2026-12-01",
+      "effective_to": "2026-12-31",
+      "source": 3,
+      "renewed_periodically": true
+    },
+    {
+      "id": "smartbuy_vouchers",
+      "label": "Brand vouchers (Gyftr / Woohoo) via SmartBuy: 5X (20 bonus points per ₹150 on top of base)",
+      "match": {
+        "categories": [
+          "brand_vouchers"
+        ],
+        "merchants": [
+          "gyftr"
+        ],
+        "via": {
+          "type": "voucher_portal",
+          "name": "SmartBuy brand vouchers (Gyftr / Woohoo)"
+        },
+        "detail": "Any brand's e-voucher bought on the Gyftr or Woohoo storefront reached through SmartBuy. Gyftr 'InstaDeals' are not eligible for the bonus."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 20,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "includes_base": false,
+      "caps": [
+        {
+          "amount": 3000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "base_rate",
+          "note": "Voucher sub-cap per calendar month, in force from 1 Jul 2026. It sits inside the pooled 15,000 SmartBuy cap, not on top of it."
+        },
+        {
+          "amount": 15000,
+          "unit": "reward_units",
+          "period": "month",
+          "shared_with": [
+            "smartbuy_hotels",
+            "smartbuy_flights",
+            "smartbuy_trains",
+            "smartbuy_bus",
+            "smartbuy_apple",
+            "smartbuy_myntra",
+            "smartbuy_pharmeasy",
+            "smartbuy_holidays",
+            "smartbuy_10x_shops",
+            "smartbuy_drivado",
+            "smartbuy_duty_free"
+          ],
+          "beyond_cap": "base_rate",
+          "note": "Pooled SmartBuy bonus cap."
+        },
+        {
+          "amount": 15000,
+          "unit": "reward_units",
+          "period": "day",
+          "shared_with": [
+            "smartbuy_hotels",
+            "smartbuy_flights",
+            "smartbuy_trains",
+            "smartbuy_bus",
+            "smartbuy_apple",
+            "smartbuy_myntra",
+            "smartbuy_pharmeasy",
+            "smartbuy_holidays",
+            "smartbuy_10x_shops",
+            "smartbuy_drivado",
+            "smartbuy_duty_free"
+          ],
+          "beyond_cap": "base_rate"
+        }
+      ],
+      "effective_from": "2026-12-01",
+      "effective_to": "2026-12-31",
+      "source": 3,
+      "renewed_periodically": true
+    },
+    {
+      "id": "smartbuy_trains",
+      "label": "Trains (ConfirmTkt / MakeMyTrip Trains) via SmartBuy: 3X (10 bonus points per ₹150 on top of base)",
+      "match": {
+        "merchants": [
+          "confirmtkt",
+          "irctc"
+        ],
+        "via": {
+          "type": "issuer_portal",
+          "name": "HDFC SmartBuy"
+        },
+        "detail": "Train tickets booked through ConfirmTkt or MakeMyTrip Trains inside SmartBuy. Bus tickets get the higher smartbuy_bus rate."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 10,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "includes_base": false,
+      "caps": [
+        {
+          "amount": 15000,
+          "unit": "reward_units",
+          "period": "month",
+          "shared_with": [
+            "smartbuy_hotels",
+            "smartbuy_flights",
+            "smartbuy_vouchers",
+            "smartbuy_bus",
+            "smartbuy_apple",
+            "smartbuy_myntra",
+            "smartbuy_pharmeasy",
+            "smartbuy_holidays",
+            "smartbuy_10x_shops",
+            "smartbuy_drivado",
+            "smartbuy_duty_free"
+          ],
+          "beyond_cap": "base_rate",
+          "note": "Pooled SmartBuy bonus cap."
+        },
+        {
+          "amount": 15000,
+          "unit": "reward_units",
+          "period": "day",
+          "shared_with": [
+            "smartbuy_hotels",
+            "smartbuy_flights",
+            "smartbuy_vouchers",
+            "smartbuy_bus",
+            "smartbuy_apple",
+            "smartbuy_myntra",
+            "smartbuy_pharmeasy",
+            "smartbuy_holidays",
+            "smartbuy_10x_shops",
+            "smartbuy_drivado",
+            "smartbuy_duty_free"
+          ],
+          "beyond_cap": "base_rate"
+        }
+      ],
+      "effective_from": "2026-12-01",
+      "effective_to": "2026-12-31",
+      "source": 3,
+      "renewed_periodically": true
+    },
+    {
+      "id": "smartbuy_bus",
+      "label": "Buses (redBus) via SmartBuy: 5X (20 bonus points per ₹150 on top of base)",
+      "match": {
+        "merchants": [
+          "redbus"
+        ],
+        "via": {
+          "type": "issuer_portal",
+          "name": "HDFC SmartBuy"
+        }
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 20,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "includes_base": false,
+      "caps": [
+        {
+          "amount": 15000,
+          "unit": "reward_units",
+          "period": "month",
+          "shared_with": [
+            "smartbuy_hotels",
+            "smartbuy_flights",
+            "smartbuy_vouchers",
+            "smartbuy_trains",
+            "smartbuy_apple",
+            "smartbuy_myntra",
+            "smartbuy_pharmeasy",
+            "smartbuy_holidays",
+            "smartbuy_10x_shops",
+            "smartbuy_drivado",
+            "smartbuy_duty_free"
+          ],
+          "beyond_cap": "base_rate",
+          "note": "Pooled SmartBuy bonus cap."
+        },
+        {
+          "amount": 15000,
+          "unit": "reward_units",
+          "period": "day",
+          "shared_with": [
+            "smartbuy_hotels",
+            "smartbuy_flights",
+            "smartbuy_vouchers",
+            "smartbuy_trains",
+            "smartbuy_apple",
+            "smartbuy_myntra",
+            "smartbuy_pharmeasy",
+            "smartbuy_holidays",
+            "smartbuy_10x_shops",
+            "smartbuy_drivado",
+            "smartbuy_duty_free"
+          ],
+          "beyond_cap": "base_rate"
+        }
+      ],
+      "effective_from": "2026-12-01",
+      "effective_to": "2026-12-31",
+      "source": 3,
+      "renewed_periodically": true
+    },
+    {
+      "id": "smartbuy_apple",
+      "label": "Apple Imagine Tresor via SmartBuy: 5X (20 bonus points per ₹150 on top of base)",
+      "match": {
+        "merchants": [
+          "apple"
+        ],
+        "via": {
+          "type": "issuer_portal",
+          "name": "HDFC SmartBuy"
+        },
+        "detail": "Only the Imagine Tresor Apple store listed on SmartBuy."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 20,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "includes_base": false,
+      "caps": [
+        {
+          "amount": 15000,
+          "unit": "reward_units",
+          "period": "month",
+          "shared_with": [
+            "smartbuy_hotels",
+            "smartbuy_flights",
+            "smartbuy_vouchers",
+            "smartbuy_trains",
+            "smartbuy_bus",
+            "smartbuy_myntra",
+            "smartbuy_pharmeasy",
+            "smartbuy_holidays",
+            "smartbuy_10x_shops",
+            "smartbuy_drivado",
+            "smartbuy_duty_free"
+          ],
+          "beyond_cap": "base_rate",
+          "note": "Pooled SmartBuy bonus cap."
+        },
+        {
+          "amount": 15000,
+          "unit": "reward_units",
+          "period": "day",
+          "shared_with": [
+            "smartbuy_hotels",
+            "smartbuy_flights",
+            "smartbuy_vouchers",
+            "smartbuy_trains",
+            "smartbuy_bus",
+            "smartbuy_myntra",
+            "smartbuy_pharmeasy",
+            "smartbuy_holidays",
+            "smartbuy_10x_shops",
+            "smartbuy_drivado",
+            "smartbuy_duty_free"
+          ],
+          "beyond_cap": "base_rate"
+        }
+      ],
+      "effective_from": "2026-12-01",
+      "effective_to": "2026-12-31",
+      "source": 3,
+      "renewed_periodically": true
+    },
+    {
+      "id": "smartbuy_myntra",
+      "label": "Myntra via SmartBuy: 5X (20 bonus points per ₹150 on top of base)",
+      "match": {
+        "merchants": [
+          "myntra"
+        ],
+        "via": {
+          "type": "issuer_portal",
+          "name": "HDFC SmartBuy"
+        }
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 20,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "includes_base": false,
+      "caps": [
+        {
+          "amount": 15000,
+          "unit": "reward_units",
+          "period": "month",
+          "shared_with": [
+            "smartbuy_hotels",
+            "smartbuy_flights",
+            "smartbuy_vouchers",
+            "smartbuy_trains",
+            "smartbuy_bus",
+            "smartbuy_apple",
+            "smartbuy_pharmeasy",
+            "smartbuy_holidays",
+            "smartbuy_10x_shops",
+            "smartbuy_drivado",
+            "smartbuy_duty_free"
+          ],
+          "beyond_cap": "base_rate",
+          "note": "Pooled SmartBuy bonus cap."
+        },
+        {
+          "amount": 15000,
+          "unit": "reward_units",
+          "period": "day",
+          "shared_with": [
+            "smartbuy_hotels",
+            "smartbuy_flights",
+            "smartbuy_vouchers",
+            "smartbuy_trains",
+            "smartbuy_bus",
+            "smartbuy_apple",
+            "smartbuy_pharmeasy",
+            "smartbuy_holidays",
+            "smartbuy_10x_shops",
+            "smartbuy_drivado",
+            "smartbuy_duty_free"
+          ],
+          "beyond_cap": "base_rate"
+        }
+      ],
+      "conditions": [
+        "No bonus on the whole order if it contains any gold or silver product."
+      ],
+      "effective_from": "2026-12-01",
+      "effective_to": "2026-12-31",
+      "source": 3,
+      "renewed_periodically": true
+    },
+    {
+      "id": "smartbuy_pharmeasy",
+      "label": "PharmEasy via SmartBuy: 10X (45 bonus points per ₹150 on top of base)",
+      "match": {
+        "merchants": [
+          "pharmeasy"
+        ],
+        "via": {
+          "type": "issuer_portal",
+          "name": "HDFC SmartBuy"
+        }
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 45,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "includes_base": false,
+      "caps": [
+        {
+          "amount": 15000,
+          "unit": "reward_units",
+          "period": "month",
+          "shared_with": [
+            "smartbuy_hotels",
+            "smartbuy_flights",
+            "smartbuy_vouchers",
+            "smartbuy_trains",
+            "smartbuy_bus",
+            "smartbuy_apple",
+            "smartbuy_myntra",
+            "smartbuy_holidays",
+            "smartbuy_10x_shops",
+            "smartbuy_drivado",
+            "smartbuy_duty_free"
+          ],
+          "beyond_cap": "base_rate",
+          "note": "Pooled SmartBuy bonus cap."
+        },
+        {
+          "amount": 15000,
+          "unit": "reward_units",
+          "period": "day",
+          "shared_with": [
+            "smartbuy_hotels",
+            "smartbuy_flights",
+            "smartbuy_vouchers",
+            "smartbuy_trains",
+            "smartbuy_bus",
+            "smartbuy_apple",
+            "smartbuy_myntra",
+            "smartbuy_holidays",
+            "smartbuy_10x_shops",
+            "smartbuy_drivado",
+            "smartbuy_duty_free"
+          ],
+          "beyond_cap": "base_rate"
+        }
+      ],
+      "effective_from": "2026-12-01",
+      "effective_to": "2026-12-31",
+      "source": 3,
+      "renewed_periodically": true
+    },
+    {
+      "id": "smartbuy_holidays",
+      "label": "MakeMyTrip holiday packages via SmartBuy: 5X (20 bonus points per ₹150 on top of base)",
+      "match": {
+        "categories": [
+          "holiday_packages"
+        ],
+        "via": {
+          "type": "issuer_portal",
+          "name": "HDFC SmartBuy"
+        },
+        "detail": "MakeMyTrip holiday packages booked through SmartBuy."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 20,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "includes_base": false,
+      "caps": [
+        {
+          "amount": 15000,
+          "unit": "reward_units",
+          "period": "month",
+          "shared_with": [
+            "smartbuy_hotels",
+            "smartbuy_flights",
+            "smartbuy_vouchers",
+            "smartbuy_trains",
+            "smartbuy_bus",
+            "smartbuy_apple",
+            "smartbuy_myntra",
+            "smartbuy_pharmeasy",
+            "smartbuy_10x_shops",
+            "smartbuy_drivado",
+            "smartbuy_duty_free"
+          ],
+          "beyond_cap": "base_rate",
+          "note": "Pooled SmartBuy bonus cap."
+        },
+        {
+          "amount": 15000,
+          "unit": "reward_units",
+          "period": "day",
+          "shared_with": [
+            "smartbuy_hotels",
+            "smartbuy_flights",
+            "smartbuy_vouchers",
+            "smartbuy_trains",
+            "smartbuy_bus",
+            "smartbuy_apple",
+            "smartbuy_myntra",
+            "smartbuy_pharmeasy",
+            "smartbuy_10x_shops",
+            "smartbuy_drivado",
+            "smartbuy_duty_free"
+          ],
+          "beyond_cap": "base_rate"
+        }
+      ],
+      "effective_from": "2026-12-01",
+      "effective_to": "2026-12-31",
+      "source": 3,
+      "renewed_periodically": true
+    },
+    {
+      "id": "smartbuy_10x_shops",
+      "label": "IGP.com, Jockey and FernsNPetals via SmartBuy: 10X (45 bonus points per ₹150 on top of base)",
+      "match": {
+        "merchants": [
+          "igp",
+          "jockey",
+          "ferns_n_petals"
+        ],
+        "via": {
+          "type": "issuer_portal",
+          "name": "HDFC SmartBuy"
+        }
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 45,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "includes_base": false,
+      "caps": [
+        {
+          "amount": 15000,
+          "unit": "reward_units",
+          "period": "month",
+          "shared_with": [
+            "smartbuy_hotels",
+            "smartbuy_flights",
+            "smartbuy_vouchers",
+            "smartbuy_trains",
+            "smartbuy_bus",
+            "smartbuy_apple",
+            "smartbuy_myntra",
+            "smartbuy_pharmeasy",
+            "smartbuy_holidays",
+            "smartbuy_drivado",
+            "smartbuy_duty_free"
+          ],
+          "beyond_cap": "base_rate",
+          "note": "Pooled SmartBuy bonus cap."
+        },
+        {
+          "amount": 15000,
+          "unit": "reward_units",
+          "period": "day",
+          "shared_with": [
+            "smartbuy_hotels",
+            "smartbuy_flights",
+            "smartbuy_vouchers",
+            "smartbuy_trains",
+            "smartbuy_bus",
+            "smartbuy_apple",
+            "smartbuy_myntra",
+            "smartbuy_pharmeasy",
+            "smartbuy_holidays",
+            "smartbuy_drivado",
+            "smartbuy_duty_free"
+          ],
+          "beyond_cap": "base_rate"
+        }
+      ],
+      "effective_from": "2026-12-01",
+      "effective_to": "2026-12-31",
+      "source": 3,
+      "renewed_periodically": true
+    },
+    {
+      "id": "smartbuy_drivado",
+      "label": "Drivado via SmartBuy: 5X (20 bonus points per ₹150 on top of base)",
+      "match": {
+        "merchants": [
+          "drivado"
+        ],
+        "via": {
+          "type": "issuer_portal",
+          "name": "HDFC SmartBuy"
+        }
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 20,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "includes_base": false,
+      "caps": [
+        {
+          "amount": 15000,
+          "unit": "reward_units",
+          "period": "month",
+          "shared_with": [
+            "smartbuy_hotels",
+            "smartbuy_flights",
+            "smartbuy_vouchers",
+            "smartbuy_trains",
+            "smartbuy_bus",
+            "smartbuy_apple",
+            "smartbuy_myntra",
+            "smartbuy_pharmeasy",
+            "smartbuy_holidays",
+            "smartbuy_10x_shops",
+            "smartbuy_duty_free"
+          ],
+          "beyond_cap": "base_rate",
+          "note": "Pooled SmartBuy bonus cap."
+        },
+        {
+          "amount": 15000,
+          "unit": "reward_units",
+          "period": "day",
+          "shared_with": [
+            "smartbuy_hotels",
+            "smartbuy_flights",
+            "smartbuy_vouchers",
+            "smartbuy_trains",
+            "smartbuy_bus",
+            "smartbuy_apple",
+            "smartbuy_myntra",
+            "smartbuy_pharmeasy",
+            "smartbuy_holidays",
+            "smartbuy_10x_shops",
+            "smartbuy_duty_free"
+          ],
+          "beyond_cap": "base_rate"
+        }
+      ],
+      "effective_from": "2026-12-01",
+      "effective_to": "2026-12-31",
+      "source": 3,
+      "renewed_periodically": true
+    },
+    {
+      "id": "smartbuy_duty_free",
+      "label": "Adani One duty free via SmartBuy: 10X (45 bonus points per ₹150 on top of base)",
+      "match": {
+        "merchants": [
+          "adani_one"
+        ],
+        "categories": [
+          "duty_free"
+        ],
+        "via": {
+          "type": "issuer_portal",
+          "name": "HDFC SmartBuy"
+        },
+        "detail": "Adani One Duty Free ordered through SmartBuy."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 45,
+        "per_inr": 150,
+        "whole_blocks_only": true
+      },
+      "includes_base": false,
+      "caps": [
+        {
+          "amount": 15000,
+          "unit": "reward_units",
+          "period": "month",
+          "shared_with": [
+            "smartbuy_hotels",
+            "smartbuy_flights",
+            "smartbuy_vouchers",
+            "smartbuy_trains",
+            "smartbuy_bus",
+            "smartbuy_apple",
+            "smartbuy_myntra",
+            "smartbuy_pharmeasy",
+            "smartbuy_holidays",
+            "smartbuy_10x_shops",
+            "smartbuy_drivado"
+          ],
+          "beyond_cap": "base_rate",
+          "note": "Pooled SmartBuy bonus cap of the month of transaction."
+        },
+        {
+          "amount": 15000,
+          "unit": "reward_units",
+          "period": "day",
+          "shared_with": [
+            "smartbuy_hotels",
+            "smartbuy_flights",
+            "smartbuy_vouchers",
+            "smartbuy_trains",
+            "smartbuy_bus",
+            "smartbuy_apple",
+            "smartbuy_myntra",
+            "smartbuy_pharmeasy",
+            "smartbuy_holidays",
+            "smartbuy_10x_shops",
+            "smartbuy_drivado"
+          ],
+          "beyond_cap": "base_rate"
+        }
+      ],
+      "conditions": [
+        "Full-swipe (non-EMI) payments only.",
+        "Posted in two parts: the first half of the 10X within 7 working days, the rest within 120 working days."
+      ],
+      "effective_from": "2026-09-01",
+      "effective_to": "2027-03-31",
+      "source": 3
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Fuel",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    },
+    {
+      "label": "Wallet loads",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    },
+    {
+      "label": "EasyEMI purchases and spends converted to SmartEMI",
+      "match": {
+        "categories": [
+          "emi"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "EasyEMI (EMI at point of sale) earns nothing; points on a normal purchase are reversed if it is later converted to SmartEMI.",
+      "source": 2
+    },
+    {
+      "label": "Rent and property management services",
+      "match": {
+        "categories": [
+          "rent",
+          "real_estate"
+        ],
+        "detail": "Rental payments and property management services such as maintenance and packers and movers."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    },
+    {
+      "label": "Government and tax payments",
+      "match": {
+        "categories": [
+          "government"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps (CRED, Cheq, MobiKwik and similar)"
+        },
+        "detail": "Education fees paid directly on the school/college website or at their POS still earn points."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    },
+    {
+      "label": "Online skill-based gaming",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "From 1 Jul 2025.",
+      "source": 1
+    },
+    {
+      "label": "Cash withdrawals",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ]
+      },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": null,
+      "note": "Inferred rather than stated outright: the reward terms limit accrual to eligible retail purchases. The MITC does state that cash withdrawals do not count towards the fee waiver.",
+      "source": 2
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Fuel transactions above ₹15,000",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": 15000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Utility payments above ₹50,000 in a calendar month",
+      "match": {
+        "categories": [
+          "utilities"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": 50000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total utility spend once it crosses the threshold. The ₹4,999 cap is per calendar month, not per transaction.",
+      "source": 1
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps (CRED, NoBroker, Cheq and similar)"
+        },
+        "detail": "No fee on payments made directly on the school/college website or POS, or on international education payments."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Online skill-based gaming above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total gaming spend once it crosses the threshold. The ₹4,999 cap is per calendar month, not per transaction.",
+      "source": 1
+    },
+    {
+      "label": "Wallet loads above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "Loads to HDFC's own PayZapp wallet are exempt."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total wallet-load spend once it crosses the threshold. The ₹4,999 cap is per calendar month, not per transaction.",
+      "source": 1
+    },
+    {
+      "label": "Railway ticket purchases",
+      "match": {
+        "merchants": [
+          "irctc"
+        ],
+        "detail": "Railway ticket bookings; bus tickets are not covered by this fee."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": 400,
+    "max_txn_inr": 100000,
+    "cap_inr": 1000,
+    "cap_period": "statement_cycle",
+    "note": "GST on the surcharge is not refunded. The MITC states only the ₹400 minimum; the ₹1,00,000 upper limit is from the product page. Fuel transactions above ₹15,000 also attract the 1% fuel spend charge."
+  },
+  "milestones": [],
+  "welcome_benefits": [
+    {
+      "benefit": "12,500 Reward Points as a joining bonus",
+      "reward_units": 12500,
+      "value_inr": null,
+      "condition": "Credited after the joining fee is paid and the card is activated.",
+      "source": 0
+    },
+    {
+      "benefit": "Complimentary Club Marriott membership for the first year",
+      "reward_units": null,
+      "value_inr": null,
+      "condition": "First year only.",
+      "source": 0
+    }
+  ],
+  "renewal_benefits": [
+    {
+      "benefit": "Renewal bonus of 12,500 Reward Points each year",
+      "reward_units": 12500,
+      "value_inr": null,
+      "condition": "Credited after the renewal fee is paid. The page does not say whether it is given when the fee is waived on spend.",
+      "source": 0
+    }
+  ],
+  "lounge_access": [
+    {
+      "type": "domestic_airport",
+      "visits": null,
+      "unlimited": true,
+      "period": null,
+      "program": "Infinia card lounge programme (card swipe)",
+      "spend_condition_inr": null,
+      "spend_condition_period": null,
+      "guest_visits": 0,
+      "note": "Primary and add-on cardholders, each swiping their own card. A ₹2 validation transaction is taken per visit. Guests are always chargeable.",
+      "source": 4
+    },
+    {
+      "type": "international_airport",
+      "visits": null,
+      "unlimited": true,
+      "period": null,
+      "program": "Priority Pass",
+      "spend_condition_inr": null,
+      "spend_condition_period": null,
+      "guest_visits": 0,
+      "note": "Primary and add-on cardholders, each with their own Priority Pass. Guests are charged US$27 plus GST per visit.",
+      "source": 4
+    }
+  ],
+  "other_benefits": [
+    {
+      "type": "golf",
+      "description": "Unlimited complimentary golf games and lessons with a full green-fee waiver at partner courses in India and abroad, booked through the golf concierge (4 clear days ahead for domestic courses, 15 for international; ₹500 per person for late cancellation or no-show).",
+      "source": 5
+    },
+    {
+      "type": "membership",
+      "description": "Club Marriott (first year): up to 25% off food and beverage and up to 20% off room rates at participating Marriott hotels (best available rate in India, weekend rates elsewhere in Asia Pacific), 20% off at select spas in India, Tuesday and Monday member offers, and a complimentary spouse membership.",
+      "source": 6
+    },
+    {
+      "type": "travel",
+      "description": "ITC Hotels: book three nights and pay for two at participating properties.",
+      "source": 0
+    },
+    {
+      "type": "dining_program",
+      "description": "1+1 buffet at participating ITC Hotels, and a 10% instant discount on Swiggy Dineout.",
+      "source": 0
+    },
+    {
+      "type": "concierge",
+      "description": "24x7 global personal concierge for golf, travel itineraries, private dining, gifting, event planning and airport meet-and-greet.",
+      "source": 0
+    },
+    {
+      "type": "insurance",
+      "description": "Air accident death cover of ₹3 crore, emergency overseas hospitalisation up to ₹50 lakh and credit shield up to ₹9 lakh.",
+      "source": 0
+    },
+    {
+      "type": "emi",
+      "description": "SmartEMI conversion of large purchases after the transaction (points on converted spends are reversed).",
+      "source": 0
+    },
+    {
+      "type": "other",
+      "description": "Up to 50 days interest-free credit and zero liability for fraudulent use after a lost card is reported.",
+      "source": 0
+    }
+  ],
+  "eligibility": {
+    "min_income_salaried_monthly_inr": null,
+    "min_itr_self_employed_annual_inr": null,
+    "invite_only": true,
+    "note": "From 1 Apr 2026, keeping the card requires, per financial year (April–March), either ₹18 lakh of spend on the card (primary plus add-ons) or a ₹50 lakh relationship value (average monthly balances across savings, current, fixed and recurring deposits). Cardholders who miss both are offered a lower variant or have the card closed after at least 30 days' notice."
+  },
+  "sources": [
+    {
+      "url": "https://www.hdfc.bank.in/credit-cards/infinia-credit-card",
+      "title": "HDFC Bank Infinia Metal Credit Card product page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+      "title": "HDFC Bank Key Fact Statement cum Most Important Terms & Conditions for Credit Cards, version 4.20 (updated 26 Nov 2026)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/infinia-credit-card/rewards-points-program-terms-and-conditions.pdf",
+      "title": "Infinia Rewards Points Program terms and conditions",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://offers.smartbuy.hdfc.bank.in/offer_details/smartbuy/15282",
+      "title": "HDFC SmartBuy accelerated rewards offer terms (December 2026)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/infinia-credit-card/airport-lounge-access-program-30sep2025.pdf",
+      "title": "Infinia Airport Lounge Access Program terms",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/infinia-credit-card/Golf-T-and-C-for-INFINIA-05-08-25.pdf",
+      "title": "Infinia Golf Program details and terms",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/infinia-credit-card/Club_Marriott_Membership_T_C.pdf",
+      "title": "Infinia Club Marriott Membership details and terms",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/infinia-credit-card/Fuel_Transaction.pdf",
+      "title": "Infinia fuel surcharge waiver terms",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/credit-cards/infinia-credit-card/fees-and-charges",
+      "title": "HDFC Bank Infinia Credit Card fees and charges page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.cardexpert.in/hdfc-infinia-2026-spend-requirement/",
+      "title": "CardExpert: HDFC Infinia Credit Card Now Requires 18 Lakh Spend to Keep the Card - article and reader comments",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.cardexpert.in/hdfc-bank-infinia-credit-card-review/",
+      "title": "CardExpert: HDFC Bank Infinia Credit Card Review (Metal) - reader comments",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.desidime.com/discussions/hdfc-infinia-credit-card-devaluation",
+      "title": "DesiDime discussion: HDFC Infinia credit card devaluation",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.desidime.com/discussions/infinia-101-2025-updated",
+      "title": "DesiDime discussion: Infinia 101 (2025 updated)",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "Where issuer documents disagree, the MITC v4.20 (26 Nov 2026) is followed: the fees page still shows a ₹3,000 rent-fee cap and the reward terms still show a 1% DCC markup and a rent fee from the second transaction of the month. Only the Visa network is evidenced (lounge terms); other networks are unverified. SmartBuy also lists MyEMIShop at 5X for EMI transactions only, which is left out because EMI spends are otherwise excluded. Purchases paid via UPI are capped at 500 points a calendar month in the MITC, which is not relevant unless the card is UPI-linked. Minimum income criteria are not published (invite only).",
+  "community_notes": [
+    {
+      "type": "devaluation",
+      "note": "In early 2026 holders received emails saying the card would be kept only with Rs 18 lakh of spend in the April to March year or a Rs 50 lakh relationship value, with a lower card or closure otherwise. Reactions are split: some see spend criteria as a way to stop further cuts to rewards, while others call it coercive, say they will move their spending elsewhere, and point out the bar is far above the Rs 10 lakh fee-waiver spend.",
+      "source": 9,
+      "reported": "2026-04-06",
+      "issuer_confirmed": true
+    },
+    {
+      "type": "gotcha",
+      "note": "Some holders say they received a separate transition offer in March 2026: spend Rs 3 lakh on the card across March and April, or hold a Rs 30 lakh relationship value, to keep it for the coming year. Readers noticed the emails were uneven, with some holders spending around Rs 5 lakh a year receiving nothing. One long-standing customer with several HDFC cards was told by a relationship manager that the target had to be met on Infinia alone.",
+      "source": 10,
+      "reported": "2026-03-03",
+      "issuer_confirmed": null
+    },
+    {
+      "type": "gotcha",
+      "note": "What counts towards the Rs 18 lakh is not settled among holders. The blog author and most commenters understand that no spend category is left out, but one reader was told by phone banking and a relationship manager that EMI spends, fees, forex markup and fuel surcharge do not count. Others say the spend figure in the bank's email was lower than their own tally, and one was told by customer service that no requirement applied to their account.",
+      "source": 9,
+      "reported": "2026-04-19",
+      "issuer_confirmed": null
+    },
+    {
+      "type": "tip",
+      "note": "Readers facing a possible downgrade advise redeeming points before the card is changed or closed. Their reasoning is that a replacement card is not guaranteed, and that points and any credit balance could be lost or converted at a lower value if the bank withdraws the card.",
+      "source": 10,
+      "reported": "2026-03-31",
+      "issuer_confirmed": null
+    },
+    {
+      "type": "devaluation",
+      "note": "In mid-January 2026 holders circulated a notice that the SmartBuy bonus on brand vouchers would drop from 5X to 3X from 16 January, cutting the return from roughly 16.6% to 10%, and urged each other to finish large voucher purchases first. A commenter soon pointed out that the change no longer applied, and the 5X rate on vouchers stayed in place.",
+      "source": 11,
+      "reported": null,
+      "issuer_confirmed": null
+    },
+    {
+      "type": "gotcha",
+      "note": "The Priority Pass issued with the card is no longer meant for lounges inside India. Holders date the change to 7 March 2025 and say domestic lounges should be entered with the card itself, keeping the Priority Pass for airports abroad. One reader in late 2025 said they had still used it in India and had not been billed so far.",
+      "source": 10,
+      "reported": "2025-12-05",
+      "issuer_confirmed": true
+    },
+    {
+      "type": "gotcha",
+      "note": "Readers planning large redemptions or purchases keep running into the limits. Points cover only 70% of a SmartBuy booking, the one-to-one Apple and Tanishq options carry quarterly limits and were not visible to one reader in January 2026, and on a big Apple purchase the 5X bonus stops at the 15,000 points a calendar month ceiling. One reader noted the 30% paid by card on a redemption booking did earn the bonus rate.",
+      "source": 10,
+      "reported": "2026-01-20",
+      "issuer_confirmed": true
+    },
+    {
+      "type": "gotcha",
+      "note": "A holder-written guide to the card points out how little spend it takes to exhaust the SmartBuy bonus: about Rs 50,000 a month at the 10X merchants or about Rs 1.1 lakh at the 5X ones, after which spend earns only the base rate of about 3.3%. The guide predates the smaller monthly limit on voucher bonus points, so for vouchers the ceiling now arrives much sooner. One commenter whose spending was mostly utility bills found the card earned far less than a milestone-based card over six months.",
+      "source": 12,
+      "reported": null,
+      "issuer_confirmed": true
+    }
+  ]
+}

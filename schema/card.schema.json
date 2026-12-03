@@ -1,0 +1,1170 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "$id": "card.schema.json",
+  "title": "Indian credit card",
+  "description": "One credit card issued in India. null always means 'not verified from a source', never 'zero' or 'none'.",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "id",
+    "issuer",
+    "name",
+    "status",
+    "networks",
+    "fees",
+    "reward_currency",
+    "earn_rules",
+    "exclusions",
+    "sources",
+    "last_verified"
+  ],
+  "properties": {
+    "$schema": {
+      "type": "string"
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Globally unique, must equal the file name without .json"
+    },
+    "issuer": {
+      "type": "string",
+      "description": "Issuer id from data/vocab/issuers.json; must equal the parent folder name"
+    },
+    "name": {
+      "type": "string",
+      "minLength": 3
+    },
+    "status": {
+      "enum": [
+        "active",
+        "phasing_out",
+        "closed_to_new",
+        "discontinued"
+      ],
+      "description": "phasing_out: still held, but the issuer is migrating holders to a successor card"
+    },
+    "networks": {
+      "type": "array",
+      "items": {
+        "enum": [
+          "visa",
+          "mastercard",
+          "rupay",
+          "amex",
+          "diners"
+        ]
+      },
+      "uniqueItems": true
+    },
+    "tier": {
+      "enum": [
+        "entry",
+        "mid",
+        "premium",
+        "super_premium",
+        null
+      ]
+    },
+    "cobrand_partner": {
+      "type": [
+        "string",
+        "null"
+      ],
+      "description": "Merchant id of the co-brand partner, if any"
+    },
+    "upi_enabled": {
+      "type": [
+        "boolean",
+        "null"
+      ],
+      "description": "Can be linked to UPI (RuPay variants)"
+    },
+    "summary": {
+      "type": "string",
+      "maxLength": 300,
+      "description": "One or two plain sentences in your own words"
+    },
+    "fees": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "joining",
+        "annual"
+      ],
+      "properties": {
+        "joining": {
+          "$ref": "#/$defs/fee"
+        },
+        "annual": {
+          "$ref": "#/$defs/fee"
+        },
+        "annual_waiver": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "required": [
+            "spend_inr"
+          ],
+          "properties": {
+            "spend_inr": {
+              "type": "number",
+              "minimum": 0
+            },
+            "period": {
+              "enum": [
+                "card_year",
+                "calendar_year"
+              ]
+            },
+            "note": {
+              "type": "string"
+            }
+          }
+        },
+        "forex_markup_pct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "interest_monthly_pct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "interest_annual_pct": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "cash_advance": {
+          "type": [
+            "object",
+            "null"
+          ],
+          "additionalProperties": false,
+          "properties": {
+            "pct": {
+              "type": [
+                "number",
+                "null"
+              ]
+            },
+            "min_inr": {
+              "type": [
+                "number",
+                "null"
+              ]
+            }
+          }
+        },
+        "late_payment": {
+          "type": [
+            "array",
+            "null"
+          ],
+          "description": "Slabs by total amount due",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "fee_inr"
+            ],
+            "properties": {
+              "due_from_inr": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "due_to_inr": {
+                "type": [
+                  "number",
+                  "null"
+                ]
+              },
+              "fee_inr": {
+                "type": "number"
+              }
+            }
+          }
+        },
+        "reward_redemption_fee_inr": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "note": {
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/source_ref"
+        }
+      }
+    },
+    "reward_currency": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "type",
+        "default_value_inr"
+      ],
+      "properties": {
+        "type": {
+          "enum": [
+            "cashback",
+            "points",
+            "miles",
+            "none"
+          ]
+        },
+        "name": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "description": "e.g. 'Reward Points', 'EDGE Miles', 'NeuCoins'"
+        },
+        "default_value_inr": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "Rupee value of one unit used by the calculator. 1 for cashback. For points, the value of a commonly available redemption route; state which in default_value_basis."
+        },
+        "default_value_basis": {
+          "type": "string"
+        },
+        "redemption_options": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "route",
+              "value_inr"
+            ],
+            "properties": {
+              "route": {
+                "type": "string",
+                "description": "e.g. 'Statement credit', 'Flights via SmartBuy', 'Airline transfer 1:1'"
+              },
+              "value_inr": {
+                "type": [
+                  "number",
+                  "null"
+                ],
+                "description": "Rupee value of one unit by this route"
+              },
+              "note": {
+                "type": "string"
+              },
+              "value_is_max": {
+                "type": "boolean",
+                "description": "true if value_inr is an 'up to' figure"
+              }
+            }
+          }
+        },
+        "expiry_months": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "description": "null if unverified; use never_expires for no expiry"
+        },
+        "never_expires": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "earn_rules": {
+      "type": "array",
+      "description": "How spend earns rewards. Exactly one rule should have match.all_spend=true with no modes/via: the base rate.",
+      "items": {
+        "$ref": "#/$defs/earn_rule"
+      }
+    },
+    "exclusions": {
+      "type": "array",
+      "description": "Spend that earns no rewards.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "match"
+        ],
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "match": {
+            "$ref": "#/$defs/match"
+          },
+          "counts_towards_fee_waiver": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "counts_towards_milestones": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "note": {
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/$defs/source_ref"
+          },
+          "effective_from": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "effective_to": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          }
+        }
+      }
+    },
+    "spend_charges": {
+      "type": "array",
+      "description": "Extra fees the issuer levies on particular kinds of spend (rent, wallet loads, utilities above a threshold, fuel, education via apps...).",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "label",
+          "match"
+        ],
+        "properties": {
+          "label": {
+            "type": "string"
+          },
+          "match": {
+            "$ref": "#/$defs/match"
+          },
+          "fee_pct": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "fee_fixed_inr": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "max_fee_inr": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Cap on the fee per transaction"
+          },
+          "threshold_inr": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Fee applies only above this amount"
+          },
+          "threshold_basis": {
+            "enum": [
+              "per_transaction",
+              "per_statement_cycle",
+              "per_month",
+              null
+            ]
+          },
+          "fee_on": {
+            "enum": [
+              "full_amount",
+              "amount_above_threshold",
+              null
+            ]
+          },
+          "gst_extra": {
+            "type": [
+              "boolean",
+              "null"
+            ]
+          },
+          "note": {
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/$defs/source_ref"
+          },
+          "effective_from": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "effective_to": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date"
+          },
+          "max_fee_basis": {
+            "enum": [
+              "per_transaction",
+              "per_month",
+              "per_statement_cycle",
+              null
+            ],
+            "description": "What max_fee_inr caps. Default per_transaction."
+          },
+          "threshold_inclusive": {
+            "type": "boolean",
+            "description": "true when the fee applies at 'threshold or more' rather than strictly above it"
+          }
+        }
+      }
+    },
+    "fuel_surcharge_waiver": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "pct": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "min_txn_inr": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "max_txn_inr": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "cap_inr": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "cap_period": {
+          "$ref": "#/$defs/period"
+        },
+        "note": {
+          "type": "string"
+        },
+        "source": {
+          "$ref": "#/$defs/source_ref"
+        }
+      }
+    },
+    "milestones": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "spend_inr",
+          "period",
+          "benefit"
+        ],
+        "properties": {
+          "spend_inr": {
+            "type": "number",
+            "minimum": 0
+          },
+          "period": {
+            "$ref": "#/$defs/period"
+          },
+          "benefit": {
+            "type": "string"
+          },
+          "reward_units": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Bonus points/miles, if the benefit is in the card's reward currency"
+          },
+          "value_inr": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Face value in rupees if the benefit is a voucher/cashback"
+          },
+          "source": {
+            "$ref": "#/$defs/source_ref"
+          }
+        }
+      }
+    },
+    "welcome_benefits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "benefit"
+        ],
+        "properties": {
+          "benefit": {
+            "type": "string"
+          },
+          "reward_units": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "value_inr": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "condition": {
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/$defs/source_ref"
+          }
+        }
+      }
+    },
+    "lounge_access": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "domestic_airport",
+              "international_airport",
+              "railway"
+            ]
+          },
+          "visits": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Complimentary visits per period; null if unverified"
+          },
+          "unlimited": {
+            "type": "boolean"
+          },
+          "period": {
+            "$ref": "#/$defs/period"
+          },
+          "program": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "description": "e.g. 'Priority Pass', 'DreamFolks'"
+          },
+          "spend_condition_inr": {
+            "type": [
+              "number",
+              "null"
+            ],
+            "description": "Spend needed to unlock"
+          },
+          "spend_condition_period": {
+            "$ref": "#/$defs/period"
+          },
+          "guest_visits": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "note": {
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/$defs/source_ref"
+          }
+        }
+      }
+    },
+    "other_benefits": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "description"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "insurance",
+              "golf",
+              "dining_program",
+              "movies",
+              "membership",
+              "concierge",
+              "travel",
+              "emi",
+              "other"
+            ]
+          },
+          "description": {
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/$defs/source_ref"
+          }
+        }
+      }
+    },
+    "eligibility": {
+      "type": [
+        "object",
+        "null"
+      ],
+      "additionalProperties": false,
+      "properties": {
+        "min_income_salaried_monthly_inr": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "min_itr_self_employed_annual_inr": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "invite_only": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "sources": {
+      "type": "array",
+      "minItems": 1,
+      "description": "Pages the figures were read from. Issuer pages and T&C/MITC documents first.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "url",
+          "title"
+        ],
+        "properties": {
+          "url": {
+            "type": "string",
+            "pattern": "^https?://"
+          },
+          "title": {
+            "type": "string"
+          },
+          "kind": {
+            "enum": [
+              "issuer_page",
+              "issuer_tnc",
+              "issuer_mitc",
+              "partner_page",
+              "third_party",
+              "community"
+            ]
+          },
+          "accessed": {
+            "type": "string",
+            "format": "date"
+          }
+        }
+      }
+    },
+    "last_verified": {
+      "type": "string",
+      "format": "date"
+    },
+    "notes": {
+      "type": "string"
+    },
+    "renewal_benefits": {
+      "type": "array",
+      "description": "Benefits given each year on renewal / fee payment.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "benefit"
+        ],
+        "properties": {
+          "benefit": {
+            "type": "string"
+          },
+          "reward_units": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "value_inr": {
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "condition": {
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/$defs/source_ref"
+          }
+        }
+      }
+    },
+    "successor_cards": {
+      "type": "array",
+      "items": {
+        "type": "string"
+      },
+      "description": "Names (or ids, when in this dataset) of cards replacing this one"
+    },
+    "overall_earn_caps": {
+      "type": "array",
+      "description": "Ceilings on total rewards across all rules.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "amount",
+          "unit",
+          "period"
+        ],
+        "properties": {
+          "amount": {
+            "type": "number",
+            "minimum": 0
+          },
+          "unit": {
+            "enum": [
+              "inr",
+              "reward_units"
+            ]
+          },
+          "period": {
+            "$ref": "#/$defs/period"
+          },
+          "note": {
+            "type": "string"
+          },
+          "source": {
+            "$ref": "#/$defs/source_ref"
+          }
+        }
+      }
+    },
+    "community_notes": {
+      "type": "array",
+      "description": "What cardholders report in practice (Reddit, TechnoFino, DesiDime and similar forums): fine print that bites, undocumented limits, how terms are applied, benefits the issuer page doesn't spell out. Never used by the calculator. Paraphrase; do not quote posts or name users.",
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "type",
+          "note",
+          "source"
+        ],
+        "properties": {
+          "type": {
+            "enum": [
+              "gotcha",
+              "tip",
+              "hidden_benefit",
+              "devaluation",
+              "service_issue"
+            ],
+            "description": "gotcha: a term that catches people out; tip: a way to get more from the card; hidden_benefit: a benefit not prominent in issuer material; devaluation: a reported or upcoming cut; service_issue: recurring problems with crediting, support or approvals"
+          },
+          "note": {
+            "type": "string",
+            "maxLength": 500
+          },
+          "source": {
+            "$ref": "#/$defs/source_ref"
+          },
+          "reported": {
+            "type": [
+              "string",
+              "null"
+            ],
+            "format": "date",
+            "description": "Date of the post or thread"
+          },
+          "issuer_confirmed": {
+            "type": [
+              "boolean",
+              "null"
+            ],
+            "description": "true if an issuer document you read confirms it, false if it contradicts it, null if the issuer is silent"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "source_ref": {
+      "type": "integer",
+      "minimum": 0,
+      "description": "Index into sources[]"
+    },
+    "period": {
+      "enum": [
+        "transaction",
+        "day",
+        "month",
+        "statement_cycle",
+        "quarter",
+        "half_year",
+        "card_year",
+        "calendar_year",
+        "one_time",
+        null
+      ]
+    },
+    "fee": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "amount_inr"
+      ],
+      "properties": {
+        "amount_inr": {
+          "type": [
+            "number",
+            "null"
+          ],
+          "minimum": 0
+        },
+        "gst_extra": {
+          "type": [
+            "boolean",
+            "null"
+          ]
+        },
+        "note": {
+          "type": "string"
+        }
+      }
+    },
+    "match": {
+      "type": "object",
+      "description": "What spend this applies to. A spend matches if all_spend is true, OR its merchant is listed, OR its category is listed; AND (if modes is given) its mode is listed. A rule with all_spend and modes overrides the base rule for those modes.",
+      "additionalProperties": false,
+      "properties": {
+        "all_spend": {
+          "type": "boolean"
+        },
+        "categories": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "merchants": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          },
+          "uniqueItems": true
+        },
+        "modes": {
+          "type": "array",
+          "description": "Restrict to these ways of paying. Omit for any.",
+          "items": {
+            "enum": [
+              "online",
+              "offline",
+              "upi",
+              "international"
+            ]
+          },
+          "uniqueItems": true
+        },
+        "via": {
+          "type": "object",
+          "description": "Only applies when the purchase is routed through a portal/app rather than made directly.",
+          "additionalProperties": false,
+          "required": [
+            "type",
+            "name"
+          ],
+          "properties": {
+            "type": {
+              "enum": [
+                "issuer_portal",
+                "voucher_portal",
+                "partner_app"
+              ]
+            },
+            "name": {
+              "type": "string"
+            }
+          }
+        },
+        "detail": {
+          "type": "string",
+          "description": "Anything the ids can't express, e.g. specific MCCs"
+        }
+      },
+      "anyOf": [
+        {
+          "required": [
+            "all_spend"
+          ]
+        },
+        {
+          "required": [
+            "categories"
+          ]
+        },
+        {
+          "required": [
+            "merchants"
+          ]
+        }
+      ]
+    },
+    "earn_rule": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "id",
+        "label",
+        "match",
+        "rate"
+      ],
+      "properties": {
+        "id": {
+          "type": "string",
+          "pattern": "^[a-z0-9_]+$"
+        },
+        "label": {
+          "type": "string"
+        },
+        "match": {
+          "$ref": "#/$defs/match"
+        },
+        "rate": {
+          "oneOf": [
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "type",
+                "pct"
+              ],
+              "properties": {
+                "type": {
+                  "const": "percent"
+                },
+                "pct": {
+                  "type": "number",
+                  "minimum": 0,
+                  "description": "Rupees back as a percentage of spend. Always valued in rupees, even on a points card."
+                }
+              }
+            },
+            {
+              "type": "object",
+              "additionalProperties": false,
+              "required": [
+                "type",
+                "units",
+                "per_inr"
+              ],
+              "properties": {
+                "type": {
+                  "const": "per_spend"
+                },
+                "units": {
+                  "type": "number",
+                  "minimum": 0
+                },
+                "per_inr": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                },
+                "whole_blocks_only": {
+                  "type": [
+                    "boolean",
+                    "null"
+                  ],
+                  "description": "true if rewards accrue only on complete multiples of per_inr"
+                }
+              }
+            }
+          ]
+        },
+        "includes_base": {
+          "type": [
+            "boolean",
+            "null"
+          ],
+          "description": "true (default) if the rate is the total earn; false if it is a bonus on top of the base rule"
+        },
+        "caps": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "amount",
+              "unit",
+              "period"
+            ],
+            "properties": {
+              "amount": {
+                "type": "number",
+                "minimum": 0
+              },
+              "unit": {
+                "enum": [
+                  "inr",
+                  "reward_units",
+                  "spend_inr"
+                ],
+                "description": "inr = rupees of cashback; reward_units = points/miles; spend_inr = spend eligible for this rate"
+              },
+              "period": {
+                "$ref": "#/$defs/period"
+              },
+              "shared_with": {
+                "type": "array",
+                "items": {
+                  "type": "string"
+                },
+                "description": "Other rule ids sharing this cap"
+              },
+              "beyond_cap": {
+                "enum": [
+                  "base_rate",
+                  "no_reward",
+                  null
+                ]
+              },
+              "note": {
+                "type": "string"
+              }
+            }
+          },
+          "description": "When includes_base is false, caps limit only the bonus; the base earn continues on the full amount."
+        },
+        "min_transaction_inr": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "max_transaction_inr": {
+          "type": [
+            "number",
+            "null"
+          ]
+        },
+        "conditions": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "effective_from": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "effective_to": {
+          "type": [
+            "string",
+            "null"
+          ],
+          "format": "date"
+        },
+        "source": {
+          "$ref": "#/$defs/source_ref"
+        },
+        "renewed_periodically": {
+          "type": "boolean",
+          "description": "true for an offer the issuer publishes in rolling windows; effective_to is the current window's end and the rule is kept after it, with a prompt to check it was extended."
+        },
+        "below_minimum": {
+          "enum": [
+            "base_rate",
+            "no_reward",
+            null
+          ],
+          "description": "What a transaction under min_transaction_inr earns. Default: falls through to the next matching rule."
+        },
+        "stacks_on": {
+          "enum": [
+            "base",
+            "direct"
+          ],
+          "description": "For a bonus rule (includes_base false) reached through a portal: what the bonus sits on. base (default): the card's base rate. direct: whatever the same purchase earns when made directly, e.g. an app bonus on top of an accelerated category rate."
+        },
+        "cap_unmodelled": {
+          "type": "boolean",
+          "description": "true when the rule has a cap or limit that cannot be written as a fixed amount (a multiple of other rewards, a spend slab, the credit limit). Describe it in conditions; the site flags the figure as uncapped."
+        }
+      }
+    }
+  }
+}

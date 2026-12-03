@@ -1,0 +1,917 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "hdfc-diners-club-privilege",
+  "issuer": "hdfc",
+  "name": "HDFC Bank Diners Club Privilege Credit Card",
+  "status": "active",
+  "networks": [
+    "diners"
+  ],
+  "tier": "mid",
+  "cobrand_partner": null,
+  "upi_enabled": null,
+  "summary": "Diners Club card earning 4 points per ₹200 (worth ₹0.50 each on SmartBuy travel), 5X on Swiggy and Zomato food orders, weekend buy-one-get-one on BookMyShow, a ₹1,500 voucher on ₹1.5 lakh of quarterly spend and spend-linked lounge vouchers.",
+  "fees": {
+    "joining": {
+      "amount_inr": 1000,
+      "gst_extra": true
+    },
+    "annual": {
+      "amount_inr": 1000,
+      "gst_extra": true
+    },
+    "annual_waiver": {
+      "spend_inr": 300000,
+      "period": "card_year",
+      "note": "Spend in the year before the renewal date. The MITC says cash-on-call, balance transfer and cash withdrawal do not count; it does not say whether fuel, rent, wallet or other non-earning spends count."
+    },
+    "forex_markup_pct": 3.5,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 45,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 500
+    },
+    "late_payment": [
+      {
+        "due_from_inr": 0,
+        "due_to_inr": 100,
+        "fee_inr": 0
+      },
+      {
+        "due_from_inr": 101,
+        "due_to_inr": 500,
+        "fee_inr": 100
+      },
+      {
+        "due_from_inr": 501,
+        "due_to_inr": 1000,
+        "fee_inr": 500
+      },
+      {
+        "due_from_inr": 1001,
+        "due_to_inr": 5000,
+        "fee_inr": 600
+      },
+      {
+        "due_from_inr": 5001,
+        "due_to_inr": 10000,
+        "fee_inr": 750
+      },
+      {
+        "due_from_inr": 10001,
+        "due_to_inr": 25000,
+        "fee_inr": 900
+      },
+      {
+        "due_from_inr": 25001,
+        "due_to_inr": 50000,
+        "fee_inr": 1100
+      },
+      {
+        "due_from_inr": 50001,
+        "due_to_inr": null,
+        "fee_inr": 1300
+      }
+    ],
+    "reward_redemption_fee_inr": 99,
+    "note": "The ₹99 + GST redemption fee is charged per catalogue redemption request; statement-credit requests cost ₹50 + GST instead, and the MITC does not say whether SmartBuy flight and hotel redemptions are charged. Forex markup of 3.5% is before GST (stated on the product page; the MITC table cell is merged across several cards). From 15 May 2026 a 1.75% markup applies to transactions billed in rupees abroad or by overseas-registered merchants in India, which the schema cannot match on. Over-limit fee is 2.5% of the over-limit amount (minimum ₹550), payment return 2% (minimum ₹450, capped at ₹4,999), card reissue ₹199 from 15 May 2026, add-on cards free.",
+    "source": 1
+  },
+  "reward_currency": {
+    "type": "points",
+    "name": "Reward Points",
+    "default_value_inr": 0.5,
+    "default_value_basis": "Flight and hotel bookings on the SmartBuy portal (1 point = ₹0.50, points can cover at most 70% of the booking)",
+    "redemption_options": [
+      {
+        "route": "Flights and hotels via SmartBuy",
+        "value_inr": 0.5,
+        "note": "Points can pay for up to 70% of the booking; limit of 50,000 points per calendar month (MITC)."
+      },
+      {
+        "route": "Exclusive Diners Club Privilege redemption catalogue",
+        "value_inr": 0.35,
+        "value_is_max": true
+      },
+      {
+        "route": "Statement credit (cashback)",
+        "value_inr": 0.2,
+        "value_is_max": true,
+        "note": "Limit of 50,000 points per calendar month; minimum redemption of ₹500 (MITC)."
+      }
+    ],
+    "expiry_months": 24,
+    "never_expires": false,
+    "note": "All points lapse if the card is unused for more than 365 days. On a closed card, points can be redeemed for 30 days and only for products/vouchers. The product page does not mention airmiles conversion for this card."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "All eligible retail spend: 4 points per ₹200",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 4,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 50000,
+          "unit": "reward_units",
+          "period": "statement_cycle",
+          "beyond_cap": "no_reward",
+          "note": "Fair-usage ceiling on all points earned on the card in a statement cycle (MITC)."
+        }
+      ],
+      "min_transaction_inr": 200,
+      "conditions": [
+        "Rate changed from 4 points per ₹150 to 4 points per ₹200 on 15 May 2026; the older terms PDF still linked from the product page mentions ₹150.",
+        "Points accrue only on complete ₹200 blocks of each transaction (MITC).",
+        "Points are reversed if the purchase is later converted to SmartEMI or was made with an HDFC instant discount/cashback offer."
+      ],
+      "effective_from": "2026-05-15",
+      "source": 3
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance premiums: base rate, capped at 2,000 points a month",
+      "match": {
+        "categories": [
+          "insurance"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 4,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "From 1 Jul 2025."
+        }
+      ],
+      "min_transaction_inr": 200,
+      "source": 1,
+      "effective_from": "2025-07-01"
+    },
+    {
+      "id": "grocery",
+      "label": "Groceries: base rate, capped at 2,000 points a month",
+      "match": {
+        "categories": [
+          "groceries"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 4,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month."
+        }
+      ],
+      "min_transaction_inr": 200,
+      "source": 1
+    },
+    {
+      "id": "utilities",
+      "label": "Utility bills: base rate, capped at 2,000 points a month",
+      "match": {
+        "categories": [
+          "utilities"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 4,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month."
+        }
+      ],
+      "min_transaction_inr": 200,
+      "source": 1
+    },
+    {
+      "id": "telecom",
+      "label": "Telecom: base rate, capped at 2,000 points a month",
+      "match": {
+        "categories": [
+          "telecom"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 4,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "caps": [
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "Calendar month; separate from the utilities cap."
+        }
+      ],
+      "min_transaction_inr": 200,
+      "source": 1
+    },
+    {
+      "id": "food_delivery_5x",
+      "label": "5X on Swiggy and Zomato online food orders (16 bonus points per ₹200 on top of base)",
+      "match": {
+        "merchants": [
+          "swiggy",
+          "zomato"
+        ],
+        "modes": [
+          "online"
+        ],
+        "detail": "Online food orders on the Swiggy and Zomato apps, identified by merchant name (Swiggy, Zomato or Eternal) with MCC 5812 or 5814, or by merchant and terminal IDs shared by the two companies."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 16,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "includes_base": false,
+      "caps": [
+        {
+          "amount": 2500,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "base_rate",
+          "note": "Calendar month, pooled across Swiggy and Zomato; limits the bonus only. Reached at ₹31,250 of spend."
+        }
+      ],
+      "min_transaction_inr": 200,
+      "conditions": [
+        "Pay the merchant directly with the card; wallet payments do not qualify even if the wallet was loaded with this card.",
+        "Bonus points are credited in the first week of the following calendar month.",
+        "Refunds are netted in the month the reversal posts, so the bonus clawed back can differ from the bonus originally earned.",
+        "Cannot be combined with other promotions."
+      ],
+      "source": 2
+    },
+    {
+      "id": "smartbuy_hotels",
+      "label": "Hotels via SmartBuy: 10X (36 bonus points per ₹200 on top of base)",
+      "match": {
+        "categories": [
+          "hotels"
+        ],
+        "via": {
+          "type": "issuer_portal",
+          "name": "HDFC SmartBuy"
+        },
+        "detail": "Hotel bookings started from SmartBuy's hotel comparison section (Cleartrip, Yatra, MakeMyTrip)."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 36,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "includes_base": false,
+      "caps": [
+        {
+          "amount": 4000,
+          "unit": "reward_units",
+          "period": "month",
+          "shared_with": [
+            "smartbuy_flights",
+            "smartbuy_vouchers"
+          ],
+          "beyond_cap": "base_rate",
+          "note": "Calendar month; counts bonus points only, pooled across SmartBuy categories. Third-party figure (source 10), which groups Diners Privilege with Regalia and Regalia Gold."
+        },
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "day",
+          "shared_with": [
+            "smartbuy_flights",
+            "smartbuy_vouchers"
+          ],
+          "beyond_cap": "base_rate",
+          "note": "Third-party figure (source 10)."
+        }
+      ],
+      "conditions": [
+        "The issuer's SmartBuy terms page that carries the caps (offers.smartbuy.hdfc.bank.in) refused automated access on 3 Dec 2026. The multiplier is from an HDFC offer page that names the 'Regalia/Diners Privilege' tier; the caps are from a third-party guide (source 10) and should be treated as indicative.",
+        "Bonus points are derived as (multiplier − 1) × the card's base points; the issuer states only the multiplier and the 1X + bonus split.",
+        "The HDFC offer page shows validity from 2 Nov 2026 to 30 Jun 2027; the bank has been renewing these offers."
+      ],
+      "effective_from": "2026-11-02",
+      "effective_to": "2027-06-30",
+      "renewed_periodically": true,
+      "source": 7
+    },
+    {
+      "id": "smartbuy_flights",
+      "label": "Flights via SmartBuy: 5X (16 bonus points per ₹200 on top of base)",
+      "match": {
+        "categories": [
+          "flights"
+        ],
+        "via": {
+          "type": "issuer_portal",
+          "name": "HDFC SmartBuy"
+        },
+        "detail": "Flight bookings started from SmartBuy's flight comparison section (Goibibo, Cleartrip, Yatra, EaseMyTrip)."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 16,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "includes_base": false,
+      "caps": [
+        {
+          "amount": 4000,
+          "unit": "reward_units",
+          "period": "month",
+          "shared_with": [
+            "smartbuy_hotels",
+            "smartbuy_vouchers"
+          ],
+          "beyond_cap": "base_rate",
+          "note": "Calendar month; counts bonus points only, pooled across SmartBuy categories. Third-party figure (source 10), which groups Diners Privilege with Regalia and Regalia Gold."
+        },
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "day",
+          "shared_with": [
+            "smartbuy_hotels",
+            "smartbuy_vouchers"
+          ],
+          "beyond_cap": "base_rate",
+          "note": "Third-party figure (source 10)."
+        }
+      ],
+      "conditions": [
+        "The issuer's SmartBuy terms page that carries the caps (offers.smartbuy.hdfc.bank.in) refused automated access on 3 Dec 2026. The multiplier is from an HDFC offer page that names the 'Regalia/Diners Privilege' tier; the caps are from a third-party guide (source 10) and should be treated as indicative.",
+        "Bonus points are derived as (multiplier − 1) × the card's base points; the issuer states only the multiplier and the 1X + bonus split.",
+        "The HDFC offer page shows validity from 2 Nov 2026 to 30 Jun 2027; the bank has been renewing these offers."
+      ],
+      "effective_from": "2026-11-02",
+      "effective_to": "2027-06-30",
+      "renewed_periodically": true,
+      "source": 8
+    },
+    {
+      "id": "smartbuy_vouchers",
+      "label": "Brand vouchers (Gyftr) via SmartBuy: 5X (16 bonus points per ₹200 on top of base)",
+      "match": {
+        "categories": [
+          "brand_vouchers"
+        ],
+        "merchants": [
+          "gyftr"
+        ],
+        "via": {
+          "type": "voucher_portal",
+          "name": "SmartBuy Instant Vouchers (Gyftr)"
+        },
+        "detail": "E-vouchers bought in the Instant Vouchers section of SmartBuy."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 16,
+        "per_inr": 200,
+        "whole_blocks_only": true
+      },
+      "includes_base": false,
+      "caps": [
+        {
+          "amount": 3000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "base_rate",
+          "note": "Brand-voucher sub-cap per calendar month, reported in force from 1 Jul 2026; it sits inside the pooled SmartBuy cap. Third-party figure (source 10)."
+        },
+        {
+          "amount": 4000,
+          "unit": "reward_units",
+          "period": "month",
+          "shared_with": [
+            "smartbuy_hotels",
+            "smartbuy_flights"
+          ],
+          "beyond_cap": "base_rate",
+          "note": "Calendar month; counts bonus points only, pooled across SmartBuy categories. Third-party figure (source 10), which groups Diners Privilege with Regalia and Regalia Gold."
+        },
+        {
+          "amount": 2000,
+          "unit": "reward_units",
+          "period": "day",
+          "shared_with": [
+            "smartbuy_hotels",
+            "smartbuy_flights"
+          ],
+          "beyond_cap": "base_rate",
+          "note": "Third-party figure (source 10)."
+        }
+      ],
+      "conditions": [
+        "The issuer's SmartBuy terms page that carries the caps (offers.smartbuy.hdfc.bank.in) refused automated access on 3 Dec 2026. The multiplier is from an HDFC offer page that names the 'Regalia/Diners Privilege' tier; the caps are from a third-party guide (source 10) and should be treated as indicative.",
+        "Bonus points are derived as (multiplier − 1) × the card's base points; the issuer states only the multiplier and the 1X + bonus split.",
+        "The HDFC offer page shows validity from 2 Nov 2026 to 30 Jun 2027; the bank has been renewing these offers.",
+        "Five HDFC offer pages for different voucher brands (Cleartrip, Only, EaseMyTrip, Reliance Smart, Ixigo) all show 5X for this tier; some of those page addresses still say 4x."
+      ],
+      "effective_from": "2026-11-02",
+      "effective_to": "2027-06-30",
+      "renewed_periodically": true,
+      "source": 9
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Fuel",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Wallet loads",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "The lounge voucher terms leave wallet loads out of the qualifying spend; the welcome and quarterly milestone terms refer only to net spends.",
+      "source": 1
+    },
+    {
+      "label": "EasyEMI purchases and spends converted to SmartEMI",
+      "match": {
+        "categories": [
+          "emi"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "EasyEMI earns nothing and points on a purchase later converted to SmartEMI are reversed. The lounge voucher terms leave EMI principal and interest out of the qualifying spend; the welcome and quarterly milestone terms refer only to net spends.",
+      "source": 1
+    },
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "From 1 Jan 2023.",
+      "source": 1
+    },
+    {
+      "label": "Government and tax payments",
+      "match": {
+        "categories": [
+          "government"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "From 1 Jan 2023.",
+      "source": 1
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps (CRED, Cheq, MobiKwik and similar)"
+        },
+        "detail": "Education fees paid directly on the school/college website or at their POS still earn points."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "From 1 Sep 2024; points earned through such apps are reversed.",
+      "source": 1
+    },
+    {
+      "label": "Online skill-based gaming",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "From 1 Jul 2025.",
+      "source": 1
+    },
+    {
+      "label": "Cash withdrawals",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ]
+      },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": null,
+      "note": "Inferred from the reward terms applying to retail spends; the older (2023) card terms list cash advances as non-earning, and the MITC states that cash withdrawals do not count towards the fee waiver.",
+      "source": 11
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_transaction",
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Fuel transactions above ₹15,000",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_transaction",
+      "threshold_inr": 15000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Utility payments above ₹50,000 in a calendar month",
+      "match": {
+        "categories": [
+          "utilities"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 50000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total utility spend once it crosses the threshold; the ₹4,999 cap is per calendar month.",
+      "source": 1
+    },
+    {
+      "label": "Education fees paid through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps (CRED, NoBroker, Cheq and similar)"
+        },
+        "detail": "No fee on payments made directly on the school/college website or POS, or on international education payments."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_transaction",
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Online skill-based gaming above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total gaming spend once it crosses the threshold; the ₹4,999 cap is per calendar month.",
+      "source": 1
+    },
+    {
+      "label": "Wallet loads above ₹10,000 in a calendar month",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "Loads to HDFC's own PayZapp wallet are exempt."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 4999,
+      "max_fee_basis": "per_month",
+      "threshold_inr": 10000,
+      "threshold_basis": "per_month",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the month's total wallet-load spend once it crosses the threshold; the ₹4,999 cap is per calendar month.",
+      "source": 1
+    },
+    {
+      "label": "Railway ticket purchases",
+      "match": {
+        "merchants": [
+          "irctc"
+        ],
+        "detail": "Railway ticket bookings."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 0,
+    "min_txn_inr": null,
+    "max_txn_inr": null,
+    "cap_inr": null,
+    "cap_period": null,
+    "note": "The MITC fee table marks the fuel surcharge waiver as not applicable for Diners Privilege.",
+    "source": 1
+  },
+  "milestones": [
+    {
+      "spend_inr": 150000,
+      "period": "quarter",
+      "benefit": "One ₹1,500 voucher from Marriott, Domino's, Decathlon, Barbeque Nation, O2 Spa or Lakme Salon for ₹1.5 lakh of net spend in a calendar quarter; to be downloaded from SmartBuy within 90 days of the quarter's end",
+      "reward_units": null,
+      "value_inr": 1500,
+      "source": 2
+    }
+  ],
+  "welcome_benefits": [
+    {
+      "benefit": "Complimentary annual memberships of Swiggy One and Times Prime",
+      "reward_units": null,
+      "value_inr": null,
+      "condition": "Net retail spends of ₹75,000 within 90 days of card issuance (or of the last upgrade/downgrade); memberships must be downloaded from SmartBuy within 90 days after that window.",
+      "source": 2
+    }
+  ],
+  "lounge_access": [
+    {
+      "type": "domestic_airport",
+      "visits": 2,
+      "unlimited": false,
+      "period": "quarter",
+      "program": "Lounge vouchers via SmartBuy",
+      "spend_condition_inr": 60000,
+      "spend_condition_period": "quarter",
+      "guest_visits": 0,
+      "note": "Issued as vouchers generated on SmartBuy by the primary cardholder, unlocked once ₹60,000 of net spend in the previous calendar quarter has settled (from the quarter starting 1 Jul 2026). Complimentary access is for the primary cardholder only. Vouchers must be generated within 90 days of the quarter's end and are valid for 180 days from generation. EMI and wallet loads do not count towards the spend. Any participating lounge inside India counts as domestic, including those in international terminals.",
+      "source": 4
+    },
+    {
+      "type": "international_airport",
+      "visits": 1,
+      "unlimited": false,
+      "period": "quarter",
+      "program": "Lounge vouchers via SmartBuy",
+      "spend_condition_inr": 60000,
+      "spend_condition_period": "quarter",
+      "guest_visits": 0,
+      "note": "Issued as vouchers generated on SmartBuy by the primary cardholder, unlocked once ₹60,000 of net spend in the previous calendar quarter has settled (from the quarter starting 1 Jul 2026). Complimentary access is for the primary cardholder only. Vouchers must be generated within 90 days of the quarter's end and are valid for 180 days from generation. EMI and wallet loads do not count towards the spend. Valid only at participating lounges outside India.",
+      "source": 4
+    }
+  ],
+  "other_benefits": [
+    {
+      "type": "movies",
+      "description": "Buy one get one free on BookMyShow (website or app) for shows on Friday, Saturday and Sunday: up to ₹250 off per ticket and up to 2 free tickets per calendar month, on a minimum of 2 tickets. Covers movies, events, plays, concerts and sports; not BMS Stream, food and beverage or gift cards. Convenience fees are payable and discounted bookings cannot be cancelled.",
+      "source": 2
+    },
+    {
+      "type": "dining_program",
+      "description": "Extra 10% off the bill at participating restaurants through Swiggy Dineout.",
+      "source": 0
+    },
+    {
+      "type": "insurance",
+      "description": "Air accident cover of US$125,000, emergency overseas hospitalisation up to US$31,250, baggage delay cover up to US$625 and credit liability cover up to ₹9 lakh.",
+      "source": 0
+    },
+    {
+      "type": "travel",
+      "description": "Optional Global Value Program (₹199 + GST a year, auto-renewed): 1% cashback on foreign-currency spends up to ₹1,000 per statement cycle, 500 bonus points on the first international transaction, and a ₹2,000 travel-portal voucher after ₹1.5 lakh of international spend in a year.",
+      "source": 0
+    },
+    {
+      "type": "emi",
+      "description": "SmartEMI conversion of large purchases after the transaction, repayable over 9 to 36 months (points on converted spends are reversed).",
+      "source": 0
+    },
+    {
+      "type": "other",
+      "description": "Up to 50 days interest-free credit.",
+      "source": 0
+    }
+  ],
+  "eligibility": {
+    "min_income_salaried_monthly_inr": 35000,
+    "min_itr_self_employed_annual_inr": 600000,
+    "invite_only": false,
+    "note": "Salaried: monthly income above ₹35,000 (the product page says net salary, the eligibility page says gross income), age 21 to 60. Self-employed: ITR above ₹6 lakh a year, age 21 to 65. Indian nationals."
+  },
+  "sources": [
+    {
+      "url": "https://www.hdfc.bank.in/credit-cards/diners-privilege-credit-card",
+      "title": "HDFC Bank Diners Club Privilege Credit Card product page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/personal-mitc/mitc-in-english.pdf",
+      "title": "HDFC Bank Key Fact Statement cum Most Important Terms & Conditions for Credit Cards, version 4.20 (updated 26 Nov 2026)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/diners-privilege-credit-card/pdf/diners-privilege-tnc-2026.pdf",
+      "title": "Diners Club Privilege FAQs and terms and conditions (June 2026): BookMyShow, Swiggy/Zomato 5X, welcome benefit, quarterly milestone",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/pdf/common/Credit-Cards/Diners-Privilege-Product-Feature-Change.pdf",
+      "title": "Diners Club Privilege product feature change notice (effective 15 May and 1 Jul 2026)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/diners-club-black-credit-card/pdfs/diners-privilege-lounge-tnc-1s-tjuly.pdf",
+      "title": "Diners Privilege spend-linked voucher-based airport lounge access terms (from 1 Jul 2026)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/credit-cards/diners-privilege-credit-card/fees-and-charges",
+      "title": "Diners Club Privilege fees and charges page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/credit-cards/diners-privilege-credit-card/eligibility",
+      "title": "Diners Club Privilege eligibility page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/ps/offers/cleartrip-10x-reward-points-on-hotel-booking-912645",
+      "title": "HDFC Bank offer page: 10X reward points on hotel bookings via SmartBuy for Regalia / Diners Privilege",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/ps/offers/ease-my-trip-5x-reward-points-on-flights-booking-912635",
+      "title": "HDFC Bank offer page: 5X reward points on flight bookings via SmartBuy for Regalia / Diners Privilege",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/ps/offers/cleartrip-5x-reward-points-on-e-voucher-purchase-915209",
+      "title": "HDFC Bank offer page: 5X reward points on Gyftr e-vouchers via SmartBuy for Regalia / Diners Privilege",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://cardadvisor.in/articles/hdfc-smartbuy-guide",
+      "title": "CardAdvisor: HDFC SmartBuy guide (updated 13 Nov 2026), used for SmartBuy caps",
+      "kind": "third_party",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hdfc.bank.in/content/dam/hdfcbankpws/in/en/personal-banking/discover-products/cards/credit-cards/diners-privilege-credit-card/pdf/diners_privilege_tnc.pdf",
+      "title": "Diners Club Privilege terms and conditions, older version (June 2023), still linked from the product page",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.desidime.com/discussions/hdfc-diners-club-privilege-devaluation-2095564",
+      "title": "DesiDime discussion: HDFC Diners Club Privilege devaluation",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.desidime.com/discussions/hdfc-credit-card-big-changes-2107582",
+      "title": "DesiDime discussion: HDFC credit card changes from 15 May 2026",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.desidime.com/discussions/hdfc-bank-offering-premium-credit-2196270",
+      "title": "DesiDime discussion: HDFC Bank offering premium credit cards against fixed deposits",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.cardexpert.in/hdfc-diners-club-privilege-credit-card-review/",
+      "title": "CardExpert: HDFC Diners Club Privilege Credit Card Review - reader comments (2020 to 2023)",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "The card is still sold under the name Diners Club Privilege (the site's menu shortens it to Diners Privilege) and has an apply link, so it is active and has not been replaced. SmartBuy: the issuer's terms page with the card-wise caps (offers.smartbuy.hdfc.bank.in/offer_details/smartbuy/15282) refused automated access, as did the Global Value Program page on the same host; multipliers for hotels, flights and vouchers come from HDFC offer pages on hdfc.bank.in that name the 'Regalia/Diners Privilege' tier, and the caps come from a third-party guide. That guide also lists 3X on trains, 5X on buses, Apple, Myntra, holidays and Drivado, and 10X on PharmEasy, IGP, Jockey and FernsNPetals for this tier; these were not confirmed on an issuer page and are left out. The current June 2026 terms no longer carry the list of non-earning spends that the 2023 version had, so exclusions rest on the general MITC. No renewal benefit was found in any document, so renewal_benefits is omitted. Lounge access before 1 Jul 2026 did not carry a spend condition. Statement-credit value is shown as ₹0.20 on the product page, once as a fixed value and once as 'up to'.",
+  "community_notes": [
+    {
+      "type": "devaluation",
+      "note": "Members reacted to the 2026 cut in benefits by saying the card was never strong on lounge access and is now of little use for it. Most said they would keep it only because they hold it free for life; a few planned to close it or keep it just for HDFC sale-season offers.",
+      "source": 12,
+      "reported": null,
+      "issuer_confirmed": true
+    },
+    {
+      "type": "gotcha",
+      "note": "Even before the spend condition, members found the lounge benefit patchy: one said the participating lounges were mostly in older terminals rather than new ones, and another said it had never worked for them at lounges in India.",
+      "source": 12,
+      "reported": null,
+      "issuer_confirmed": null
+    },
+    {
+      "type": "tip",
+      "note": "The thread on the 15 May 2026 changes advises paying in the local currency when abroad or on foreign websites, since choosing to be billed in rupees now attracts a 1.75% fee.",
+      "source": 13,
+      "reported": null,
+      "issuer_confirmed": true
+    },
+    {
+      "type": "tip",
+      "note": "Older reader comments, from 2020 to 2022: many got this card free for life through NetBanking, branch or alumni offers. They noted that the lifetime-free status does not show on statements or NetBanking and kept screenshots of the offer as proof.",
+      "source": 15,
+      "reported": null,
+      "issuer_confirmed": null
+    },
+    {
+      "type": "hidden_benefit",
+      "note": "In November 2026 members reported HDFC offering this card against a fixed deposit of about ₹1.67 lakh, with the ₹1,000 joining fee still payable. Some questioned paying a fee on a secured card, and several said existing HDFC cardholders were turned away.",
+      "source": 14,
+      "reported": null,
+      "issuer_confirmed": null
+    }
+  ]
+}

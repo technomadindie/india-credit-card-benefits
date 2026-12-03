@@ -1,0 +1,357 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "axis-scapia",
+  "issuer": "axis",
+  "name": "Scapia Axis Bank Credit Card",
+  "status": "active",
+  "networks": ["mastercard", "rupay"],
+  "tier": "entry",
+  "cobrand_partner": "scapia",
+  "upi_enabled": true,
+  "summary": "No-fee, zero-forex travel co-brand with Scapia, issued by Axis Bank as a Mastercard with a RuPay card on the same account. Earns Scapia Coins (5 coins = Rs 1): 10 per Rs 100 on Mastercard, 5 per Rs 100 on RuPay and UPI spends of Rs 500 or more, 20 per Rs 100 on travel booked in the Scapia app.",
+  "fees": {
+    "joining": { "amount_inr": 0, "gst_extra": null },
+    "annual": { "amount_inr": 0, "gst_extra": null },
+    "annual_waiver": null,
+    "forex_markup_pct": 0,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 55.55,
+    "cash_advance": { "pct": 2.5, "min_inr": 500 },
+    "late_payment": [
+      { "due_from_inr": 0, "due_to_inr": 500, "fee_inr": 0 },
+      { "due_from_inr": 500, "due_to_inr": 5000, "fee_inr": 500 },
+      { "due_from_inr": 5000, "due_to_inr": 10000, "fee_inr": 750 },
+      { "due_from_inr": 10000, "due_to_inr": 50000, "fee_inr": 1200 },
+      { "due_from_inr": 50000, "due_to_inr": null, "fee_inr": 1300 }
+    ],
+    "reward_redemption_fee_inr": null,
+    "note": "From Axis Bank's Key Fact Sheet (updated 8 October 2026) and MITC, where this card is listed by name. Late-payment slabs are on the outstanding amount after payments, written as 'below Rs 500', 'Rs 501 - Rs 5,000' and so on; a further Rs 100 applies when the minimum due is missed in two consecutive cycles. Both the foreign transaction fee and the dynamic currency conversion markup are nil for this card. Over-limit fee is 2.5% of the excess, minimum Rs 500. Minimum due is 2% of the balance plus instalments, fees, interest and taxes. Interest-free period is 20 to 50 days. No document read states a fee for redeeming coins.",
+    "source": 4
+  },
+  "reward_currency": {
+    "type": "points",
+    "name": "Scapia Coins",
+    "default_value_inr": 0.2,
+    "default_value_basis": "5 Scapia Coins = Rs 1 against bookings in the Scapia app, the only redemption route",
+    "redemption_options": [
+      { "route": "Flights, stays, buses, trains and other services booked in the Scapia app", "value_inr": 0.2, "note": "Applied at checkout in the app with no cap on coins used. Coins cannot be taken as cash, transferred to another person or combined across card accounts." }
+    ],
+    "expiry_months": 36,
+    "never_expires": false,
+    "note": "Card spends earn 'rewards' that become Scapia Coins one-for-one on the statement date. Per the cardholder agreement, coins are valid for 36 months, all accrued coins are wiped if the card is not used for more than 365 days, and unredeemed coins are forfeited on closure or on the cardholder's death. Rewards on reversed transactions are taken back in the cycle the reversal posts. Nothing is earned while the card is blocked, suspended or overdue. Scapia sets the coin value and can change it with one month's notice."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "10 Scapia Coins per Rs 100 on the Mastercard",
+      "match": { "all_spend": true },
+      "rate": { "type": "per_spend", "units": 10, "per_inr": 100, "whole_blocks_only": false },
+      "min_transaction_inr": 20,
+      "below_minimum": "no_reward",
+      "conditions": [
+        "This is the Mastercard's rate, which the bank's terms put at 2% value back. The RuPay card on the same account earns 5 coins per Rs 100 (1%), and only on spends of Rs 500 or more, for card swipes and online payments as well as UPI; a rule cannot be split by network, so only the UPI case has its own rule.",
+        "Purchases under Rs 20 earn nothing.",
+        "Rewards are worked out per transaction; the cardholder agreement's examples give 4 rewards for Rs 48 and 5 for Rs 52, which reads as rounding down.",
+        "No ceiling on earning is stated; the terms mention monthly caps only as something that may apply.",
+        "Paying a merchant through a digital wallet app may earn nothing, because it can be processed as a wallet load.",
+        "Personal use only; coins can be withheld for commercial use."
+      ],
+      "source": 1
+    },
+    {
+      "id": "rupay_upi",
+      "label": "5 Scapia Coins per Rs 100 on RuPay UPI spends of Rs 500 or more",
+      "match": {
+        "all_spend": true,
+        "modes": ["upi"],
+        "detail": "UPI payments made with the RuPay card. The same rate and minimum apply to the RuPay card when it is swiped or used online."
+      },
+      "rate": { "type": "per_spend", "units": 5, "per_inr": 100, "whole_blocks_only": false },
+      "min_transaction_inr": 500,
+      "below_minimum": "no_reward",
+      "conditions": [
+        "The bank's terms and product page set the minimum at Rs 500 and above; the cardholder agreement says more than Rs 500.",
+        "The same reward exclusions apply as on the Mastercard.",
+        "The documents read state no cap on UPI rewards and do not say how person-to-person transfers or small-merchant payments are treated."
+      ],
+      "source": 1
+    },
+    {
+      "id": "scapia_app_travel",
+      "label": "20 Scapia Coins per Rs 100 on travel booked in the Scapia app",
+      "match": {
+        "categories": ["flights", "hotels", "rail_bus"],
+        "via": { "type": "partner_app", "name": "Scapia app" },
+        "detail": "The bank's terms name flight, hotel and bus bookings on the Scapia app. Its product page lists more: flights, stays, trains, buses, visas, experiences and shopping."
+      },
+      "rate": { "type": "per_spend", "units": 20, "per_inr": 100, "whole_blocks_only": false },
+      "includes_base": true,
+      "min_transaction_inr": null,
+      "conditions": [
+        "Only for bookings made and paid for inside the Scapia app; the same trip booked with an airline or another portal earns the ordinary rate.",
+        "The terms say there is no maximum on these rewards and put the rate at 4% value back.",
+        "Train bookings are on the product page's list but not in the terms' wording.",
+        "The documents do not say whether the RuPay card's Rs 500 minimum applies here."
+      ],
+      "source": 1
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Fuel and fuel surcharge",
+      "match": { "categories": ["fuel"], "detail": "MCC 5541, 5542, 5983, 5172" },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Rent and real estate rentals",
+      "match": { "categories": ["rent"], "detail": "MCC 6513" },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Wallet loads",
+      "match": { "categories": ["wallet_load"], "detail": "MCC 6540" },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Education and school fees",
+      "match": { "categories": ["education"], "detail": "MCC 8211, 8220, 8241, 8244, 8249, 8299" },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Insurance",
+      "match": { "categories": ["insurance"], "detail": "MCC 6300" },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Utility, telecom and cable bills",
+      "match": { "categories": ["utilities", "telecom"], "detail": "MCC 4900, 4814, 4816 in the cardholder agreement's table." },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "The bank's terms exclude utility transactions and the cardholder agreement adds telecom and cable. Scapia's own blog instead says utility and telecom bills stop earning only above Rs 20,000 a month; the bank's documents are followed here.",
+      "source": 2
+    },
+    {
+      "label": "Government services",
+      "match": { "categories": ["government"], "detail": "MCC 9099 to 9999" },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Gift cards",
+      "match": { "categories": ["brand_vouchers"] },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Tolls, bridge and road fees",
+      "match": { "categories": ["tolls"], "detail": "Listed in the table of ineligible categories in the bank's terms; the cardholder agreement's table does not have this row." },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "EMI transactions",
+      "match": { "categories": ["emi"], "detail": "Rewards are not given back if the EMI is later cancelled." },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Cash withdrawals, money transfers and card bill payments",
+      "match": { "categories": ["cash_withdrawal"], "detail": "Also crypto and financial institutions (MCC 6051, 6012, 6011), mail-order or telephone-order transactions, and what the agreement calls forex transactions." },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent transaction fee",
+      "match": { "categories": ["rent"], "detail": "MCC 6513" },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "On every rent transaction, with no cap.",
+      "source": 3
+    },
+    {
+      "label": "Wallet loads of Rs 10,000 or more per statement cycle",
+      "match": { "categories": ["wallet_load"], "detail": "MCC 6540" },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 10000,
+      "threshold_basis": "per_statement_cycle",
+      "threshold_inclusive": true,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the cycle's total wallet loads once they reach the threshold. The Scapia cardholder agreement instead describes a flat 1% on wallet loads.",
+      "source": 3
+    },
+    {
+      "label": "Fuel spends of Rs 50,000 or more per statement cycle",
+      "match": { "categories": ["fuel"], "detail": "MCC 5983, 5541, 5542, 5172" },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 50000,
+      "threshold_basis": "per_statement_cycle",
+      "threshold_inclusive": true,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the cycle's total fuel spend once it reaches the threshold.",
+      "source": 3
+    },
+    {
+      "label": "Education payments through third-party apps",
+      "match": { "categories": ["education"], "via": { "type": "partner_app", "name": "Third-party payment apps" }, "detail": "MCC 8211, 8220, 8241, 8244, 8249, 8299. Paying the institution directly on its website or card machine is not charged." },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "The Scapia cardholder agreement describes a 1% fee on education without the third-party-app qualifier.",
+      "source": 3
+    },
+    {
+      "label": "Utility payments of Rs 25,000 or more per statement cycle",
+      "match": { "categories": ["utilities", "telecom"], "detail": "MCC 4814, 4899, 4900 in the MITC; the product page lists a longer set of telecom MCCs." },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 25000,
+      "threshold_basis": "per_statement_cycle",
+      "threshold_inclusive": true,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the cycle's total utility payments once they reach the threshold.",
+      "source": 3
+    },
+    {
+      "label": "Online skill-based gaming of Rs 10,000 or more per statement cycle",
+      "match": { "categories": ["gaming"], "detail": "MCC 5816" },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 10000,
+      "threshold_basis": "per_statement_cycle",
+      "threshold_inclusive": true,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the cycle's total gaming spend once it reaches the threshold.",
+      "source": 3
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": null,
+    "max_txn_inr": 5000,
+    "cap_inr": 500,
+    "cap_period": "statement_cycle",
+    "note": "For fuel transactions up to Rs 5,000; no lower limit is stated for this card. GST on the surcharge is not refunded.",
+    "source": 4
+  },
+  "milestones": [],
+  "welcome_benefits": [],
+  "lounge_access": [
+    {
+      "type": "domestic_airport",
+      "visits": null,
+      "unlimited": true,
+      "period": "statement_cycle",
+      "program": null,
+      "spend_condition_inr": 20000,
+      "spend_condition_period": "statement_cycle",
+      "guest_visits": 0,
+      "note": "Net spend of Rs 20,000 in a billing cycle unlocks unlimited visits to participating domestic lounges, switched on within 3 to 5 working days of the billing date. The bank's terms say spends on the Mastercard and RuPay cards are added together where both are held; the cardholder agreement says spends on one variant cannot be combined with the other. Entry is by a QR code generated in the Scapia app at the airport, with location access and a boarding pass; primary cardholder only, guests pay the lounge's own price. Qualifying spend leaves out EMIs, cash withdrawals, fees and taxes, and refunds are deducted; no document says whether reward-excluded spends such as fuel or rent count.",
+      "source": 1
+    }
+  ],
+  "other_benefits": [
+    {
+      "type": "travel",
+      "description": "Airport privileges: once the Rs 20,000 spend is met, instead of the lounge the cardholder can claim a meal, shopping or spa privilege in the app and pay at the outlet with the card (or by UPI on the RuPay card) to get up to 100% of the bill back in coins, capped at Rs 500 or Rs 1,000 per transaction and Rs 2,500 or Rs 5,000 per billing cycle depending on the city. A claim lapses after 2 hours; the spend also earns the normal coins.",
+      "source": 1
+    },
+    {
+      "type": "travel",
+      "description": "International departures: Scapia says an international flight booking on its app above a set value unlocks up to Rs 2,000 back in coins on dining or shopping at international terminals in India. Its home page puts the booking value at Rs 40,000, its Axis card blog at Rs 50,000; the bank's own terms do not describe this.",
+      "source": 6
+    },
+    {
+      "type": "emi",
+      "description": "No-cost EMI on flight and hotel bookings made in the Scapia app, for a three-month tenure: interest is charged and then credited back by Scapia; the EMI processing fee still applies.",
+      "source": 2
+    }
+  ],
+  "eligibility": {
+    "min_income_salaried_monthly_inr": null,
+    "min_itr_self_employed_annual_inr": null,
+    "invite_only": false,
+    "note": "Primary cardholder aged 18 to 70 and resident in India; proof of income is asked for but no income figure is published. Application is through the Scapia app."
+  },
+  "sources": [
+    {
+      "url": "https://www.axis.bank.in/cards/credit-card/scapia-axis-bank-credit-card",
+      "title": "Axis Bank - Scapia Axis Bank Credit Card product page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-scapia-credit-card.pdf?sfvrsn=47849d4_3",
+      "title": "Scapia Axis Bank Credit Card member terms and conditions (PDF, undated)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://res.cloudinary.com/scapiacards/raw/upload/v1790330441/spitha_prod_uploads/files/file_4afd7d02bd8b2d50a59c13a66ec4f35bdf0b686a29ecb5dd0f6a46b5523696a7.pdf",
+      "title": "Scapia Axis Bank Credit Card Card Holder Agreement and General Terms and Conditions, version 1, last updated 16 September 2026 (Axis Bank document, copy linked from scapia.cards)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf",
+      "title": "Axis Bank credit cards Most Important Terms and Conditions (PDF)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-card/sosc-credit-cards.pdf",
+      "title": "Axis Bank credit cards Key Fact Sheet and schedule of charges (PDF, updated 8 October 2026)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.scapia.cards/",
+      "title": "Scapia - co-branded credit card home page",
+      "kind": "partner_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.scapia.cards/blog/scapia-axis-bank-credit-card-everything-you-need-to-know",
+      "title": "Scapia blog: Scapia Axis Bank Credit Card - everything you need to know (3 September 2026)",
+      "kind": "partner_page",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "Launched in early September 2026 as Scapia's third issuing partner, after Federal Bank and BOBCARD; those versions have their own documents and fee schedules (see federal-scapia and bob-scapia). One application gives a Mastercard and a virtual RuPay card on one limit and statement, or a single network if preferred; UPI works on the RuPay card. Rates are in coins: the bank's terms state them both ways, 10%, 5% and 20% rewards being 2%, 1% and 4% value back at 5 coins to the rupee. The schema cannot split a rule by card network, so the base rule carries the Mastercard rate and the RuPay rate is modelled only for UPI. Conflicts between Axis documents: (1) the Scapia cardholder agreement lists flat 1% fees on rent, wallet loads and education and a Rs 25,000 utility threshold, while the bank-wide MITC and Key Fact Sheet charge wallet loads only from Rs 10,000 a cycle and education only through third-party apps; the MITC and Key Fact Sheet are followed, being the bank's schedule of charges (the Key Fact Sheet, updated 8 October 2026, is the later-dated; the MITC's date was not found); (2) the bank's terms add Mastercard and RuPay spends together for the lounge threshold, the agreement says they cannot be combined; (3) rounding of small transactions: the agreement's example gives 4 rewards for Rs 48; (4) the product page lists a wider set of in-app purchases at the 20-coin rate than the terms do, and wider MCC lists for the wallet and utility fees (wallet 6540 and 6011; utilities 4813, 4814, 4816, 4821, 4829, 4899, 4900) than the MITC. Conflict with Scapia's pages: utilities and telecom earn nothing under the bank's documents but only above Rs 20,000 a month on Scapia's blog; the international airport privilege needs Rs 40,000 on Scapia's home page and Rs 50,000 in its blog. The MCC column of the exclusion table in the bank's terms could not be read from the PDF text, so MCCs are taken from the matching table in the cardholder agreement. Exclusion MCCs with no category id, not in exclusions[]: business services 7399, 7311, 7372, 7538, 7392. Milestones and welcome benefits are empty because the documents read describe none. Tier is our own classification for a no-fee card. No community thread specific to the Axis version was found on a forum that could be read, so community_notes is omitted."
+}

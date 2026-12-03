@@ -1,0 +1,479 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "indusind-eazydiner",
+  "issuer": "indusind",
+  "name": "EazyDiner IndusInd Bank Credit Card",
+  "status": "active",
+  "networks": [
+    "visa"
+  ],
+  "tier": "mid",
+  "cobrand_partner": "eazydiner",
+  "upi_enabled": null,
+  "summary": "Dining co-brand (the Signature variant): an extra 25% off, up to ₹1,000 a bill, when paying through the EazyDiner app, a year of EazyDiner Prime and a hotel voucher each year. Card points are worth only ₹0.10 and dining itself earns none.",
+  "fees": {
+    "joining": {
+      "amount_inr": 2999,
+      "gst_extra": true
+    },
+    "annual": {
+      "amount_inr": 2999,
+      "gst_extra": true,
+      "note": "Raised to ₹2,999 on 15 Jul 2025."
+    },
+    "annual_waiver": null,
+    "forex_markup_pct": 3.5,
+    "interest_monthly_pct": 3.83,
+    "interest_annual_pct": 46,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 300
+    },
+    "late_payment": [
+      {
+        "due_from_inr": 0,
+        "due_to_inr": 100,
+        "fee_inr": 0
+      },
+      {
+        "due_from_inr": 100,
+        "due_to_inr": 500,
+        "fee_inr": 100
+      },
+      {
+        "due_from_inr": 500,
+        "due_to_inr": 1000,
+        "fee_inr": 500
+      },
+      {
+        "due_from_inr": 1000,
+        "due_to_inr": 5000,
+        "fee_inr": 600
+      },
+      {
+        "due_from_inr": 5000,
+        "due_to_inr": 10000,
+        "fee_inr": 750
+      },
+      {
+        "due_from_inr": 10000,
+        "due_to_inr": 25000,
+        "fee_inr": 900
+      },
+      {
+        "due_from_inr": 25000,
+        "due_to_inr": 50000,
+        "fee_inr": 1100
+      },
+      {
+        "due_from_inr": 50000,
+        "due_to_inr": null,
+        "fee_inr": 1300
+      }
+    ],
+    "reward_redemption_fee_inr": 0,
+    "note": "Late-payment slabs are those in force from 15 Jun 2026 and are 'above X up to Y'. Over-limit fee is 2.5% of the excess (minimum ₹500). Interest is the issuer's initial rate and can be changed for individual cardholders. GST applies to all fees and interest. Add-on cards are free. The MITC marks the fee waiver as not applicable for this card, so there is no spend-based waiver (the null is not a gap). The MITC's exemption list that names EazyDiner Signature sits directly after the reward redemption fee row and is read as exempting this card from that fee. Forex markup is the MITC's 3.5% default for cards not listed with a lower rate, before GST. From 15 Jun 2026 a 1% fee plus GST applies to rupee-billed transactions abroad or with overseas-registered merchants (dynamic currency conversion). Priority Pass is not available on this card.",
+    "source": 1
+  },
+  "reward_currency": {
+    "type": "points",
+    "name": "Reward Points",
+    "default_value_inr": 0.1,
+    "default_value_basis": "Instant redemption against a restaurant bill paid through PayEazy in the EazyDiner app (1 point = ₹0.10)",
+    "redemption_options": [
+      {
+        "route": "Against restaurant bills via PayEazy (EazyDiner app)",
+        "value_inr": 0.1,
+        "note": "Value set at ₹0.10 from 15 Jul 2025. Redemptions cannot be cancelled."
+      },
+      {
+        "route": "EazyDiner app redemption catalogue",
+        "value_inr": null,
+        "note": "Value per point is not published."
+      }
+    ],
+    "expiry_months": null,
+    "never_expires": false,
+    "note": "Unredeemed points lapse at the end of every card anniversary year, so a point lasts at most 12 months; the schema's rolling expiry_months cannot express that. Points can be used only inside the EazyDiner app and cannot be taken as cash credit. EazyPoints are EazyDiner's own loyalty currency and are separate from these card points."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "All other spend: 4 points per ₹100",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 4,
+        "per_inr": 100,
+        "whole_blocks_only": true
+      },
+      "conditions": [
+        "Points accrue on complete ₹100 blocks only; since 1 Apr 2025 the remainder earns nothing.",
+        "In any statement cycle points are earned only on spend up to the assigned credit limit; points on spend beyond it are forfeited.",
+        "Points earned on unpaid spends are taken back if the minimum amount due is not paid by the next statement date."
+      ],
+      "source": 0
+    },
+    {
+      "id": "travel_shopping_entertainment",
+      "label": "Hotel and travel bookings, shopping and entertainment: 10 points per ₹100",
+      "match": {
+        "categories": [
+          "hotels",
+          "flights",
+          "travel_agencies",
+          "holiday_packages",
+          "online_shopping",
+          "department_stores",
+          "fashion",
+          "electronics",
+          "entertainment"
+        ],
+        "detail": "The issuer names 'hotel and travel booking, shopping and entertainment' without publishing MCCs. The category ids here are an inferred mapping; rail and bus tickets, groceries and food delivery are left at the base rate because the issuer does not say."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 10,
+        "per_inr": 100,
+        "whole_blocks_only": true
+      },
+      "conditions": [
+        "Hotel and travel bookings moved from 4 to 10 points per ₹100 on 15 Jul 2025."
+      ],
+      "source": 0
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Dining",
+      "match": {
+        "categories": [
+          "dining"
+        ],
+        "merchants": [
+          "eazydiner"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "No points on dining spends since 15 Jul 2025, including bills paid through the EazyDiner app. Dining also does not count towards the ₹30,000 of non-dining spend that unlocks the higher monthly discount cap. Whether food-delivery apps are treated as dining is not stated.",
+      "source": 2
+    },
+    {
+      "label": "Fuel",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 0
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent paid through third-party merchants",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on every rent transaction; no threshold.",
+      "source": 1
+    },
+    {
+      "label": "Utility payments above ₹25,000 in a statement cycle",
+      "match": {
+        "categories": [
+          "utilities",
+          "telecom"
+        ],
+        "detail": "MCC 4814, 4815, 4816, 4899 and 4900, so telecom and cable/broadband bills count towards the same threshold."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 25000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Once the cycle's total crosses the threshold the 1% applies to the whole of that cycle's spend in the category, not just the excess. Refunds are not netted off.",
+      "source": 6
+    },
+    {
+      "label": "Wallet loads above ₹20,000 in a statement cycle",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "MCC 6538 and 6540."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 20000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Once the cycle's total crosses the threshold the 1% applies to the whole of that cycle's spend in the category, not just the excess. Refunds are not netted off.",
+      "source": 6
+    },
+    {
+      "label": "Education payments through third-party apps above ₹45,000 in a statement cycle",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party websites and apps (PhonePe, Paytm, NoBroker, CRED and similar)"
+        },
+        "detail": "MCC 8211, 8220, 8241, 8244, 8249, 8299 when paid through a third party."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 45000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Once the cycle's total crosses the threshold the 1% applies to the whole of that cycle's spend in the category, not just the excess. Refunds are not netted off.",
+      "source": 7
+    },
+    {
+      "label": "Fuel above ₹50,000 in a statement cycle",
+      "match": {
+        "categories": [
+          "fuel"
+        ],
+        "detail": "MCC 5172, 5541, 5542, 5983."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 50000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Once the cycle's total crosses the threshold the 1% applies to the whole of that cycle's spend in the category, not just the excess. Refunds are not netted off.",
+      "source": 1
+    },
+    {
+      "label": "Non-air transport above ₹40,000 in a statement cycle",
+      "match": {
+        "categories": [
+          "rail_bus",
+          "tolls"
+        ],
+        "detail": "MCC 4111, 4112, 4131 and 4784 (local and commuter transport, passenger rail, bus lines, tolls and bridge fees). Whether the fee is on the whole amount or only the excess is not spelled out; so fee_on is left null."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 40000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": null,
+      "gst_extra": true,
+      "source": 1,
+      "effective_from": "2026-06-15"
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": 500,
+    "max_txn_inr": 3000,
+    "cap_inr": 250,
+    "cap_period": "statement_cycle",
+    "note": "Limits in force from 5 May 2024. GST on the surcharge is not refunded.",
+    "source": 5
+  },
+  "milestones": [],
+  "welcome_benefits": [
+    {
+      "benefit": "12 months of EazyDiner Prime membership",
+      "reward_units": null,
+      "value_inr": 3550,
+      "condition": "The issuer values it at ₹3,550; EazyDiner's own page says ₹2,495.",
+      "source": 0
+    },
+    {
+      "benefit": "2,000 EazyPoints (EazyDiner loyalty points, not card Reward Points)",
+      "reward_units": null,
+      "value_inr": null,
+      "source": 0
+    },
+    {
+      "benefit": "The Postcard Hotel stay voucher worth ₹7,500",
+      "reward_units": null,
+      "value_inr": 7500,
+      "source": 0
+    }
+  ],
+  "renewal_benefits": [
+    {
+      "benefit": "EazyDiner Prime membership renewed for 12 months",
+      "reward_units": null,
+      "value_inr": 3550,
+      "condition": "On payment of the renewal fee.",
+      "source": 0
+    },
+    {
+      "benefit": "2,000 EazyPoints (EazyDiner loyalty points, not card Reward Points)",
+      "reward_units": null,
+      "value_inr": null,
+      "condition": "On payment of the renewal fee.",
+      "source": 0
+    },
+    {
+      "benefit": "The Postcard Hotel stay voucher worth ₹7,500",
+      "reward_units": null,
+      "value_inr": 7500,
+      "condition": "On payment of the renewal fee.",
+      "source": 0
+    }
+  ],
+  "lounge_access": [],
+  "other_benefits": [
+    {
+      "type": "dining_program",
+      "description": "Extra 25% off, up to ₹1,000 per bill, at PayEazy-enabled restaurants when the bill is paid with this card through PayEazy in the EazyDiner app (not when the card is swiped at the restaurant). Capped at ₹2,000 a calendar month; spending ₹30,000 on non-dining transactions in the previous calendar month raises the cap to ₹5,000. No split payments, and not valid on a second bill at the same restaurant within 120 minutes.",
+      "source": 4
+    },
+    {
+      "type": "dining_program",
+      "description": "EazyDiner Prime gives 25% to 50% off at over 2,000 restaurants and bars; the card discount applies on top of it.",
+      "source": 0
+    },
+    {
+      "type": "dining_program",
+      "description": "A complimentary premium alcoholic drink for each diner at over 200 select restaurants when the table is booked through the EazyDiner app.",
+      "source": 0
+    },
+    {
+      "type": "membership",
+      "description": "3X EazyPoints on EazyDiner activity when using the card; EazyPoints redeem for hotel stays, meals and restaurant events in the EazyDiner app.",
+      "source": 0
+    },
+    {
+      "type": "insurance",
+      "description": "'Total Protect' cover up to the credit limit for unauthorised use (from 48 hours before the loss is reported) and counterfeit fraud, including add-on cards.",
+      "source": 0
+    }
+  ],
+  "eligibility": {
+    "min_income_salaried_monthly_inr": null,
+    "min_itr_self_employed_annual_inr": null,
+    "invite_only": null,
+    "note": "Income criteria are not published on the pages read."
+  },
+  "community_notes": [
+    {
+      "type": "devaluation",
+      "note": "The July 2025 changes (monthly cap on the dining discount, point value cut to ₹0.10, no points on dining, loss of lounge access and BookMyShow tickets, higher renewal fee) were widely seen as gutting the card; many said they would close it.",
+      "source": 10,
+      "reported": "2025-06-16",
+      "issuer_confirmed": true
+    },
+    {
+      "type": "gotcha",
+      "note": "Members who have held Postcard Hotel vouchers say they are hard to use: room rates at these properties are far above the voucher value, so several left theirs unused. Treat the ₹7,500 face value with caution.",
+      "source": 10,
+      "reported": "2025-06-16",
+      "issuer_confirmed": null
+    },
+    {
+      "type": "gotcha",
+      "note": "Usefulness depends on where you live: some members found few or only high-end hotel restaurants listed on EazyDiner in their city, which makes the dining discount hard to use.",
+      "source": 10,
+      "reported": "2025-06-16",
+      "issuer_confirmed": null
+    },
+    {
+      "type": "tip",
+      "note": "Consensus in the thread is that the card is not worth ₹2,999 a year after the changes and makes sense only if obtained free; cardholders who had just paid the renewal fee before the changes felt short-changed.",
+      "source": 10,
+      "reported": "2025-06-16",
+      "issuer_confirmed": null
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/eazydiner-credit-card.html",
+      "title": "EazyDiner IndusInd Bank Credit Card product page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.indusind.bank.in/content/dam/indusind-corporate/credit-cards/MITC_Premium.pdf",
+      "title": "IndusInd Bank Credit Cards Most Important Terms & Conditions (premium cards)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.indusind.bank.in/content/dam/indusind-corporate/Other/Changes-to-Your-EazyDiner-Signature-CreditCard.pdf",
+      "title": "Changes to the EazyDiner Signature Credit Card from 15 Jul 2025",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.indusind.bank.in/in/en/personal/tnc-eazyDiner-rewards.html",
+      "title": "EazyDiner card Reward Points terms",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.indusind.bank.in/in/en/personal/tnc-extra-25-off.html",
+      "title": "EazyDiner card extra 25% off terms",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.indusind.bank.in/content/dam/indusind-corporate/Other/Fuel_Surcharge_Waiver.pdf",
+      "title": "Fuel surcharge waiver limits by card from 5 May 2024",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.indusind.bank.in/content/dam/indusind-corporate/Other/TC_1percent_Fee_on_Utility_and_Wallet_Load.pdf",
+      "title": "1% fee on utility payments and wallet loads",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.indusind.bank.in/content/dam/indusind-corporate/Other/Information-on-Education-Payments.pdf",
+      "title": "1% fee on education payments via third parties",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.eazydiner.com/eazydiner-indusind-bank-credit-card",
+      "title": "EazyDiner: IndusInd Bank credit cards page",
+      "kind": "partner_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.eazydiner.com/destinations/indusind-eazydiner-signature-credit-card-changes",
+      "title": "EazyDiner: Signature credit card changes notice",
+      "kind": "partner_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.desidime.com/discussions/indusind-eazydiner-upcoming-changes-w-e-f-15-07-2025",
+      "title": "DesiDime thread: IndusInd EazyDiner Signature changes from 15 Jul 2025",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "This file covers the paid Signature variant, which the issuer sells as the 'EazyDiner Credit Card'; the lifetime-free EazyDiner Platinum card is a separate product and is not covered. Network is Visa per the issuer page. Lounge access and BookMyShow tickets were withdrawn on 15 Jul 2025, so lounge_access is recorded as none. Where the partner page differs from the issuer (it says 4 points on all other spends 'except fuel' only, and values Prime at ₹2,495), the issuer page and its July 2025 notice are followed. The dining discount is an instant discount, not a reward, so the calculator does not count it."
+}

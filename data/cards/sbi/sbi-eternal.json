@@ -1,0 +1,433 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "sbi-eternal",
+  "issuer": "sbi",
+  "name": "Eternal SBI Card",
+  "status": "active",
+  "networks": ["mastercard", "rupay"],
+  "tier": "entry",
+  "cobrand_partner": "zomato",
+  "upi_enabled": true,
+  "summary": "Co-brand with Eternal (Zomato, Blinkit, District): 10% instant discount on Zomato and District, 5-10% on Blinkit, within Rs 2,000 a month; 5% cashback at Uber, Urban Company and Apollo; 1% elsewhere. Issued on Mastercard and RuPay.",
+  "fees": {
+    "joining": {
+      "amount_inr": 499,
+      "gst_extra": true,
+      "note": "The product page calls this the annual fee in its fee list and the joining fee in its FAQ."
+    },
+    "annual": {
+      "amount_inr": 499,
+      "gst_extra": true,
+      "note": "Renewal fee, charged from the second year. Add-on cards are free."
+    },
+    "annual_waiver": {
+      "spend_inr": 200000,
+      "period": "card_year",
+      "note": "Renewal fee is reversed when spend in the preceding year is Rs 2 lakh or more. The documents read do not say which spends are left out of the count."
+    },
+    "forex_markup_pct": 3.5,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 45,
+    "cash_advance": { "pct": 2.5, "min_inr": 500 },
+    "late_payment": [
+      { "due_from_inr": 0, "due_to_inr": 100, "fee_inr": 0 },
+      { "due_from_inr": 100, "due_to_inr": 500, "fee_inr": 100 },
+      { "due_from_inr": 500, "due_to_inr": 1000, "fee_inr": 500 },
+      { "due_from_inr": 1000, "due_to_inr": 10000, "fee_inr": 750 },
+      { "due_from_inr": 10000, "due_to_inr": 25000, "fee_inr": 950 },
+      { "due_from_inr": 25000, "due_to_inr": 50000, "fee_inr": 1100 },
+      { "due_from_inr": 50000, "due_to_inr": null, "fee_inr": 1300 }
+    ],
+    "reward_redemption_fee_inr": null,
+    "note": "Joining and renewal fee and the waiver are on the product page and in the MITC fee table. Everything else here is the MITC's general figure (sources[3]), not a card-specific one: interest is the 'up to' ceiling for unsecured cards; forex markup is the general 3.5% rate, and this card is not among those listed with a lower rate; late-payment slabs are 'above X up to Y', with a further Rs 100 when the minimum due is missed in two consecutive cycles. The MITC's Rs 99 redemption fee concerns reward-point redemptions; this card's cashback is credited automatically, so none is recorded. The MITC also applies the same 3.5% as a markup on rupee-billed transactions of Rs 1,000 or more made abroad or with overseas-registered merchants; the schema has no field for it.",
+    "source": 3
+  },
+  "reward_currency": {
+    "type": "cashback",
+    "name": "Card Cashback",
+    "default_value_inr": 1,
+    "default_value_basis": "Cashback credited to the card account at face value; the Zomato, District and Blinkit benefit is a discount taken off the bill at checkout, also counted at face value",
+    "redemption_options": [
+      { "route": "Automatic credit to card account", "value_inr": 1, "note": "Posted within two working days after the statement is generated; no action needed." },
+      { "route": "Instant discount at checkout on Zomato, District and Blinkit", "value_inr": 1, "note": "Not cashback: the amount is taken off the order when paying with the card in the app." }
+    ],
+    "expiry_months": null,
+    "never_expires": true,
+    "note": "Cashback for a statement cycle is credited to the primary cardholder's account two days after that statement date. It is reversed on refunds, cancellations and later EMI conversion, and unposted cashback is forfeited if the card is closed, overdue or blocked at the time of posting. Moving another SBI card to this one wipes the unredeemed points on the old card. For a move away from this card the booklet is inconsistent: its FAQ says earned cashback lapses on moving to another co-brand card, while the programme terms say cashback earned but not yet posted is credited within two working days of the move."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "1% cashback on other eligible spend",
+      "match": { "all_spend": true },
+      "rate": { "type": "percent", "pct": 1 },
+      "caps": [
+        { "amount": 500, "unit": "inr", "period": "statement_cycle", "beyond_cap": "no_reward", "note": "The T&C table says 'per month'; its capping clause counts the limit over the billing cycle, starting from the first transaction after the account is opened." }
+      ],
+      "min_transaction_inr": 100,
+      "below_minimum": "no_reward",
+      "conditions": [
+        "Transactions under Rs 100 earn no cashback.",
+        "UPI payments to merchants on the RuPay card earn the same 1% on eligible spend.",
+        "Cashback is rounded down per transaction. The T&C's worked example computes 5% on Rs 2,900 for a Rs 2,999 purchase, which suggests it is worked on whole hundreds of rupees; the wording does not say so outright.",
+        "Cashback accrues by posting/settlement date, not transaction date.",
+        "Personal use only; cashback can be withheld for commercial or resale use."
+      ],
+      "source": 1
+    },
+    {
+      "id": "zomato_district_discount",
+      "label": "10% instant discount on Zomato and District",
+      "match": {
+        "merchants": ["zomato", "zomato_district"],
+        "detail": "Purchases made in the Zomato and District apps and paid with this card."
+      },
+      "rate": { "type": "percent", "pct": 10 },
+      "caps": [
+        { "amount": 2000, "unit": "inr", "period": "month", "shared_with": ["blinkit_discount"], "beyond_cap": "no_reward", "note": "One combined limit on discounts across Zomato, District and Blinkit, counted per calendar month. Purchases in the Eternal apps earn no card cashback, so nothing is earned past the limit." }
+      ],
+      "min_transaction_inr": null,
+      "conditions": [
+        "The issuer documents do not say whether this rate applies when the RuPay card is used through UPI; their only UPI statement is 1% on eligible spend.",
+        "Given as a discount at checkout, not as cashback on the statement. The product page describes the rate as 'up to' 10%.",
+        "Purchases in the Eternal apps do not also earn the card's 1% cashback.",
+        "EMI purchases on Zomato, Blinkit and District get nothing.",
+        "No minimum order value is stated in the issuer documents read."
+      ],
+      "source": 1
+    },
+    {
+      "id": "blinkit_discount",
+      "label": "5% instant discount on Blinkit (10% on beauty and electronics)",
+      "match": {
+        "merchants": ["blinkit"],
+        "detail": "5% applies to groceries and all other Blinkit categories; beauty and electronics get 10%. Baby food and feeding essentials, and tobacco or paan-corner products, are left out."
+      },
+      "rate": { "type": "percent", "pct": 5 },
+      "caps": [
+        { "amount": 2000, "unit": "inr", "period": "month", "shared_with": ["zomato_district_discount"], "beyond_cap": "no_reward", "note": "One combined limit on discounts across Zomato, District and Blinkit, counted per calendar month. Purchases in the Eternal apps earn no card cashback, so nothing is earned past the limit." }
+      ],
+      "min_transaction_inr": null,
+      "conditions": [
+        "Beauty and electronics bought on Blinkit get 10% rather than 5%; the rate recorded here is the lower, general one because a rule cannot split one merchant by product type.",
+        "The issuer documents do not say whether this rate applies when the RuPay card is used through UPI; their only UPI statement is 1% on eligible spend.",
+        "Given as a discount at checkout, not as cashback on the statement.",
+        "Purchases in the Eternal apps do not also earn the card's 1% cashback.",
+        "EMI purchases on Zomato, Blinkit and District get nothing.",
+        "No minimum order value is stated in the issuer documents read."
+      ],
+      "source": 1
+    },
+    {
+      "id": "preferred_partners",
+      "label": "5% cashback on Uber, Urban Company and Apollo",
+      "match": {
+        "merchants": ["uber", "urban_company", "apollo_pharmacy"],
+        "detail": "Identified by merchant ids the partner brand supplies to SBI Card; cashback does not accrue on a transaction until the partner's ids are on file. The issuer shows the Apollo 24|7 logo and describes Apollo as healthcare and pharmacy. The partner list can change."
+      },
+      "rate": { "type": "percent", "pct": 5 },
+      "caps": [
+        { "amount": 1000, "unit": "inr", "period": "statement_cycle", "shared_with": ["ixigo"], "beyond_cap": null, "note": "The T&C table says 'per month'; the partner sheet and the capping clause count it per statement cycle. The documents do not say whether spend past the limit earns the 1% rate or nothing." }
+      ],
+      "min_transaction_inr": 100,
+      "below_minimum": "no_reward",
+      "conditions": [
+        "The issuer documents do not say whether this rate applies when the RuPay card is used through UPI; their only UPI statement is 1% on eligible spend.",
+        "Transactions under Rs 100 earn no cashback.",
+        "Cashback is rounded down per transaction; the T&C's worked example computes 5% on Rs 2,900 for a Rs 2,999 purchase."
+      ],
+      "source": 2
+    },
+    {
+      "id": "ixigo",
+      "label": "1% cashback on ixigo, plus a 4% coupon discount on flights and hotels",
+      "match": {
+        "merchants": ["ixigo"],
+        "detail": "The issuer counts ixigo as a 5% preferred partner, but only 1% comes as cashback; the other 4% is a discount at booking with a coupon code, on flights and hotels only."
+      },
+      "rate": { "type": "percent", "pct": 1 },
+      "caps": [
+        { "amount": 1000, "unit": "inr", "period": "statement_cycle", "shared_with": ["preferred_partners"], "beyond_cap": null, "note": "Preferred-partner cashback limit. The documents do not say whether the 4% coupon discount also counts towards it, or what spend past the limit earns." }
+      ],
+      "min_transaction_inr": 100,
+      "below_minimum": "no_reward",
+      "conditions": [
+        "The 4% discount needs the issuer's ixigo coupon code at booking and covers flights and hotels only; it is not included in the rate shown here.",
+        "Transactions under Rs 100 earn no cashback."
+      ],
+      "source": 2
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Fuel",
+      "match": { "categories": ["fuel"], "detail": "MCC 5172, 5541, 5542, 5983" },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Rent and property management",
+      "match": { "categories": ["rent"], "detail": "MCC 6513, 7349" },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Insurance",
+      "match": { "categories": ["insurance"], "detail": "MCC 6300" },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Jewellery",
+      "match": { "categories": ["jewellery"], "detail": "MCC 5051, 5094, 5944, 7631" },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Education",
+      "match": { "categories": ["education"], "detail": "MCC 5111, 5192, 5942, 5943, 8211, 8220, 8241, 8244, 8249, 8299, 8351. Wider than fees alone: also covers stationery, book and periodical sellers and child care." },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Utilities and telecom",
+      "match": { "categories": ["utilities", "telecom"], "detail": "MCC 4900, 4814" },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Government payments",
+      "match": { "categories": ["government"], "detail": "MCC 9311, 9399" },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Wallet loads",
+      "match": { "categories": ["wallet_load"], "detail": "MCC 6540, 6541" },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Gift card and prepaid card loads",
+      "match": { "categories": ["brand_vouchers"], "detail": "The T&C names gift or prepaid card loads as a category; MCC 5947 (gift, card and novelty shops) is on its MCC list." },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Online gaming",
+      "match": { "categories": ["gaming"], "detail": "MCC 5816, 7993, 7994" },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Merchant EMI, Flexipay and purchases later converted to EMI",
+      "match": { "categories": ["emi"], "detail": "EMI taken at the merchant, Flexipay conversions, and any purchase converted to EMI afterwards (cashback already earned is reversed and is not restored if the EMI is foreclosed). EMI purchases on Zomato, Blinkit and District get nothing either." },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Cash advances, balance transfers, Encash and card fees",
+      "match": { "categories": ["cash_withdrawal"], "detail": "ATM withdrawals and cash advances, balance transfers (including on EMI), Encash, card fees and finance charges, and disputed transactions." },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Bill payments made through SBI Card's own platforms",
+      "match": { "all_spend": true, "via": { "type": "issuer_portal", "name": "SBI Card Standing Instructions / Fetch and Pay (website, app, chatbot)" } },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent payment processing fee",
+      "match": { "categories": ["rent"] },
+      "fee_pct": null,
+      "fee_fixed_inr": 199,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": null,
+      "gst_extra": true,
+      "note": "Flat fee per rent transaction; not refunded if the transaction is reversed.",
+      "source": 3
+    },
+    {
+      "label": "Utility bill fee above Rs 50,000 per billing cycle",
+      "match": { "categories": ["utilities"], "detail": "MCC 4900 only" },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 50000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the whole of the cycle's utility payments once their total crosses the threshold. In force since 1 December 2024.",
+      "source": 3
+    },
+    {
+      "label": "Education payments through third-party apps",
+      "match": { "categories": ["education"], "via": { "type": "partner_app", "name": "Third-party payment apps" }, "detail": "MCC 8211, 8220, 8241, 8244, 8249, 8299. Paying the school or college directly is not charged." },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "In force since 1 November 2025.",
+      "source": 3
+    },
+    {
+      "label": "Wallet loads above Rs 1,000",
+      "match": { "categories": ["wallet_load"], "detail": "MCC 6540, 6541" },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 1000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "The MITC describes the fee as a percentage of the transaction amount, read here as the full amount rather than the excess over Rs 1,000. In force since 1 November 2025.",
+      "source": 3
+    },
+    {
+      "label": "Fuel fee above Rs 50,000 per billing cycle",
+      "match": { "categories": ["fuel"], "detail": "MCC 5172, 5541, 5542, 5983" },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 50000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on total fuel spend in the cycle once it crosses the threshold. In force since 1 December 2026.",
+      "source": 3
+    },
+    {
+      "label": "Transportation transactions above Rs 30,000",
+      "match": { "categories": ["rail_bus", "tolls"], "detail": "MCC 4111 (local/commuter transport), 4131 (bus lines) and 4784 (tolls)." },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 30000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Applies to each qualifying transaction over the threshold. In force since 1 December 2026.",
+      "source": 3
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": 500,
+    "max_txn_inr": 4000,
+    "cap_inr": 200,
+    "cap_period": "statement_cycle",
+    "note": "Transaction range and rate are from the product page; the T&C booklet gives only the Rs 200 per statement cycle limit, at fuel stations in India. Cap is per card account.",
+    "source": 0
+  },
+  "milestones": [],
+  "welcome_benefits": [
+    {
+      "benefit": "Zomato Gold membership for 6 months",
+      "reward_units": null,
+      "value_inr": null,
+      "condition": "Given on card activation. Fulfilled by Eternal: for cards applied for through its apps, queries about the joining benefit go to the Zomato, Blinkit or District app, not SBI Card. The T&C booklet linked beside it says nothing more about the membership (its value, how it is claimed, or what happens to an existing membership).",
+      "source": 0
+    }
+  ],
+  "lounge_access": [],
+  "other_benefits": [
+    {
+      "type": "movies",
+      "description": "Buy one, get one on movie tickets in the District app once a month per cardholder: up to Rs 200 off the second ticket when two are bought in one transaction.",
+      "source": 1
+    },
+    {
+      "type": "travel",
+      "description": "4% off flight and hotel bookings on ixigo with the issuer's coupon code, on top of 1% cashback.",
+      "source": 2
+    },
+    {
+      "type": "emi",
+      "description": "Flexipay and merchant EMI are available; purchases converted to EMI lose their cashback.",
+      "source": 0
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.sbicard.com/en/personal/credit-cards/eternal-sbi-card.html",
+      "title": "Eternal SBI Card - product page (read through the content data file the page loads)",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/eternal-sbi-card/Eternal-SBI-Card-T-and-C-Booklet.pdf",
+      "title": "Eternal SBI Credit Card terms and conditions booklet (PDF, file dated 15 October 2026)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/eternal-sbi-card/Eternal-Card-Cashback-Preferred-Partners.pdf",
+      "title": "Preferred Partners for Eternal SBI Credit Card (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.sbicard.com/en/most-important-terms-and-conditions.page",
+      "title": "SBI Card Most Important Terms and Conditions",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://livefromalounge.com/sbi-card-and-eternal-launch-co-branded-eternal-sbi-card-with-discounts-on-zomato-blinkit-bistro-and-district/",
+      "title": "Live From A Lounge: SBI Card and Eternal launch co-branded Eternal SBI Card (15 October 2026)",
+      "kind": "third_party",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.businesstoday.in/personal-finance/news/story/sbi-card-launches-eternal-credit-card-with-zomato-gold-membership-cashback-benefits-561841-2026-10-16",
+      "title": "Business Today: SBI Card launches Eternal credit card (16 October 2026)",
+      "kind": "third_party",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.desidime.com/discussions/eternal-sbi-credit-card-2181575",
+      "title": "DesiDime discussion: Eternal SBI Credit Card",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "Name: the product page titles the card Eternal SBI Card; the T&C booklet calls it Eternal SBI Credit Card. It is one product issued on Mastercard and RuPay with a single set of terms; UPI linking is for the RuPay card. The co-brand partner is Eternal Limited, the parent of Zomato, Blinkit and District; cobrand_partner is set to zomato because the vocabulary has no id for the group. Launched in October 2026, with invitations to apply opening in phases through the Zomato, Blinkit and District apps (third-party reports, sources[4] and [5]). Issuer documents disagree in four places. (1) The T&C table and FAQ give 5% on all Blinkit categories other than beauty and electronics, while the capping clause speaks of 5% on Blinkit grocery; the wider reading is recorded. (2) The T&C table gives the Rs 1,000 and Rs 500 cashback limits per month, while the partner sheet and the capping clause count them per statement cycle; statement cycle is recorded. (3) The fuel surcharge waiver's Rs 500-4,000 transaction range appears only on the product page. (4) On moving to another SBI card, the booklet's FAQ says earned cashback lapses, while its programme terms say unposted cashback is credited within two working days. The Rs 1,000 limit carries an asterisk that the booklet does not explain. Bistro: launch coverage (sources[4] and [5]) lists Bistro alongside Zomato and District for the 10% discount, but no issuer document read names it, so it has no rule; the T&C does refer to purchases across the Eternal apps generally. Hyperpure is not mentioned anywhere. One report (sources[5]) adds that precious-metal jewellery on Blinkit is left out of the discount; the T&C names only baby food and feeding essentials and tobacco or paan products. Exclusion MCCs with no category id, not in exclusions[]: 7311 (advertising), 4215 (couriers), 4225 (warehousing and storage), 7399 (business services), 5962, 5963, 5964, 5965, 5966, 5968 and 5969 (direct marketing). No overall ceiling across the tiers is stated. What preferred-partner spend earns past the Rs 1,000 limit is not stated, so beyond_cap is null on those rules. Tier is our own classification from the Rs 499 fee. Lounge access and milestones are empty because the product page and T&C describe none (the only spend-linked benefit is the renewal fee reversal), not because a document says there are none. Eligibility is not published in the pages read. No issuer fee on online gaming was found in the MITC. The digital membership kit linked from the product page refused the request and was not read.",
+  "community_notes": [
+    {
+      "type": "gotcha",
+      "note": "A commenter who expected 10% cashback on Zomato was corrected in the thread: the benefit is an amount taken off the order at checkout, not a credit on the statement. Others felt the joining and renewal fee takes much of the shine off, and one compared the card unfavourably with another bank's cashback card.",
+      "source": 6,
+      "reported": null,
+      "issuer_confirmed": true
+    },
+    {
+      "type": "service_issue",
+      "note": "The thread's opening post says only a limited first batch of cards was being released and that asking for early access in the app guarantees neither an invitation nor approval; a commenter read the limited batch as a way to build hype, and a couple doubted they would be approved with their existing credit lines.",
+      "source": 6,
+      "reported": null,
+      "issuer_confirmed": null
+    }
+  ]
+}

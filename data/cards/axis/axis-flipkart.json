@@ -1,0 +1,623 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "axis-flipkart",
+  "issuer": "axis",
+  "name": "Flipkart Axis Bank Credit Card",
+  "status": "active",
+  "networks": [],
+  "tier": "entry",
+  "cobrand_partner": "flipkart",
+  "upi_enabled": null,
+  "summary": "Co-brand cashback card: 7.5% on Myntra and 5% on Flipkart and Cleartrip (each capped at Rs 4,000 a statement quarter), 4% at a few preferred merchants and 1% elsewhere, credited to the card statement.",
+  "fees": {
+    "joining": {
+      "amount_inr": 500,
+      "gst_extra": true,
+      "note": "The issuer also runs first-year-free offers; those cards do not get the Flipkart welcome voucher."
+    },
+    "annual": {
+      "amount_inr": 500,
+      "gst_extra": true,
+      "note": "From the second year."
+    },
+    "annual_waiver": {
+      "spend_inr": 350000,
+      "period": "card_year",
+      "note": "The product page says spend must be greater than Rs 3.5 lakh; the MITC says Rs 3.5 lakh in the preceding card anniversary year. Rent and wallet loads do not count; gift card purchases do not count either (they were treated as wallet spend until 28 August 2026 and are a separate excluded category since). Spend is counted by posting date; the issuer advises reaching the figure three working days before the card anniversary."
+    },
+    "forex_markup_pct": 3.5,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 55.55,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 500
+    },
+    "late_payment": [
+      {
+        "due_from_inr": 0,
+        "due_to_inr": 500,
+        "fee_inr": 0
+      },
+      {
+        "due_from_inr": 500,
+        "due_to_inr": 5000,
+        "fee_inr": 500
+      },
+      {
+        "due_from_inr": 5000,
+        "due_to_inr": 10000,
+        "fee_inr": 750
+      },
+      {
+        "due_from_inr": 10000,
+        "due_to_inr": 50000,
+        "fee_inr": 1200
+      },
+      {
+        "due_from_inr": 50000,
+        "due_to_inr": null,
+        "fee_inr": 1300
+      }
+    ],
+    "reward_redemption_fee_inr": 0,
+    "note": "Late-payment slabs are by total payment due; a further Rs 100 applies when the minimum due is missed in two consecutive cycles, and keeps applying each cycle until it is cleared. The product page shows no reward redemption fee for this card (cashback is auto-credited). A 3.5% markup (plus taxes) also applies to transactions billed in rupees at an overseas location or by a merchant in India that is registered abroad (dynamic currency conversion; raised from 1.5% in August 2026); it sits here because the schema cannot match on billed currency. GST applies on all fees, interest and charges (MITC). Fees are from the product page (sources[0]); the late-payment slabs match the August 2026 revision notice (sources[3]).",
+    "source": 0
+  },
+  "reward_currency": {
+    "type": "cashback",
+    "name": "Cashback",
+    "default_value_inr": 1,
+    "default_value_basis": "Cashback credited to the card account at face value",
+    "redemption_options": [
+      {
+        "route": "Automatic credit to card account",
+        "value_inr": 1,
+        "note": "Cashback for a statement cycle is credited three days before the next statement date."
+      }
+    ],
+    "expiry_months": null,
+    "never_expires": true,
+    "note": "Cashback is rounded down to the whole rupee on each transaction. It is reversed on refunds and on later EMI conversion. Uncredited cashback is lost if the card is closed or converted to another Axis card, or if the minimum due is not paid by the due date."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "1% cashback on other eligible spend",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 1
+      },
+      "min_transaction_inr": 100,
+      "below_minimum": "no_reward",
+      "conditions": [
+        "No cap on 1% cashback.",
+        "Transactions under Rs 100 earn nothing.",
+        "Personal use only; cashback can be withheld for commercial or resale use."
+      ],
+      "source": 1
+    },
+    {
+      "id": "myntra",
+      "label": "7.5% cashback on Myntra",
+      "match": {
+        "merchants": [
+          "myntra"
+        ],
+        "detail": "Gift card purchases on Myntra earn nothing."
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 7.5
+      },
+      "caps": [
+        {
+          "amount": 4000,
+          "unit": "inr",
+          "period": "quarter",
+          "beyond_cap": "no_reward",
+          "note": "Per statement quarter (three statement cycles, set by the statement date, not calendar quarters). Separate cap for this merchant, not pooled with the other two. The issuer illustration shows spend past the cap earning nothing."
+        }
+      ],
+      "min_transaction_inr": 100,
+      "below_minimum": "no_reward",
+      "conditions": [
+        "Identified by the merchant IDs Myntra shares with the bank."
+      ],
+      "effective_from": "2025-06-20",
+      "source": 1
+    },
+    {
+      "id": "flipkart",
+      "label": "5% cashback on Flipkart",
+      "match": {
+        "merchants": [
+          "flipkart"
+        ],
+        "detail": "Flipkart website and app. Flipkart Health is outside the 5% rate, and gift card purchases on Flipkart earn nothing."
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 5
+      },
+      "caps": [
+        {
+          "amount": 4000,
+          "unit": "inr",
+          "period": "quarter",
+          "beyond_cap": "no_reward",
+          "note": "Per statement quarter (three statement cycles, set by the statement date, not calendar quarters). Separate cap for this merchant, not pooled with the other two. The issuer illustration shows spend past the cap earning nothing."
+        }
+      ],
+      "min_transaction_inr": 100,
+      "below_minimum": "no_reward",
+      "conditions": [
+        "Identified by the merchant IDs Flipkart shares with the bank."
+      ],
+      "source": 1
+    },
+    {
+      "id": "cleartrip",
+      "label": "5% cashback on Cleartrip",
+      "match": {
+        "merchants": [
+          "cleartrip"
+        ]
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 5
+      },
+      "caps": [
+        {
+          "amount": 4000,
+          "unit": "inr",
+          "period": "quarter",
+          "beyond_cap": "no_reward",
+          "note": "Per statement quarter (three statement cycles, set by the statement date, not calendar quarters). Separate cap for this merchant, not pooled with the other two. The issuer illustration shows spend past the cap earning nothing."
+        }
+      ],
+      "min_transaction_inr": 100,
+      "below_minimum": "no_reward",
+      "conditions": [
+        "Identified by the merchant IDs Cleartrip shares with the bank."
+      ],
+      "source": 1
+    },
+    {
+      "id": "preferred_merchants",
+      "label": "4% cashback at preferred merchants (Swiggy, Uber, PVR, FITPASS, Stoga)",
+      "match": {
+        "merchants": [
+          "swiggy",
+          "uber",
+          "pvr_inox",
+          "fitpass",
+          "stoga"
+        ],
+        "detail": "On Swiggy only food delivery orders qualify; Instamart, Genie and similar do not. The issuer list shows the PVR brand."
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 4
+      },
+      "min_transaction_inr": 100,
+      "below_minimum": "no_reward",
+      "conditions": [
+        "No cap.",
+        "The bank can change the preferred merchant list at any time without notice.",
+        "Identified by the merchant IDs the partners share with the bank."
+      ],
+      "source": 4
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Utilities and telecom",
+      "match": {
+        "categories": [
+          "utilities",
+          "telecom"
+        ]
+      },
+      "counts_towards_fee_waiver": true,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Fuel",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "counts_towards_fee_waiver": true,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Gold and jewellery",
+      "match": {
+        "categories": [
+          "jewellery"
+        ],
+        "detail": "Clock, jewellery, watch and silverware stores, and gold bought in any form (bars, coins, jewellery, artefacts)."
+      },
+      "counts_towards_fee_waiver": true,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Insurance",
+      "match": {
+        "categories": [
+          "insurance"
+        ]
+      },
+      "counts_towards_fee_waiver": true,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Rent",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Wallet loads",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ]
+      },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Education",
+      "match": {
+        "categories": [
+          "education"
+        ]
+      },
+      "counts_towards_fee_waiver": true,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Government services",
+      "match": {
+        "categories": [
+          "government"
+        ]
+      },
+      "counts_towards_fee_waiver": true,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Gift cards",
+      "match": {
+        "categories": [
+          "brand_vouchers"
+        ],
+        "detail": "Gift cards bought on Flipkart and Myntra are named in the cashback terms; the August 2026 notice treats gift cards generally as a non-earning category."
+      },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": null,
+      "note": "Gift cards were already left out of cashback and the fee waiver as part of the wallet category; since 28 August 2026 they are a separate excluded category.",
+      "source": 3
+    },
+    {
+      "label": "Bridge fees, road fees and tolls",
+      "match": {
+        "categories": [
+          "tolls"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 3,
+      "effective_from": "2026-08-28"
+    },
+    {
+      "label": "EMI transactions and purchases later converted to EMI",
+      "match": {
+        "categories": [
+          "emi"
+        ],
+        "detail": "Cashback already earned is reversed in the cycle of conversion and is not restored if the EMI is foreclosed."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Cash advances and financial institutions",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ],
+        "detail": "Cash advances, financial-institution merchants, repayments of card dues, card fees and charges."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent transaction fee",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on every rent transaction; no per-transaction maximum is stated. In force since 5 March 2023.",
+      "source": 0
+    },
+    {
+      "label": "Wallet loads of Rs 10,000 or more in a statement cycle",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 10000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": null,
+      "gst_extra": true,
+      "note": "Triggered when cumulative wallet loads in the cycle reach the threshold. The issuer does not say whether the 1% is on the whole amount or only the excess, so fee_on is left null. In force since 20 December 2024.",
+      "source": 0,
+      "threshold_inclusive": true
+    },
+    {
+      "label": "Fuel spend of Rs 50,000 or more in a statement cycle",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 50000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": null,
+      "gst_extra": true,
+      "note": "Triggered when cumulative fuel spend in the cycle reaches the threshold; whether the fee is on the whole amount or the excess is not stated. In force since 20 December 2024.",
+      "source": 0,
+      "threshold_inclusive": true
+    },
+    {
+      "label": "Education payments through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps"
+        }
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Per transaction. In force since 20 December 2024.",
+      "source": 0
+    },
+    {
+      "label": "Utility spend of Rs 25,000 or more in a statement cycle",
+      "match": {
+        "categories": [
+          "utilities"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 25000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": null,
+      "gst_extra": true,
+      "note": "Triggered when cumulative utility spend in the cycle reaches the threshold; whether the fee is on the whole amount or the excess is not stated. In force since 20 December 2024.",
+      "source": 0,
+      "threshold_inclusive": true
+    },
+    {
+      "label": "Online skill-based gaming spend of Rs 10,000 or more in a statement cycle",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 10000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": null,
+      "gst_extra": true,
+      "note": "Triggered when cumulative spend on skill-based gaming platforms in the cycle reaches the threshold; whether the fee is on the whole amount or the excess is not stated. In force since 20 December 2024.",
+      "source": 0,
+      "threshold_inclusive": true
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": 400,
+    "max_txn_inr": 4000,
+    "cap_inr": 400,
+    "cap_period": "statement_cycle",
+    "note": "At fuel stations across India. GST on the surcharge is not refunded, and fuel earns no cashback.",
+    "source": 0
+  },
+  "welcome_benefits": [
+    {
+      "benefit": "Flipkart gift voucher",
+      "value_inr": 250,
+      "condition": "One transaction within 30 days of card issuance; only for cards charged the Rs 500 joining fee, not first-year-free cards.",
+      "source": 5
+    },
+    {
+      "benefit": "Swiggy: 50% off up to Rs 100 on a food order with a promo code",
+      "value_inr": 100,
+      "condition": "First-time Swiggy users only; available to paid and first-year-free cards.",
+      "source": 0
+    },
+    {
+      "benefit": "Cleartrip voucher (limited-period offer)",
+      "value_inr": 1500,
+      "condition": "Spend of at least Rs 30,000 within 30 days of card issuance; only for cards charged the joining fee. The page gives no end date for the offer.",
+      "source": 0
+    }
+  ],
+  "lounge_access": [],
+  "other_benefits": [
+    {
+      "type": "dining_program",
+      "description": "Axis Bank Dining Delights restaurant discount programme.",
+      "source": 0
+    },
+    {
+      "type": "emi",
+      "description": "Purchases above Rs 2,500 can be converted to EMI through the bank; converted purchases lose their cashback.",
+      "source": 0
+    },
+    {
+      "type": "other",
+      "description": "Wednesday Delight offers: discounts on MakeMyTrip, Swiggy and Tira on Wednesdays.",
+      "source": 0
+    }
+  ],
+  "eligibility": {
+    "min_income_salaried_monthly_inr": null,
+    "min_itr_self_employed_annual_inr": null,
+    "invite_only": false,
+    "note": "Resident of India aged 18 to 70; the issuer states no income figure."
+  },
+  "sources": [
+    {
+      "url": "https://www.axis.bank.in/cards/credit-card/flipkart-axisbank-credit-card",
+      "title": "Axis Bank: Flipkart Axis Bank Credit Card product page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.axis.bank.in/docs/default-source/default-document-library/cashback-tncs---final.pdf",
+      "title": "Cashback terms and conditions: Flipkart Axis Bank Credit Card (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-flipkart-axis-bank-credit-card.pdf",
+      "title": "Revision of Flipkart Axis Bank Credit Card terms effective 20 June 2025 (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://campaign.axis.bank.in/generic/terms-and-conditions-generic-all.pdf",
+      "title": "Revision of Axis Bank credit card terms effective 28 August 2026 (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.axis.bank.in/docs/default-source/default-document-library/flipkart-axis-bank-credit-card-preferred-merchants.pdf",
+      "title": "Preferred partners for Flipkart Axis Bank Credit Card (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.axis.bank.in/docs/default-source/default-document-library/tncs-for-flipkart-welcome-benefit.pdf",
+      "title": "Flipkart Axis Bank Credit Card welcome benefit terms (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf",
+      "title": "Axis Bank credit cards: Most Important Terms and Conditions (PDF)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://cardinsider.com/axis-bank/flipkart-axis-bank-credit-card/",
+      "title": "Card Insider: Flipkart Axis Bank Credit Card",
+      "kind": "third_party",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.desidime.com/discussions/flipkart-axis-card-devaluation",
+      "title": "DesiDime discussion: Flipkart Axis card devaluation",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.cardexpert.in/axis-bank-flipkart-credit-card/",
+      "title": "CardExpert: Axis Bank Flipkart Credit Card review and reader comments",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "Networks are left empty and upi_enabled null: no page read today names the card network. Lounge access is an empty list because the June 2025 revision notice (sources[2]) withdrew the four domestic visits; the third-party page (sources[7]) agrees. Milestones are omitted: no issuer document read mentions any. counts_towards_fee_waiver is true on most exclusions by inference: the June 2025 notice gives one list of categories excluded from cashback and a separate, shorter list (rent and wallet loads) excluded from the fee waiver; it is null where the notice is silent (tolls, EMI, cash). The preferred merchant list was read from brand logos in the issuer PDF, which has no text list. Flipkart Health presumably earns the 1% rate but the terms only say it is outside the 5% rate. The statement-quarter cap is recorded with period \"quarter\" because the schema has no statement-quarter period.",
+  "community_notes": [
+    {
+      "type": "gotcha",
+      "note": "Members stress that the Rs 4,000 cap runs per statement quarter, not per month: one large purchase (about Rs 80,000 on Flipkart or Cleartrip, about Rs 53,000 on Myntra) uses up that merchant's cashback for the rest of the quarter, so big-ticket buyers get little from the card afterwards.",
+      "source": 8,
+      "reported": null,
+      "issuer_confirmed": true
+    },
+    {
+      "type": "devaluation",
+      "note": "The June 2025 revision is widely described as a downgrade for heavy Flipkart and travel spenders (quarterly caps, four domestic lounge visits withdrawn), partly offset by Myntra rising from 1% to 7.5%. Several members said they would keep it only for modest Flipkart spend. Thread dates from around May 2025.",
+      "source": 8,
+      "reported": null,
+      "issuer_confirmed": true
+    },
+    {
+      "type": "service_issue",
+      "note": "A few members report cards being blocked for alleged commercial usage even though they say their use was personal, and asking how to get the card restored. The cashback terms do let the bank cancel a card and withhold cashback on suspected commercial use, but the reports themselves are unverified.",
+      "source": 8,
+      "reported": null,
+      "issuer_confirmed": null
+    },
+    {
+      "type": "tip",
+      "note": "Two commenters say that when Flipkart runs a 10% instant discount with another bank, paying with this card has given 5% as an instant discount and the rest as statement cashback. They note this was their experience some months earlier and it may have changed.",
+      "source": 9,
+      "reported": "2025-08-22",
+      "issuer_confirmed": null
+    },
+    {
+      "type": "gotcha",
+      "note": "The CardExpert review (August 2025) lists Cult among the 4% preferred merchants, while the issuer's current preferred-partner sheet shows FITPASS and Stoga instead. The list changes without notice, so check it before relying on the 4% rate.",
+      "source": 9,
+      "reported": "2025-08-18",
+      "issuer_confirmed": false
+    }
+  ]
+}

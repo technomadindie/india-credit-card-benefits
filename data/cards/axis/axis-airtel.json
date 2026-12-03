@@ -1,0 +1,636 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "axis-airtel",
+  "issuer": "axis",
+  "name": "Airtel Axis Bank Credit Card",
+  "status": "active",
+  "networks": [
+    "rupay"
+  ],
+  "tier": "entry",
+  "cobrand_partner": "airtel",
+  "upi_enabled": true,
+  "summary": "Co-brand cashback card: 25% on Airtel bills and 10% on other utility bills paid in the Airtel Thanks app, both capped by the 1% base cashback earned that cycle, plus 10% wallet value back on Zomato, Blinkit and District.",
+  "fees": {
+    "joining": {
+      "amount_inr": 500,
+      "gst_extra": true
+    },
+    "annual": {
+      "amount_inr": 500,
+      "gst_extra": true,
+      "note": "From the second year."
+    },
+    "annual_waiver": {
+      "spend_inr": 200000,
+      "period": "card_year",
+      "note": "Waived when annual spend is greater than Rs 2 lakh. Rent, wallet loads and gift cards do not count. The page says \"annual spends\" without defining the year; card year is assumed from the MITC definition of anniversary year."
+    },
+    "forex_markup_pct": 3.5,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 55.55,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 500
+    },
+    "late_payment": [
+      {
+        "due_from_inr": 0,
+        "due_to_inr": 500,
+        "fee_inr": 0
+      },
+      {
+        "due_from_inr": 500,
+        "due_to_inr": 5000,
+        "fee_inr": 500
+      },
+      {
+        "due_from_inr": 5000,
+        "due_to_inr": 10000,
+        "fee_inr": 750
+      },
+      {
+        "due_from_inr": 10000,
+        "due_to_inr": 50000,
+        "fee_inr": 1200
+      },
+      {
+        "due_from_inr": 50000,
+        "due_to_inr": null,
+        "fee_inr": 1300
+      }
+    ],
+    "reward_redemption_fee_inr": null,
+    "note": "Late-payment slabs are by total payment due; a further Rs 100 applies when the minimum due is missed in two consecutive cycles, and keeps applying each cycle until it is cleared. The reward redemption fee cell on the product page is blank, so it is left null (cashback is auto-credited). A 3.5% markup (plus taxes) also applies to transactions billed in rupees at an overseas location or by a merchant in India that is registered abroad (dynamic currency conversion; raised from 1.5% in August 2026); it sits here because the schema cannot match on billed currency. GST applies on all fees, interest and charges (MITC). Add-on card replacement costs Rs 100.",
+    "source": 0
+  },
+  "reward_currency": {
+    "type": "cashback",
+    "name": "Cashback",
+    "default_value_inr": 1,
+    "default_value_basis": "Cashback credited to the card account at face value",
+    "redemption_options": [
+      {
+        "route": "Automatic credit to card account",
+        "value_inr": 1,
+        "note": "Credited in the following billing cycle, three days before the statement date."
+      },
+      {
+        "route": "Partner wallet value back (Zomato, Blinkit, District)",
+        "value_inr": 1,
+        "note": "The 10% preferred-partner benefit is wallet credit usable only on that partner, not card cashback."
+      }
+    ],
+    "expiry_months": null,
+    "never_expires": true,
+    "note": "Cashback is rounded down to the whole rupee on each transaction and reversed on refunds and later EMI conversion. Uncredited cashback is lost if the card is closed or converted, or if the minimum due is not paid by the due date."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "1% cashback on other eligible spend",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 1
+      },
+      "min_transaction_inr": null,
+      "conditions": [
+        "No cap on base cashback.",
+        "The base cashback earned in a statement cycle sets the ceiling for the 25% and 10% Airtel Thanks cashback in that cycle; with no base-category spend, those earn nothing."
+      ],
+      "source": 1
+    },
+    {
+      "id": "airtel_bills",
+      "label": "25% cashback on Airtel mobile, broadband, WiFi and DTH payments in the Airtel Thanks app (capped at twice the base cashback earned that cycle)",
+      "match": {
+        "merchants": [
+          "airtel"
+        ],
+        "detail": "Recharges and bill payments for active Airtel connections only; payments for new or inactive connections (hardware, installation, advance payments) do not qualify."
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 25
+      },
+      "includes_base": true,
+      "min_transaction_inr": null,
+      "conditions": [
+        "Paid in the Airtel Thanks app. The value back is limited to a multiple of the other cashback earned in the same statement cycle, which is not calculated here.",
+        "Cap is variable: twice the 1% base cashback earned in the same statement cycle (for example Rs 500 when Rs 25,000 of base-category spend earned Rs 250). It replaced the fixed Rs 250 cap on 12 April 2026. The schema cannot hold a cap that depends on another rule, so no caps entry is recorded.",
+        "Identified by the merchant IDs or UPI IDs Airtel shares with the bank."
+      ],
+      "source": 1,
+      "cap_unmodelled": true
+    },
+    {
+      "id": "airtel_utilities",
+      "label": "10% cashback on utility bills (electricity, gas and similar) paid in the Airtel Thanks app (capped at the base cashback earned that cycle)",
+      "match": {
+        "categories": [
+          "utilities"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Airtel Thanks app"
+        },
+        "detail": "Billers available through BBPS in the Airtel Thanks app."
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 10
+      },
+      "includes_base": true,
+      "min_transaction_inr": null,
+      "conditions": [
+        "Cap is variable: equal to the 1% base cashback earned in the same statement cycle. It replaced the fixed Rs 250 cap on 12 April 2026. The schema cannot hold a cap that depends on another rule, so no caps entry is recorded.",
+        "Utility payments made anywhere other than the Airtel Thanks app earn nothing."
+      ],
+      "source": 1,
+      "cap_unmodelled": true
+    },
+    {
+      "id": "zomato_value_back",
+      "label": "10% value back on Zomato (credited to the Zomato wallet)",
+      "match": {
+        "merchants": [
+          "zomato"
+        ],
+        "modes": [
+          "online"
+        ],
+        "detail": "Orders on the Zomato app or website paid by card online; UPI payments, wallet loads and gift card purchases do not qualify."
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 10
+      },
+      "includes_base": true,
+      "caps": [
+        {
+          "amount": 200,
+          "unit": "inr",
+          "period": "month",
+          "beyond_cap": null,
+          "note": "Per partner, per primary card, per month. What spend past the cap earns is not stated."
+        }
+      ],
+      "min_transaction_inr": 499,
+      "below_minimum": null,
+      "conditions": [
+        "Not card cashback: the value is added to the partner wallet after a coupon is applied at checkout, has no expiry, and can be used on a later order with that partner.",
+        "Axis Bank cashback is not paid on this category.",
+        "Minimum order value Rs 499."
+      ],
+      "effective_from": "2026-04-12",
+      "source": 1
+    },
+    {
+      "id": "blinkit_value_back",
+      "label": "10% value back on Blinkit (credited to the Blinkit wallet)",
+      "match": {
+        "merchants": [
+          "blinkit"
+        ],
+        "modes": [
+          "online"
+        ],
+        "detail": "Orders on the Blinkit app or website paid by card online; UPI payments, wallet loads and gift card purchases do not qualify."
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 10
+      },
+      "includes_base": true,
+      "caps": [
+        {
+          "amount": 200,
+          "unit": "inr",
+          "period": "month",
+          "beyond_cap": null,
+          "note": "Per partner, per primary card, per month. What spend past the cap earns is not stated."
+        }
+      ],
+      "min_transaction_inr": 499,
+      "below_minimum": null,
+      "conditions": [
+        "Not card cashback: the value is added to the partner wallet after a coupon is applied at checkout, has no expiry, and can be used on a later order with that partner.",
+        "Axis Bank cashback is not paid on this category.",
+        "Minimum order value Rs 499."
+      ],
+      "effective_from": "2026-04-12",
+      "source": 1
+    },
+    {
+      "id": "district_value_back",
+      "label": "10% value back on District (credited to the District wallet)",
+      "match": {
+        "merchants": [
+          "zomato_district"
+        ],
+        "modes": [
+          "online"
+        ],
+        "detail": "Orders on the District app or website paid by card online; UPI payments, wallet loads and gift card purchases do not qualify."
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 10
+      },
+      "includes_base": true,
+      "caps": [
+        {
+          "amount": 200,
+          "unit": "inr",
+          "period": "month",
+          "beyond_cap": null,
+          "note": "Per partner, per primary card, per month. What spend past the cap earns is not stated."
+        }
+      ],
+      "min_transaction_inr": null,
+      "conditions": [
+        "Not card cashback: the value is added to the partner wallet after a coupon is applied at checkout, has no expiry, and can be used on a later order with that partner.",
+        "Axis Bank cashback is not paid on this category."
+      ],
+      "effective_from": "2026-04-12",
+      "source": 1
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Utilities and telecom paid outside the Airtel Thanks app",
+      "match": {
+        "categories": [
+          "utilities",
+          "telecom"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Fuel",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Rent",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Wallet loads",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ]
+      },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Jewellery",
+      "match": {
+        "categories": [
+          "jewellery"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Insurance",
+      "match": {
+        "categories": [
+          "insurance"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Education",
+      "match": {
+        "categories": [
+          "education"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Government services",
+      "match": {
+        "categories": [
+          "government"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Gift cards",
+      "match": {
+        "categories": [
+          "brand_vouchers"
+        ]
+      },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Bridge fees, road fees and tolls",
+      "match": {
+        "categories": [
+          "tolls"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "EMI transactions and purchases later converted to EMI",
+      "match": {
+        "categories": [
+          "emi"
+        ],
+        "detail": "Cashback is not restored if the EMI is later foreclosed or cancelled."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Cash advances and financial institutions",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ],
+        "detail": "Also repayments of card dues, fees and charges."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent transaction fee",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on every rent transaction; no per-transaction maximum is stated. In force since 5 March 2023.",
+      "source": 0
+    },
+    {
+      "label": "Wallet loads of Rs 10,000 or more in a statement cycle",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 10000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": null,
+      "gst_extra": true,
+      "note": "Triggered when cumulative wallet loads in the cycle reach the threshold. The issuer does not say whether the 1% is on the whole amount or only the excess, so fee_on is left null. In force since 20 December 2024.",
+      "source": 0,
+      "threshold_inclusive": true
+    },
+    {
+      "label": "Fuel spend of Rs 50,000 or more in a statement cycle",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 50000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": null,
+      "gst_extra": true,
+      "note": "Triggered when cumulative fuel spend in the cycle reaches the threshold; whether the fee is on the whole amount or the excess is not stated. In force since 20 December 2024.",
+      "source": 0,
+      "threshold_inclusive": true
+    },
+    {
+      "label": "Education payments through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps"
+        }
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Per transaction. In force since 20 December 2024.",
+      "source": 0
+    },
+    {
+      "label": "Utility spend of Rs 25,000 or more in a statement cycle",
+      "match": {
+        "categories": [
+          "utilities"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 25000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": null,
+      "gst_extra": true,
+      "note": "Triggered when cumulative utility spend in the cycle reaches the threshold; whether the fee is on the whole amount or the excess is not stated. In force since 20 December 2024.",
+      "source": 0,
+      "threshold_inclusive": true
+    },
+    {
+      "label": "Online skill-based gaming spend of Rs 10,000 or more in a statement cycle",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 10000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": null,
+      "gst_extra": true,
+      "note": "Triggered when cumulative spend on skill-based gaming platforms in the cycle reaches the threshold; whether the fee is on the whole amount or the excess is not stated. In force since 20 December 2024.",
+      "source": 0,
+      "threshold_inclusive": true
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": 400,
+    "max_txn_inr": 4000,
+    "cap_inr": 500,
+    "cap_period": "statement_cycle",
+    "note": "At fuel stations across India. GST on the surcharge is not refunded, and fuel earns no cashback.",
+    "source": 0
+  },
+  "welcome_benefits": [
+    {
+      "benefit": "Amazon e-voucher",
+      "value_inr": 250,
+      "condition": "First transaction within 30 days of card issuance; only for cards charged the Rs 500 joining fee. Voucher must be redeemed within three months of being sent.",
+      "source": 3
+    }
+  ],
+  "lounge_access": [],
+  "other_benefits": [
+    {
+      "type": "emi",
+      "description": "Transactions of Rs 1,500 or more can be converted to EMI through the bank; converted purchases lose their cashback.",
+      "source": 0
+    },
+    {
+      "type": "other",
+      "description": "Wednesday Delight offers: discounts on Goibibo, MakeMyTrip, Swiggy and Tira on Wednesdays.",
+      "source": 0
+    }
+  ],
+  "eligibility": {
+    "min_income_salaried_monthly_inr": null,
+    "min_itr_self_employed_annual_inr": null,
+    "invite_only": false,
+    "note": "Resident of India aged 18 to 70; the issuer states no income figure. Applications are taken through the Airtel Thanks app."
+  },
+  "sources": [
+    {
+      "url": "https://www.axis.bank.in/cards/credit-card/airtel-axis-bank-credit-card",
+      "title": "Axis Bank: Airtel Axis Bank Credit Card product page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/terms-and-conditions-for-cashback-for-airtel-axis-bank-credit-card.pdf",
+      "title": "Cashback and value back terms: Airtel Axis Bank Credit Card, effective 12 April 2026 (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-airtel-cbcc-cvp.pdf",
+      "title": "Revision of Airtel Axis Bank Credit Card terms effective 12 April 2026 (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/airtel-axis-bank-credit-card-welcome-benefit-amazon-voucher.pdf",
+      "title": "Airtel Axis Bank Credit Card welcome benefit terms (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://campaign.axis.bank.in/generic/terms-and-conditions-generic-all.pdf",
+      "title": "Revision of Axis Bank credit card terms effective 28 August 2026 (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf",
+      "title": "Axis Bank credit cards: Most Important Terms and Conditions (PDF)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.airtel.in/finance/credit-card/airtel-axis-bank-rupay-credit-card-benefits",
+      "title": "Airtel: Airtel Axis Bank RuPay Credit Card benefits",
+      "kind": "partner_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.desidime.com/discussions/end-of-an-era-airtel-axis-devalued",
+      "title": "DesiDime discussion: Airtel Axis devalued",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "Network and UPI: the Airtel page (sources[6]) describes the card as issued on RuPay and linkable to UPI apps, and the issuer cashback terms refer to UPI IDs; whether Visa or Mastercard variants are still issued was not verified. Whether UPI spends earn the 1% base cashback is not stated in the issuer terms. Lounge access is an empty list because the April 2026 revision (sources[2]) withdrew the four domestic visits. Milestones are omitted: no issuer document read mentions any. The 25% and 10% caps scale with the base cashback earned in the cycle and cannot be expressed as a fixed cap, so calculators will overstate large Airtel Thanks payments. The 10% Zomato, Blinkit and District benefit is partner-wallet credit, recorded as a percent rule for lack of a better shape. counts_towards_fee_waiver is false only for the three categories the product page names (rent, wallet loads, gift cards) and null elsewhere.",
+  "community_notes": [
+    {
+      "type": "devaluation",
+      "note": "Members work through the April 2026 cap: with about Rs 5,000 of ordinary spend in a cycle (Rs 50 base cashback) the Airtel bill cashback tops out near Rs 100 and the utility cashback near Rs 50, and using the card only for Airtel payments earns nothing. Many called it the end of the card's usefulness. Thread dates from around March 2026.",
+      "source": 7,
+      "reported": null,
+      "issuer_confirmed": true
+    },
+    {
+      "type": "service_issue",
+      "note": "Several members say cashback shows up roughly 60 days after the spend, or late in the month after the statement, rather than promptly. The issuer terms do describe a 60-day credit cycle.",
+      "source": 7,
+      "reported": null,
+      "issuer_confirmed": true
+    },
+    {
+      "type": "gotcha",
+      "note": "The most discussed point is closure: members who wanted to close the card worried about losing cashback not yet posted, and one reported the bank twice refusing to pay a balance out to another bank account. The advice given was to wait until the cashback appears on a statement before closing. The cashback terms say unposted cashback lapses on closure.",
+      "source": 7,
+      "reported": null,
+      "issuer_confirmed": true
+    },
+    {
+      "type": "gotcha",
+      "note": "Members who had just been charged the annual fee asked whether it could be reversed before closing after the change; none reported success. The MITC says a fee reversal request is not accepted once the card has been used after the fee is levied.",
+      "source": 7,
+      "reported": null,
+      "issuer_confirmed": true
+    },
+    {
+      "type": "devaluation",
+      "note": "Alongside the cap change, members note the loss of the four domestic lounge visits and of the earlier 10% card cashback on Swiggy, Zomato and BigBasket, replaced by partner-wallet value back.",
+      "source": 7,
+      "reported": null,
+      "issuer_confirmed": true
+    }
+  ]
+}

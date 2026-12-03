@@ -1,0 +1,17 @@
+[
+  { "id": "hdfc", "name": "HDFC Bank", "website": "https://www.hdfcbank.com" },
+  { "id": "sbi", "name": "SBI Card", "website": "https://www.sbicard.com" },
+  { "id": "icici", "name": "ICICI Bank", "website": "https://www.icicibank.com" },
+  { "id": "axis", "name": "Axis Bank", "website": "https://www.axisbank.com" },
+  { "id": "kotak", "name": "Kotak Mahindra Bank", "website": "https://www.kotak.com" },
+  { "id": "idfc-first", "name": "IDFC FIRST Bank", "website": "https://www.idfcfirstbank.com" },
+  { "id": "amex", "name": "American Express", "website": "https://www.americanexpress.com/in" },
+  { "id": "indusind", "name": "IndusInd Bank", "website": "https://www.indusind.com" },
+  { "id": "rbl", "name": "RBL Bank", "website": "https://www.rblbank.com" },
+  { "id": "yes", "name": "YES Bank", "website": "https://www.yesbank.in" },
+  { "id": "au", "name": "AU Small Finance Bank", "website": "https://www.aubank.in" },
+  { "id": "hsbc", "name": "HSBC India", "website": "https://www.hsbc.co.in" },
+  { "id": "standard-chartered", "name": "Standard Chartered", "website": "https://www.sc.com/in" },
+  { "id": "bob", "name": "BOBCARD (Bank of Baroda)", "website": "https://www.bobcard.co.in" },
+  { "id": "federal", "name": "Federal Bank", "website": "https://www.federalbank.co.in" }
+]

@@ -1,0 +1,360 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "standard-chartered-ultimate",
+  "issuer": "standard-chartered",
+  "name": "Standard Chartered Ultimate Credit Card",
+  "status": "active",
+  "networks": [
+    "mastercard"
+  ],
+  "tier": "premium",
+  "cobrand_partner": null,
+  "upi_enabled": null,
+  "summary": "Flat-rate points card: 5 points per Rs 150 on most spend (3 per Rs 150 on utilities, supermarkets, insurance, rent, schools and government), each point worth Rs 1 against the bank's voucher catalogue. Adds 5% cashback at duty-free shops and a 2% forex markup.",
+  "fees": {
+    "joining": {
+      "amount_inr": 5000,
+      "gst_extra": true
+    },
+    "annual": {
+      "amount_inr": 5000,
+      "gst_extra": true,
+      "note": "Renewal fee from the second year. Supplementary cards are free."
+    },
+    "annual_waiver": null,
+    "forex_markup_pct": 2,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 45,
+    "cash_advance": {
+      "pct": 3,
+      "min_inr": 300
+    },
+    "late_payment": [
+      {
+        "due_from_inr": 0,
+        "due_to_inr": 100,
+        "fee_inr": 0
+      },
+      {
+        "due_from_inr": 100,
+        "due_to_inr": 500,
+        "fee_inr": 100
+      },
+      {
+        "due_from_inr": 500,
+        "due_to_inr": 5000,
+        "fee_inr": 500
+      },
+      {
+        "due_from_inr": 5000,
+        "due_to_inr": 10000,
+        "fee_inr": 700
+      },
+      {
+        "due_from_inr": 10000,
+        "due_to_inr": null,
+        "fee_inr": 1200
+      }
+    ],
+    "reward_redemption_fee_inr": 99,
+    "note": "No spend-based waiver of the renewal fee is published; the product page FAQ says the fee is payable every year, so annual_waiver is null for 'none found' rather than a figure. Late-payment slabs are by statement outstanding balance ('above X up to Y'), in force since 1 May 2024; a further Rs 100 applies when the minimum due is missed for two or more consecutive months. The Rs 99 is a handling charge per reward redemption. GST applies to all fees. Forex markup of 2% is specific to Ultimate (3.5% on other cards) and has been charged at posting since 25 August 2024.",
+    "source": 2
+  },
+  "reward_currency": {
+    "type": "points",
+    "name": "Reward Points",
+    "default_value_inr": 1,
+    "default_value_basis": "Vouchers, products or services in the bank's 360 Rewards catalogue at 1 point = Rs 1, subject to availability; a Rs 99 handling charge applies per redemption",
+    "redemption_options": [
+      {
+        "route": "360 Rewards catalogue (vouchers, products, services)",
+        "value_inr": 1,
+        "note": "Subject to what the catalogue offers at the time. Rs 99 plus GST handling charge per redemption."
+      }
+    ],
+    "expiry_months": 36,
+    "never_expires": false,
+    "note": "Points show in the rewards portal within about three working days of the transaction. No airline or hotel transfer route is described in the documents read."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "All eligible spend: 5 points per Rs 150",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 5,
+        "per_inr": 150
+      },
+      "min_transaction_inr": null,
+      "conditions": [
+        "Earned on online and offline purchases as categorised by the card network.",
+        "The terms do not say whether points accrue only on complete Rs 150 blocks.",
+        "The issuer states no monthly cap on points."
+      ],
+      "source": 1
+    },
+    {
+      "id": "reduced_categories",
+      "label": "Utilities, supermarkets, insurance, rent, schools and government: 3 points per Rs 150",
+      "match": {
+        "categories": [
+          "utilities",
+          "groceries",
+          "insurance",
+          "rent",
+          "education",
+          "government"
+        ],
+        "detail": "By MCC: utilities 4900, supermarkets 5411, insurance 5960 and 6300, property management and rent 6513 and 7349, schools 8299, government 9399. Other MCCs in these categories (for example other education or grocery codes) are not on the list and would earn the base rate."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 3,
+        "per_inr": 150
+      },
+      "includes_base": true,
+      "min_transaction_inr": null,
+      "conditions": [
+        "No cap on points in these categories."
+      ],
+      "effective_from": "2023-04-02",
+      "source": 0
+    },
+    {
+      "id": "duty_free",
+      "label": "Duty-free shops: 5% cashback instead of points",
+      "match": {
+        "categories": [
+          "duty_free"
+        ],
+        "detail": "Only merchants registered as duty-free vendors."
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 5
+      },
+      "includes_base": true,
+      "caps": [
+        {
+          "amount": 1000,
+          "unit": "inr",
+          "period": "statement_cycle",
+          "beyond_cap": null,
+          "note": "Cashback ceiling per statement cycle. The terms say cashback transactions earn no points and do not say what duty-free spend beyond the cap earns."
+        }
+      ],
+      "min_transaction_inr": null,
+      "conditions": [
+        "Paid as rupee cashback to the card account within 60 days of the transaction, not as reward points."
+      ],
+      "source": 1
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Fuel",
+      "match": {
+        "categories": [
+          "fuel"
+        ],
+        "detail": "MCC 5172, 5541, 5542, 5983"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "No points on fuel since 2 April 2023.",
+      "source": 1
+    },
+    {
+      "label": "ATM transactions",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ],
+        "detail": "Fees, finance charges, returned, disputed and charged-back transactions also earn nothing."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent payment processing fee",
+      "match": {
+        "categories": [
+          "rent"
+        ],
+        "detail": "MCC 6513"
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged by the 15th of the following month as a separate statement line, on top of any platform fee.",
+      "source": 2,
+      "effective_from": "2023-04-02"
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": null,
+    "max_txn_inr": null,
+    "cap_inr": 1000,
+    "cap_period": "statement_cycle",
+    "note": "1% of the fuel transaction amount, credited within 2 days of posting; fuel MCCs 5172, 5541, 5542, 5983. No minimum or maximum transaction amount is stated. The card terms cap it per statement cycle; the product page FAQ says per month.",
+    "source": 1
+  },
+  "milestones": [],
+  "welcome_benefits": [
+    {
+      "benefit": "6,000 reward points on payment of the joining fee",
+      "reward_units": 6000,
+      "value_inr": 6000,
+      "condition": "Credited within 60 days of the joining fee being realised; primary cardholder only.",
+      "source": 1
+    }
+  ],
+  "renewal_benefits": [
+    {
+      "benefit": "5,000 reward points on payment of the renewal fee",
+      "reward_units": 5000,
+      "value_inr": 5000,
+      "condition": "Credited within 60 days of the fee being realised; not given if the renewal fee is converted to EMI.",
+      "source": 1
+    }
+  ],
+  "lounge_access": [
+    {
+      "type": "domestic_airport",
+      "visits": 4,
+      "unlimited": false,
+      "period": "quarter",
+      "program": "Mastercard domestic lounge programme",
+      "spend_condition_inr": null,
+      "spend_condition_period": null,
+      "guest_visits": 0,
+      "note": "Per calendar quarter, by presenting the Ultimate card. Primary and supplementary cardholders each get their own quota. A Rs 25 validation hold is taken.",
+      "source": 1
+    },
+    {
+      "type": "international_airport",
+      "visits": 1,
+      "unlimited": false,
+      "period": "month",
+      "program": "Priority Pass",
+      "spend_condition_inr": 20000,
+      "spend_condition_period": "month",
+      "guest_visits": 0,
+      "note": "One free visit a month outside India if more than Rs 20,000 was spent on that card in the previous month; applies separately to primary and supplementary cards. Priority Pass visits in India, extra visits and guests are charged: the card terms say up to USD 35 a visit, the product page FAQ says USD 27.",
+      "source": 1
+    }
+  ],
+  "other_benefits": [
+    {
+      "type": "golf",
+      "description": "One complimentary golf game and one coaching session a month at listed courses in India, booked at least 4 days ahead through the bank's golf partner; convenience charges still apply.",
+      "source": 1
+    },
+    {
+      "type": "insurance",
+      "description": "Air accident cover of Rs 1 crore on international flights paid for with the card, overseas emergency medical cover of USD 25,000 (USD 100 deductible), and baggage, flight-delay and lost-card cover. Primary cardholder; needs a card purchase of Rs 499 or more in the 30 days before the loss.",
+      "source": 1
+    }
+  ],
+  "eligibility": {
+    "min_income_salaried_monthly_inr": 200000,
+    "min_itr_self_employed_annual_inr": null,
+    "invite_only": false,
+    "note": "The tariff sheet lists a qualifying gross monthly income of Rs 2,00,000 for Ultimate; the product page itself only asks for a stable monthly income, age 21-65 and residence in a sourcing city. Applications are taken at branches or through the contact centre."
+  },
+  "community_notes": [
+    {
+      "type": "gotcha",
+      "note": "The most common complaint by far is the voucher catalogue: vouchers are the only way to use points, the list for Ultimate holders keeps shrinking, and widely used brands (electronics, travel and fashion names) have been dropped, so the Rs 1 per point is only as good as the brands left.",
+      "source": 4,
+      "reported": null,
+      "issuer_confirmed": null
+    },
+    {
+      "type": "tip",
+      "note": "The Rs 99 plus GST handling charge is taken on every redemption, and points on add-on cards are redeemed (and charged) separately; cardholders suggest pooling points to the primary card and redeeming in fewer, larger lots.",
+      "source": 4,
+      "reported": null,
+      "issuer_confirmed": true
+    },
+    {
+      "type": "tip",
+      "note": "Several cardholders report getting the renewal fee waived or reversed by calling customer care and negotiating, although nothing of the kind is published and the issuer's FAQ says the fee is payable every year.",
+      "source": 4,
+      "reported": null,
+      "issuer_confirmed": false
+    },
+    {
+      "type": "devaluation",
+      "note": "Federal Bank's board approved buying a portfolio of Standard Chartered's India credit cards, reported as mainly customers who hold only a card. Readers report receiving migration notices in mid-2026 with little follow-up detail, and worry about what happens to Ultimate points and benefits after the move.",
+      "source": 5,
+      "reported": "2026-04-30",
+      "issuer_confirmed": null
+    },
+    {
+      "type": "service_issue",
+      "note": "Applicants without an existing relationship describe applications stuck in processing or rejected; the usual advice is to hold another Standard Chartered card or a priority account first.",
+      "source": 4,
+      "reported": null,
+      "issuer_confirmed": null
+    },
+    {
+      "type": "gotcha",
+      "note": "Holders note that the renewal points (5,000) do not cover the renewal fee once GST is added, unlike the joining bonus, and that much everyday spend now falls into the reduced 3-points categories.",
+      "source": 4,
+      "reported": null,
+      "issuer_confirmed": true
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.sc.bank.in/credit-cards/ultimate-card/",
+      "title": "Standard Chartered Ultimate Credit Card product page and FAQs",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://av.sc.bank.in/content/docs/in-ultimate-credit-card-tnc.pdf",
+      "title": "Standard Chartered Ultimate Credit Card Terms and Conditions (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.sc.bank.in/credit-cards/tariffs-and-charges/",
+      "title": "Standard Chartered credit card tariffs and charges",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://av.sc.bank.in/content/docs/in-common-stmnt-reverse-ultimate.pdf",
+      "title": "Standard Chartered Ultimate most important document and tariff of charges (PDF)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.cardexpert.in/standard-chartered-ultimate-review/",
+      "title": "CardExpert: Standard Chartered Ultimate Credit Card review and reader comments",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.cardexpert.in/?p=18619",
+      "title": "CardExpert: Federal Bank to acquire Standard Chartered's select credit card customers in India, with reader comments",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "Status is active because the issuer's product page still invites applications (branch or contact centre) and the card is on the current fee table; the reported sale of part of the card portfolio to Federal Bank is not mentioned in any issuer document read and is recorded only under community_notes. The product page says the card is issued on Mastercard; the card terms still carry a Visa domestic lounge section (same 4 visits a quarter, Rs 2 validation charge), presumably for older Visa cards. The duty-free 5% is rupee cashback on a points card; it is recorded as a percent rule, which values correctly only because one point is also Rs 1. Expiry of 3 years and the points on joining and renewal are from the tariff sheet (sources[3]) and card terms. milestones is empty because no document read describes one. Issuer documents state no fee on wallet loads, utilities, education or gaming; only the rent fee was found. TechnoFino threads refused automated fetching and Reddit could not be searched, so community notes rest on CardExpert's review, its article on the Federal Bank deal, and their reader comments."
+}

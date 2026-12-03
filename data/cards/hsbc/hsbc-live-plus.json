@@ -1,0 +1,481 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "hsbc-live-plus",
+  "issuer": "hsbc",
+  "name": "HSBC Live+ Credit Card",
+  "status": "active",
+  "networks": [
+    "visa"
+  ],
+  "tier": "entry",
+  "cobrand_partner": null,
+  "upi_enabled": null,
+  "summary": "Cashback card: 10% on dining, food delivery, groceries, shopping and utilities up to Rs 1,200 a month, and uncapped 1.5% on most other domestic spend. Amazon, Flipkart and Myntra earn only 1.5%; international spend earns no base cashback but carries a 1.99% forex markup.",
+  "fees": {
+    "joining": {
+      "amount_inr": 999,
+      "gst_extra": true
+    },
+    "annual": {
+      "amount_inr": 999,
+      "gst_extra": true,
+      "note": "Charged at the end of each anniversary year."
+    },
+    "annual_waiver": {
+      "spend_inr": 200000,
+      "period": "card_year",
+      "note": "Fee and its GST are reversed in the next statement when eligible spend across primary and add-on cards in the anniversary year exceeds Rs 2,00,000. The documents read do not define which spends are ineligible."
+    },
+    "forex_markup_pct": 1.99,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 45,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 500
+    },
+    "late_payment": null,
+    "reward_redemption_fee_inr": null,
+    "note": "Late payment fee is verified but cannot be written as slabs: it equals 100% of the minimum payment due, with a floor of Rs 250 and a ceiling of Rs 1,200 a month, charged only if the minimum is still unpaid 3 days after the due date. No redemption fee is recorded because cashback is credited automatically. Figures from the MITC dated 07/26 (sources[2]) and the Key Fact Statement (sources[3]).",
+    "source": 2
+  },
+  "reward_currency": {
+    "type": "cashback",
+    "name": "Cashback",
+    "default_value_inr": 1,
+    "default_value_basis": "Cashback credited to the card account at face value",
+    "redemption_options": [
+      {
+        "route": "Automatic credit to card account",
+        "value_inr": 1,
+        "note": "Posted within 45 days of the statement date."
+      }
+    ],
+    "expiry_months": null,
+    "never_expires": true,
+    "note": "There is no points programme on this card. Cashback on reversed or cancelled purchases is recovered from the next statement. Accrued cashback is forfeited if the card is closed."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "1.5% cashback on most other spend, uncapped",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 1.5
+      },
+      "min_transaction_inr": null,
+      "conditions": [
+        "The category of a purchase is decided only by the merchant category code (MCC).",
+        "International spend earns no 1.5% cashback (see exclusions)."
+      ],
+      "source": 1
+    },
+    {
+      "id": "accelerated",
+      "label": "10% cashback on dining, food delivery, groceries, shopping and utilities",
+      "match": {
+        "categories": [
+          "dining",
+          "food_delivery",
+          "groceries",
+          "online_shopping",
+          "fashion",
+          "electronics",
+          "department_stores",
+          "utilities",
+          "telecom"
+        ],
+        "detail": "MCC list in the service guide. Groceries: 5411, 5422, 5441, 5451, 5462, 5499, 5921. Restaurants (covers dining and food delivery): 5811-5814. Utilities: 4900 and 4814 (telecom services). Shopping: about 45 retail MCCs including 4812, 5311, 5331, 5399, 5611-5699 clothing codes, 5732, 5735, 5941, 5945, 5964-5969, 5977 and 5999. Whether a quick-commerce or marketplace purchase qualifies depends on the MCC it is billed under."
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 10
+      },
+      "includes_base": true,
+      "caps": [
+        {
+          "amount": 1200,
+          "unit": "inr",
+          "period": "month",
+          "beyond_cap": "no_reward",
+          "note": "One Rs 1,200 ceiling across all 10% categories. 'no_reward' beyond the cap is inferred from the worked example on the product page, where 10%-category spend past the cap adds nothing. The documents do not say whether 'month' means calendar month or statement cycle."
+        }
+      ],
+      "min_transaction_inr": null,
+      "conditions": [
+        "Whether the 10% rate applies to international transactions in these categories is not stated."
+      ],
+      "source": 1
+    },
+    {
+      "id": "amazon_flipkart_myntra",
+      "label": "Amazon, Flipkart and Myntra: 1.5% only (carved out of the 10% shopping category)",
+      "match": {
+        "merchants": [
+          "amazon",
+          "flipkart",
+          "myntra"
+        ]
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 1.5
+      },
+      "includes_base": true,
+      "min_transaction_inr": null,
+      "source": 1
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "International spend (no 1.5% cashback)",
+      "match": {
+        "all_spend": true,
+        "modes": [
+          "international"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "Removed when the forex markup was cut to 1.99%. The product-page footnote dates this from 26 July 2026. Only the 1.5% rate is named; the issuer does not say whether 10% categories still earn abroad.",
+      "source": 4,
+      "effective_from": "2026-07-26"
+    },
+    {
+      "label": "Fuel",
+      "match": {
+        "categories": [
+          "fuel"
+        ],
+        "detail": "MCC 5172, 5541, 5542, 5552, 5983"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 4
+    },
+    {
+      "label": "E-wallet loads",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "MCC 6540"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 4
+    },
+    {
+      "label": "Rent, property management and rental commissions",
+      "match": {
+        "categories": [
+          "rent"
+        ],
+        "detail": "MCC 6513, 7012, 7349"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 4
+    },
+    {
+      "label": "Education",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "detail": "MCC 8211, 8220, 8241, 8244, 8249, 8299, 8351"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 4
+    },
+    {
+      "label": "Government and tax payments",
+      "match": {
+        "categories": [
+          "government"
+        ],
+        "detail": "MCC 9211, 9222, 9223, 9311, 9399, 9402, 9405, 9950"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 4
+    },
+    {
+      "label": "Insurance",
+      "match": {
+        "categories": [
+          "insurance"
+        ],
+        "detail": "MCC 5960, 6300"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 4
+    },
+    {
+      "label": "Jewellery and antiques",
+      "match": {
+        "categories": [
+          "jewellery"
+        ],
+        "detail": "MCC 5094, 5932, 5937, 5944"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 4
+    },
+    {
+      "label": "Gambling",
+      "match": {
+        "categories": [
+          "gaming"
+        ],
+        "detail": "Only MCC 7995 (betting and gambling) is named; other gaming MCCs are not listed."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 4
+    },
+    {
+      "label": "Tolls and bridge fees",
+      "match": {
+        "categories": [
+          "tolls"
+        ],
+        "detail": "MCC 4784"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 4
+    },
+    {
+      "label": "Cash withdrawals, quasi-cash, credit repayments and money transfers",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ],
+        "detail": "MCC 6010, 6011, 6012, 6051 and money transfers 4829"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 4
+    },
+    {
+      "label": "Instant EMI transactions",
+      "match": {
+        "categories": [
+          "emi"
+        ],
+        "detail": "Treated as a loan; cashback is not reinstated if the EMI is later cancelled or pre-closed."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent and related payments processing fee",
+      "match": {
+        "categories": [
+          "rent"
+        ],
+        "detail": "The MITC does not list the MCCs the fee applies to."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 0,
+    "min_txn_inr": null,
+    "max_txn_inr": null,
+    "cap_inr": null,
+    "cap_period": null,
+    "note": "Confirmed none: the Key Fact Statement marks the fuel surcharge waiver as not applicable for Live+ (the 1% surcharge applies). pct 0 is used because null would mean unverified.",
+    "source": 3
+  },
+  "milestones": [],
+  "welcome_benefits": [
+    {
+      "benefit": "Rs 1,000 cashback",
+      "value_inr": 1000,
+      "condition": "Download and log on to the HSBC India app and spend Rs 25,000 within 30 days of card issuance. For cards applied for between 26 July and 31 December 2026; credited within 60 days after the 30-day window. Cannot be combined with another welcome offer.",
+      "source": 6
+    },
+    {
+      "benefit": "Rs 250 Amazon eGift voucher",
+      "value_inr": 250,
+      "condition": "Online application completed with video KYC and card issued, 1 January 2026 to 31 March 2027.",
+      "source": 0
+    }
+  ],
+  "lounge_access": [
+    {
+      "type": "domestic_airport",
+      "visits": 2,
+      "unlimited": false,
+      "period": "calendar_year",
+      "program": "Visa Airport Lounge Access Program",
+      "spend_condition_inr": null,
+      "spend_condition_period": null,
+      "guest_visits": 0,
+      "note": "At most one complimentary visit in each six-month period. Add-on cardholders have their own entitlement. A Rs 2 validation charge is taken.",
+      "source": 5
+    },
+    {
+      "type": "international_airport",
+      "visits": 1,
+      "unlimited": false,
+      "period": "calendar_year",
+      "program": "Dedicated Live+ benefits platform run by Thriwe",
+      "spend_condition_inr": null,
+      "spend_condition_period": null,
+      "guest_visits": null,
+      "note": "Lounges outside India only; claimed through the benefits microsite. Programme stated as valid until 31 August 2027. The service guide dates the 2 domestic + 1 international structure from 1 September 2026.",
+      "source": 5
+    }
+  ],
+  "other_benefits": [
+    {
+      "type": "other",
+      "description": "Rs 250 cashback in a calendar quarter when contactless fuel purchases (MCC 5541, 5542, 5983; Rs 1,000 to Rs 5,000 each, domestic) total Rs 10,000 or more. Offer window 26 July to 31 December 2026.",
+      "source": 7
+    },
+    {
+      "type": "dining_program",
+      "description": "The Live+ Reserve (DineWithTimesPrime): curated menus and complimentary beverages or desserts at selected restaurants, plus Times Prime lifestyle offers, from 1 August 2026.",
+      "source": 0
+    },
+    {
+      "type": "movies",
+      "description": "Buy-one-get-one cinema tickets through the District app and through BookMyShow, plus 10% off live events on BookMyShow.",
+      "source": 0
+    },
+    {
+      "type": "travel",
+      "description": "One complimentary 1 GB global eSIM pack per calendar year (valid 7 days) and 20% off top-ups; Visa Infinite offers such as ITC Hotels, Avis and airport meet-and-assist are fulfilled by Visa and may change.",
+      "source": 4
+    },
+    {
+      "type": "insurance",
+      "description": "Lost-card misuse cover up to Rs 1,00,000, from 24 hours before to 7 days after reporting the loss (insurer: ICICI Lombard; primary cardholder).",
+      "source": 1
+    }
+  ],
+  "eligibility": {
+    "min_income_salaried_monthly_inr": 50000,
+    "min_itr_self_employed_annual_inr": 1200000,
+    "invite_only": false,
+    "note": "Issuer states annual income of Rs 6,00,000 (salaried; shown here as Rs 50,000 a month) or Rs 12,00,000 (self-employed), age 18-65 salaried or 25-65 self-employed, and residence in one of about 21 listed cities."
+  },
+  "community_notes": [
+    {
+      "type": "devaluation",
+      "note": "Forum and blog coverage of the 26 July 2026 revision: taken away were cashback on hospitals (MCC 8062) and local bus or metro transit (MCC 4111), the 1.5% on international spend, and the earlier lounge benefit (now two domestic visits a year, one per six months); added were shopping and utilities at 10%, a cap raised from Rs 1,000 to Rs 1,200, one international lounge visit and the Visa Infinite platform.",
+      "source": 8,
+      "reported": null,
+      "issuer_confirmed": true
+    },
+    {
+      "type": "gotcha",
+      "note": "Cardholders report that gift cards bought through apps such as CRED and Magicpin stopped earning 10% after a gift-shop merchant code was dropped from the accelerated list. The current service guide's 10% list has no gift-shop code, but no issuer document describes the removal.",
+      "source": 10,
+      "reported": null,
+      "issuer_confirmed": null
+    },
+    {
+      "type": "tip",
+      "note": "Individual cardholders report receiving 10% on Blinkit, on Paytm, and at retailers such as Vijay Sales and Pothys, while direct Amazon and Flipkart purchases get only 1.5%. Results depend on the MCC the payment is billed under, so a small test purchase is advised.",
+      "source": 10,
+      "reported": null,
+      "issuer_confirmed": null
+    },
+    {
+      "type": "tip",
+      "note": "A couple of cardholders say cashback usually appears about two days after the statement is generated, well inside the 45 days the issuer allows itself.",
+      "source": 10,
+      "reported": null,
+      "issuer_confirmed": null
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.hsbc.bank.in/credit-cards/products/live-plus/",
+      "title": "HSBC Live+ Credit Card product page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hsbc.bank.in/content/dam/hsbc/in/documents/credit-cards/live-plus-credit-card-services-guide.pdf",
+      "title": "HSBC Live+ Credit Card Service Guide with cashback MCC table (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hsbc.bank.in/content/dam/hsbc/in/documents/platinum_mostimp_tnc.pdf",
+      "title": "Important Terms and Conditions, HSBC Platinum and Live+ Credit Cards, 07/26 (PDF)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hsbc.bank.in/content/dam/hsbc/in/documents/credit-card-key-fact-statement.pdf",
+      "title": "HSBC Credit Card Key Fact Statement (PDF)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hsbc.bank.in/content/hsbc/in/en_in.dpws-footnotes.json",
+      "title": "HSBC India website footnotes file (text of the Live+ product page footnotes: cashback exclusions, shopping carve-out, international cashback, lounge)",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hsbc.bank.in/content/dam/hsbc/in/documents/offers/myntra-launch-offer-liveplus-tncs.pdf",
+      "title": "HSBC Live+ domestic lounge, international lounge and global eSIM terms (PDF; linked from the lounge footnote)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hsbc.bank.in/content/dam/hsbc/in/documents/credit-cards/live-plus-welcome-cashback.pdf",
+      "title": "Live+ welcome cashback offer terms (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hsbc.bank.in/content/dam/hsbc/in/documents/credit-cards/offers/visa-platinum-and-liveplus-fuel-contactless-offer-tncs.pdf",
+      "title": "Visa Platinum and Live+ fuel contactless offer terms (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.desidime.com/discussions/hsbc-live-credit-card-devaluation-changes-2128779",
+      "title": "DesiDime: HSBC Live+ credit card devaluation changes",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://cardinsider.com/blog/hsbc-live-plus-credit-card-major-revaluation/",
+      "title": "Card Insider: HSBC Live+ Credit Card major revaluation (blog, 4 July 2026)",
+      "kind": "third_party",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.desidime.com/discussions/hsbc-live-card-maximize-2145452",
+      "title": "DesiDime: HSBC Live+ Card, maximise your 10% cashback (post revaluation)",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "Zero-cashback groups with no category id, so not in exclusions[]: business-to-business MCCs (about 36 codes such as 5045, 5065, 5111, 7311, 7372, 7399), security brokers (6211), collection agencies (7322), charity (8398, 8641), wholesale clubs (5300), hospitals (8062 only; medicines earn 1.5% in the issuer's example) and local bus or subway transit (4111 only; other rail and bus codes are not listed). The issuer gives two dates for the 2026 changes: the page footnote dates the end of international cashback from 26 July 2026, the service guide dates the lounge structure from 1 September 2026. Late fee and the absent fuel waiver are explained in fees.note and fuel_surcharge_waiver.note. Network is Visa (Visa Infinite platform) per the page and Key Fact Statement. A Starbucks welcome discount of Rs 200 is shown on the page but its terms were not read. milestones is empty because no spend milestone is described in any document read; the fuel contactless offer is listed under other_benefits. TechnoFino threads on this card refused automated fetching and Reddit could not be searched, so community notes rest on DesiDime and one card blog; forum post dates were shown only as relative ages and are left null."
+}

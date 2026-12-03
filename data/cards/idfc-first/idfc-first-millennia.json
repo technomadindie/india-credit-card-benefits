@@ -1,0 +1,600 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "idfc-first-millennia",
+  "issuer": "idfc-first",
+  "name": "IDFC FIRST Millennia Credit Card",
+  "status": "active",
+  "networks": [],
+  "tier": "entry",
+  "cobrand_partner": null,
+  "upi_enabled": true,
+  "summary": "Lifetime-free card with zero forex markup: 10 points per ₹200 on dining, travel and international spend, 3 per ₹200 elsewhere and 1 per ₹200 on utilities, insurance, railways and FASTag. Each point is worth ₹0.25.",
+  "fees": {
+    "joining": {
+      "amount_inr": 0,
+      "gst_extra": null,
+      "note": "Lifetime free: the issuer states no joining fee."
+    },
+    "annual": {
+      "amount_inr": 0,
+      "gst_extra": null,
+      "note": "Lifetime free: the issuer states no annual fee and no spend condition."
+    },
+    "annual_waiver": null,
+    "forex_markup_pct": 0,
+    "interest_monthly_pct": 3.85,
+    "interest_annual_pct": 46.2,
+    "cash_advance": {
+      "pct": 0,
+      "min_inr": 199
+    },
+    "late_payment": null,
+    "reward_redemption_fee_inr": 99,
+    "note": "Zero joining, annual and forex figures are issuer-stated, not gaps; annual_waiver is null because there is no fee to waive. Interest is the top of the issuer's range of 0.71%-3.85% a month (8.5%-46.2% a year), set per customer; if the minimum due is missed, overdue interest is 3.99% a month (47.88% a year). Cash advance is a flat ₹199 per withdrawal with no percentage component, and the issuer advertises no interest on cash withdrawals for up to 45 days. late_payment is null only because the schema's slabs cannot hold a formula: the fee is 15% of the total amount due (less payments received before the due date), minimum ₹100, maximum ₹1,300, and nil when the amount due is under ₹100. Over-limit fee is 2.5% of the over-limit amount, minimum ₹550. Redemption fee is ₹99 per redemption. Add-on cards cost ₹499 to join and ₹499 a year; the optional FIRST Digital RuPay add-on for UPI costs ₹199 to join and ₹199 a year. GST at 18% is extra on all fees and interest. Forex markup is nil in the MITC and on the product page. All from the MITC (sources[2]) and the product page (sources[0]).",
+    "source": 2
+  },
+  "reward_currency": {
+    "type": "points",
+    "name": "Reward Points",
+    "default_value_inr": 0.25,
+    "default_value_basis": "Paying with points at online checkout or partner stores, or for flights and hotels in the IDFC FIRST app (1 point = ₹0.25)",
+    "redemption_options": [
+      {
+        "route": "Pay with points at online checkout and partner stores",
+        "value_inr": 0.25,
+        "note": "₹99 plus GST is charged per redemption."
+      },
+      {
+        "route": "Flights and hotels in the IDFC FIRST Bank mobile app",
+        "value_inr": 0.25,
+        "note": "Points can cover up to 70% of the booking value; the rest goes on the card. At most 1,00,000 points a calendar month and 2,00,000 a calendar year can be redeemed this way."
+      },
+      {
+        "route": "Offers and vouchers on the FIRST Rewards site",
+        "value_inr": null,
+        "note": "Value per point by this route was not confirmed."
+      }
+    ],
+    "expiry_months": 24,
+    "never_expires": false,
+    "note": "Points are valid for 24 months from the date of credit, a change effective 18 June 2026 (points earned from the July 2026 statement cycle onward); balances held at that time stay valid until the mid-2028 cycle."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "3X: 3 Reward Points per ₹200 on all other eligible spend",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 3,
+        "per_inr": 200,
+        "whole_blocks_only": null
+      },
+      "min_transaction_inr": null,
+      "conditions": [
+        "Points accrue only on spend up to the assigned credit limit in a billing cycle; spend beyond it (including limit freed up by repayments and reused in the same cycle) earns nothing. Spends are counted first-in-first-out, net of refunds.",
+        "Points are credited at statement generation and are withheld or reversed for a cycle if the minimum amount due is not paid by the due date.",
+        "Spends made on the cardholder's birthday earn 10X (10 points per ₹200); the schema has no date-based match, so this is not a separate rule.",
+        "The issuer states one point per ₹200 spent in a transaction; it does not say outright for this card that smaller transactions earn nothing."
+      ],
+      "source": 0
+    },
+    {
+      "id": "dining_travel_10x",
+      "label": "10X: 10 Reward Points per ₹200 on dining, food delivery and travel",
+      "match": {
+        "categories": [
+          "dining",
+          "food_delivery",
+          "flights",
+          "hotels",
+          "travel_agencies",
+          "holiday_packages"
+        ],
+        "modes": [
+          "online",
+          "offline",
+          "international"
+        ],
+        "detail": "Dining (including food delivery): MCC 5812, 5813, 5814. Travel: MCC 3000-3350 (airlines), 3501-3853 and 7011 (hotels), 4511 (airlines), 4722 and 4723 (travel agencies and tour operators). Decided by the merchant's MCC. holiday_packages is included on the reading that tour operators fall under MCC 4722. UPI payments are left out because the issuer describes a separate UPI earn structure."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 10,
+        "per_inr": 200,
+        "whole_blocks_only": null
+      },
+      "includes_base": true,
+      "min_transaction_inr": null,
+      "conditions": [
+        "Applies from the first eligible transaction; the earlier requirement of ₹20,000 spend in the billing cycle was removed on 18 June 2026."
+      ],
+      "effective_from": "2026-06-18",
+      "source": 1
+    },
+    {
+      "id": "international_10x",
+      "label": "10X: 10 Reward Points per ₹200 on international purchases",
+      "match": {
+        "all_spend": true,
+        "modes": [
+          "international"
+        ],
+        "detail": "Transactions at merchants located outside India."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 10,
+        "per_inr": 200,
+        "whole_blocks_only": null
+      },
+      "includes_base": true,
+      "min_transaction_inr": null,
+      "conditions": [
+        "Not for rent and property management, government services, education, wallet loads, utilities, insurance, railways or FASTag, which stay on their own lower rates."
+      ],
+      "effective_from": "2026-06-18",
+      "source": 1
+    },
+    {
+      "id": "low_rate_1x",
+      "label": "1X: 1 Reward Point per ₹200 on utilities, insurance, railways and FASTag",
+      "match": {
+        "categories": [
+          "utilities",
+          "insurance",
+          "rail_bus",
+          "tolls"
+        ],
+        "detail": "Utility bill payments, insurance premiums, railway spends and FASTag recharges, whether paid by card or UPI. rail_bus is broader than the issuer wording (railways only; buses are not named) and tolls stands for FASTag recharges. Mobile and telecom bills are not placed here: the MITC fee table counts telecom MCCs (4814, 4816, 4899) as utilities, but the reward terms do not say whether they earn 1X."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 1,
+        "per_inr": 200,
+        "whole_blocks_only": null
+      },
+      "includes_base": true,
+      "min_transaction_inr": null,
+      "source": 1
+    },
+    {
+      "id": "no_10x_categories",
+      "label": "3X only (never 10X): rent, government, education and wallet loads",
+      "match": {
+        "categories": [
+          "rent",
+          "real_estate",
+          "government",
+          "education",
+          "wallet_load"
+        ],
+        "modes": [
+          "online",
+          "offline",
+          "international"
+        ],
+        "detail": "Rental and property management, government services, education and wallet loads earn the 3X rate and are kept out of the 10X rate even when the merchant is international."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 3,
+        "per_inr": 200,
+        "whole_blocks_only": null
+      },
+      "includes_base": true,
+      "min_transaction_inr": null,
+      "source": 0
+    },
+    {
+      "id": "upi_small",
+      "label": "UPI (FIRST Digital RuPay add-on): 1 Reward Point per ₹200 on transactions up to ₹2,000",
+      "match": {
+        "all_spend": true,
+        "modes": [
+          "upi"
+        ],
+        "detail": "UPI payments made through the FIRST Digital RuPay Credit Card linked to this card."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 1,
+        "per_inr": 200,
+        "whole_blocks_only": null
+      },
+      "includes_base": true,
+      "min_transaction_inr": null,
+      "max_transaction_inr": 2000,
+      "conditions": [
+        "UPI transactions above ₹2,000 earn 3 points per ₹200 (the base rule).",
+        "Utilities, insurance, railways and FASTag paid by UPI earn 1 point per ₹200 whatever the amount.",
+        "The issuer documents do not say that dining or travel paid by UPI earn 10X; they are treated here as following the UPI structure."
+      ],
+      "source": 1
+    },
+    {
+      "id": "app_hotels_bonus",
+      "label": "Hotels booked in the IDFC FIRST app: 40 bonus points per ₹200 (\"20% bonus\") on top of the usual earn",
+      "match": {
+        "categories": [
+          "hotels"
+        ],
+        "via": {
+          "type": "issuer_portal",
+          "name": "FIRST Rewards Gallery / Travel & Shop (IDFC FIRST Bank mobile app)"
+        }
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 40,
+        "per_inr": 200,
+        "whole_blocks_only": null
+      },
+      "includes_base": false,
+      "caps": [
+        {
+          "amount": 8000,
+          "unit": "reward_units",
+          "period": "month",
+          "shared_with": [
+            "app_flights_bonus"
+          ],
+          "beyond_cap": "base_rate",
+          "note": "Calendar month, per card account; counts bonus points only, across hotel and flight bookings together."
+        }
+      ],
+      "conditions": [
+        "Paid in full on the card: bookings part-paid with points, EMI bookings and bookings later converted to EMI get no bonus.",
+        "Bonus points are credited by the 5th of the month after travel or hotel check-in is completed.",
+        "Meant for bookings for the cardholder and immediate family; the bank can claw back bonus points on other bookings.",
+        "The issuer quotes the bonus as a percentage in points, on a scale where the 10X rate (10 points per Rs 200) is called 5%; the per-Rs-200 figure here is converted on that scale.",
+        "The usual earn on these bookings is the card's travel rate (10 points per ₹200), not the 3X base rule, so the issuer's stated total is up to 50 points per ₹200."
+      ],
+      "source": 3,
+      "stacks_on": "direct"
+    },
+    {
+      "id": "app_flights_bonus",
+      "label": "Flights booked in the IDFC FIRST app: 20 bonus points per ₹200 (\"10% bonus\") on top of the usual earn",
+      "match": {
+        "categories": [
+          "flights"
+        ],
+        "via": {
+          "type": "issuer_portal",
+          "name": "FIRST Rewards Gallery / Travel & Shop (IDFC FIRST Bank mobile app)"
+        }
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 20,
+        "per_inr": 200,
+        "whole_blocks_only": null
+      },
+      "includes_base": false,
+      "caps": [
+        {
+          "amount": 8000,
+          "unit": "reward_units",
+          "period": "month",
+          "shared_with": [
+            "app_hotels_bonus"
+          ],
+          "beyond_cap": "base_rate",
+          "note": "Calendar month, per card account; counts bonus points only, across hotel and flight bookings together."
+        }
+      ],
+      "conditions": [
+        "Paid in full on the card: bookings part-paid with points, EMI bookings and bookings later converted to EMI get no bonus.",
+        "Bonus points are credited by the 5th of the month after travel or hotel check-in is completed.",
+        "Meant for bookings for the cardholder and immediate family; the bank can claw back bonus points on other bookings.",
+        "The issuer quotes the bonus as a percentage in points, on a scale where the 10X rate (10 points per Rs 200) is called 5%; the per-Rs-200 figure here is converted on that scale.",
+        "The usual earn on these bookings is the card's travel rate (10 points per ₹200), not the 3X base rule, so the issuer's stated total is up to 30 points per ₹200."
+      ],
+      "source": 3,
+      "stacks_on": "direct"
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Fuel",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "The fuel surcharge waiver applies instead.",
+      "source": 0
+    },
+    {
+      "label": "EMI transactions and spends converted to EMI",
+      "match": {
+        "categories": [
+          "emi"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 0
+    },
+    {
+      "label": "Cash withdrawals",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ],
+        "detail": "Fees and charges also earn nothing."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 0
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent and property management fee",
+      "match": {
+        "categories": [
+          "rent"
+        ],
+        "detail": "MCC 6513; domestic transactions only."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Minimum fee of ₹249 per transaction (the schema has no minimum-fee field). The fee is not refunded if the payment is reversed.",
+      "source": 2
+    },
+    {
+      "label": "Utility spends above ₹20,000 in a statement cycle",
+      "match": {
+        "categories": [
+          "utilities",
+          "telecom"
+        ],
+        "detail": "MCC 4814, 4816, 4899, 4900 (utilities plus telecom, cable and network services)."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 20000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the cycle's total utility spend once it crosses the threshold; nothing is charged below it.",
+      "source": 2
+    },
+    {
+      "label": "Fuel spends above ₹30,000 in a statement cycle",
+      "match": {
+        "categories": [
+          "fuel"
+        ],
+        "detail": "MCC 5172, 5541, 5542, 5983."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 30000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the cycle's total fuel spend once it crosses the threshold.",
+      "source": 2
+    },
+    {
+      "label": "Passenger railway spends above ₹25,000 in a statement cycle",
+      "match": {
+        "categories": [
+          "rail_bus"
+        ],
+        "detail": "MCC 4111 and 4112 only; rail_bus is broader than this."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 25000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the cycle's total railway spend once it crosses the threshold, in addition to any booking-platform convenience fee.",
+      "source": 2
+    },
+    {
+      "label": "Tolls and bridges spends above ₹10,000 in a statement cycle",
+      "match": {
+        "categories": [
+          "tolls"
+        ],
+        "detail": "MCC 4784."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 10000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on the cycle's total toll spend once it crosses the threshold.",
+      "source": 2
+    },
+    {
+      "label": "Education payments through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps"
+        },
+        "detail": "MCC 8211, 8220, 8241, 8244, 8249, 8299."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Minimum fee of ₹249 per transaction (the schema has no minimum-fee field).",
+      "source": 2
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": 200,
+    "max_txn_inr": 5000,
+    "cap_inr": 200,
+    "cap_period": "statement_cycle",
+    "note": "At fuel stations in India. The MITC caps the waiver per statement cycle; the product page says per month. GST on the surcharge is not refunded.",
+    "source": 2
+  },
+  "welcome_benefits": [
+    {
+      "benefit": "₹500 gift voucher from a choice of brands",
+      "reward_units": null,
+      "value_inr": 500,
+      "condition": "Spend ₹5,000 on the primary card within 30 days of card generation. UPI, add-on card, wallet load, EMI-converted and ATM cash transactions do not count. The voucher is picked in the mobile app within 90 days of the intimation.",
+      "source": 0
+    },
+    {
+      "benefit": "5% cashback, up to ₹1,000, on the first EMI conversion",
+      "reward_units": null,
+      "value_inr": 1000,
+      "condition": "First EMI conversion within 30 days of card generation; value shown is the maximum. Paid within 90 days of the offer end date; gold and jewellery purchases cannot be converted.",
+      "source": 0
+    }
+  ],
+  "lounge_access": [
+    {
+      "type": "railway",
+      "visits": 4,
+      "unlimited": false,
+      "period": "quarter",
+      "program": null,
+      "spend_condition_inr": 20000,
+      "spend_condition_period": "month",
+      "guest_visits": null,
+      "note": "Spend ₹20,000 in a calendar month to use the benefit in the following month.",
+      "source": 0
+    }
+  ],
+  "other_benefits": [
+    {
+      "type": "movies",
+      "description": "25% off movie tickets, up to ₹100, once a month on the District by Zomato app. Needs at least one card transaction in the previous calendar month.",
+      "source": 0
+    },
+    {
+      "type": "other",
+      "description": "Roadside assistance for a car or two-wheeler anywhere in India, up to four times a year (issuer values it at ₹1,399). The card must have been used in the previous 30 days.",
+      "source": 4
+    },
+    {
+      "type": "insurance",
+      "description": "Personal accident cover of ₹2 lakh and lost card liability cover of ₹25,000, valid if the card was used in the previous 30 days.",
+      "source": 0
+    },
+    {
+      "type": "emi",
+      "description": "Instant EMI conversion of online transactions on the bank OTP page, and EMI conversion of other eligible transactions.",
+      "source": 0
+    }
+  ],
+  "eligibility": {
+    "min_income_salaried_monthly_inr": null,
+    "min_itr_self_employed_annual_inr": null,
+    "invite_only": false,
+    "note": "The product page gives one criterion, annual income of ₹3 lakh or more, without separating salaried and self-employed applicants, so the two numeric fields are left null."
+  },
+  "sources": [
+    {
+      "url": "https://www.idfcfirst.bank.in/credit-card/millennia",
+      "title": "IDFC FIRST Bank FIRST Millennia Credit Card product page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/credit-card/FIRST-Millennia-Credit-Card-Communication-May-26.pdf",
+      "title": "Cardholder notice on FIRST Millennia Credit Card reward changes effective 18 June 2026 (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/credit-card/MITC-Document-Customer.pdf",
+      "title": "IDFC FIRST Bank Credit Cards Most Important Terms and Conditions and Schedule of Charges (PDF)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/credit-card/first-millennia-tnc-travel-and-shop.pdf",
+      "title": "FIRST Millennia terms for bonus Reward Points and redemption on app travel bookings (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.idfcfirst.bank.in/content/dam/IDFCFirstBank/credit-cards/FIRSTMillenniaCreditCard/FIRST-Millennia-Privileges.pdf",
+      "title": "FIRST Millennia Credit Card Privileges terms (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.idfcfirst.bank.in/content/dam/idfcfirstbank/pdf/cards/IDFC-FIRST-Millennia-2024.pdf",
+      "title": "FIRST Millennia Credit Card product usage guide (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.desidime.com/discussions/idfc-credit-card-devalued-rp-2109203",
+      "title": "DesiDime discussion: IDFC credit card reward point changes from 18 June 2026",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://desidime.com/discussions/idfc-credit-cards-devaluation",
+      "title": "DesiDime discussion: IDFC FIRST Bank credit cards devaluation (2024 thread, updated 2026)",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://cardinsider.com/blog/idfc-credit-cards-hit-another-major-devaluation/",
+      "title": "Card Insider: IDFC credit cards hit another major devaluation (12 May 2026)",
+      "kind": "third_party",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "The earn structure changed on 18 June 2026: 10X on dining, travel and international spend now applies from the first transaction, replacing the earlier rule that unlocked 10X only on spend above ₹20,000 in a billing cycle, so there is no spend-threshold tier to record. Where issuer documents disagree, the MITC and the live product page are followed over the May 2026 cardholder notice. The MITC lists no issuer fee on wallet loads or online gaming. Milestones are omitted: none appears in any issuer document read, but no document says so outright. Limited-period UPI activation cashback (₹50 on each of the first four UPI transactions) is not recorded. The card network is not named in any issuer document read, so networks is empty (unverified, not \"none\"); UPI works only through the separate FIRST Digital RuPay add-on card. The exclusion of rent, government, education and wallet loads from 10X is stated in the FIRST Select FAQ and the FIRST Wealth reward terms; for this card it rests on the shared notice wording (\"as defined below\") and those sister-card documents. Guest and programme details for the railway lounge could not be read from the privileges PDF (text is embedded as images). The tier is a judgement, not an issuer label.",
+  "community_notes": [
+    {
+      "type": "devaluation",
+      "note": "Cardholders flag the 18 June 2026 change as a cut: points that used to stay valid indefinitely now lapse 24 months after credit (existing balances included), and no points accrue on spend beyond the credit limit in a billing cycle.",
+      "source": 6,
+      "reported": null,
+      "issuer_confirmed": true
+    },
+    {
+      "type": "devaluation",
+      "note": "A May 2026 review reports that the bonus on travel booked in the bank app was cut from 33% to 20% on hotels and from 13% to 10% on flights. The issuer terms read show the 20% and 10% figures but describe them as continuing, and do not mention the earlier rates.",
+      "source": 8,
+      "reported": "2026-05-12",
+      "issuer_confirmed": null
+    },
+    {
+      "type": "tip",
+      "note": "The thread notes that the monthly movie discount needs only one card transaction in the previous calendar month; its author considers that easier than an earlier ₹20,000 spend requirement.",
+      "source": 6,
+      "reported": null,
+      "issuer_confirmed": true
+    }
+  ]
+}

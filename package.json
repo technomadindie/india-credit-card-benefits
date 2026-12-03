@@ -1,0 +1,22 @@
+{
+  "name": "india-credit-card-benefits",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Open, structured data on credit cards issued in India: fees, rewards, merchant-specific benefits, caps and exclusions, with a searchable site.",
+  "type": "module",
+  "license": "MIT",
+  "scripts": {
+    "validate": "node scripts/validate.mjs",
+    "build": "node scripts/build.mjs",
+    "test": "node --test",
+    "dev": "node scripts/build.mjs && node scripts/serve.mjs",
+    "check": "npm run validate && npm test && npm run build"
+  },
+  "devDependencies": {
+    "ajv": "^8.17.1",
+    "ajv-formats": "^3.0.1"
+  },
+  "engines": {
+    "node": ">=20"
+  }
+}

@@ -1,0 +1,546 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "kotak-air-plus",
+  "issuer": "kotak",
+  "name": "Kotak Air+ Credit Card",
+  "status": "active",
+  "networks": [],
+  "tier": "mid",
+  "cobrand_partner": null,
+  "upi_enabled": null,
+  "summary": "Travel card earning 2 Air Miles per ₹100 and 5 per ₹100 on flights and hotels booked on Kotak Unbox, where a mile is worth ₹1. Comes with 4 domestic and 2 international lounge visits a year and a 2% forex markup, but international spends earn no miles.",
+  "fees": {
+    "joining": {
+      "amount_inr": 3000,
+      "gst_extra": true
+    },
+    "annual": {
+      "amount_inr": 3000,
+      "gst_extra": true
+    },
+    "annual_waiver": {
+      "spend_inr": 400000,
+      "period": "card_year",
+      "note": "Issuer documents disagree: the MITC (1 Dec 2026) and the Key Fact Statement give a waiver on ₹4 lakh of retail spends in the anniversary year, while the undated product page and its FAQ say no waiver is available. The dated documents are followed. The Key Fact Statement leaves rent, wallet, utility, education and \"transportation\" spends out of the count; the MITC adds toll, online gaming, agricultural services, contractor and B2B from 10 Jan 2027."
+    },
+    "forex_markup_pct": 2,
+    "interest_monthly_pct": 3.5,
+    "interest_annual_pct": 42,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 500
+    },
+    "late_payment": [
+      {
+        "due_from_inr": 0,
+        "due_to_inr": 100,
+        "fee_inr": 0
+      },
+      {
+        "due_from_inr": 100,
+        "due_to_inr": 500,
+        "fee_inr": 100
+      },
+      {
+        "due_from_inr": 500,
+        "due_to_inr": 1000,
+        "fee_inr": 500
+      },
+      {
+        "due_from_inr": 1000,
+        "due_to_inr": 5000,
+        "fee_inr": 600
+      },
+      {
+        "due_from_inr": 5000,
+        "due_to_inr": 10000,
+        "fee_inr": 750
+      },
+      {
+        "due_from_inr": 10000,
+        "due_to_inr": 25000,
+        "fee_inr": 900
+      },
+      {
+        "due_from_inr": 25000,
+        "due_to_inr": 50000,
+        "fee_inr": 1100
+      },
+      {
+        "due_from_inr": 50000,
+        "due_to_inr": null,
+        "fee_inr": 1300
+      }
+    ],
+    "reward_redemption_fee_inr": 0,
+    "note": "Redemption is free today (product page FAQ); the MITC announces ₹99 per redemption from 10 Jan 2027. Late-payment slabs are by outstanding balance, each \"above X up to Y\". Dynamic currency conversion is charged 2%. Over-limit fee ₹500. GST applies to all fees and interest.",
+    "source": 2
+  },
+  "reward_currency": {
+    "type": "miles",
+    "name": "Air Miles",
+    "default_value_inr": 1,
+    "default_value_basis": "Flight and hotel bookings on Kotak Unbox (1 Air Mile = ₹1, miles can cover at most 80% of the booking)",
+    "redemption_options": [
+      {
+        "route": "Flights and hotels via Kotak Unbox",
+        "value_inr": 1,
+        "note": "Minimum 200 miles; miles can pay for up to 80% of the booking value, the rest goes on the card."
+      },
+      {
+        "route": "Transfer to airline programmes (2 Air Miles : 1 partner mile)",
+        "value_inr": null,
+        "note": "Air Canada, Air France, British Airways, Cathay Pacific, Etihad, Qatar Airways and United per the terms document; the product page FAQ also lists Air India and Singapore Airlines. Minimum 1,000 miles, no upper limit. Rupee value depends on the programme."
+      },
+      {
+        "route": "Transfer to hotel programmes",
+        "value_inr": null,
+        "note": "Accor at 2:1 and Marriott Bonvoy at 3:1. Minimum 1,000 miles."
+      }
+    ],
+    "expiry_months": 36,
+    "never_expires": false,
+    "note": "Miles expire three years after accrual. Statement credit is not available on this card. Miles post within five days of settlement."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "Other eligible spends: 2 Air Miles per ₹100",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 100,
+        "whole_blocks_only": true
+      },
+      "min_transaction_inr": 100,
+      "conditions": [
+        "Miles accrue only on complete ₹100 blocks of each transaction.",
+        "No cap on base miles."
+      ],
+      "source": 1
+    },
+    {
+      "id": "unbox_travel",
+      "label": "Flights and hotels booked on Kotak Unbox: 5 Air Miles per ₹100 (3 bonus miles on top of base)",
+      "match": {
+        "categories": [
+          "flights",
+          "hotels"
+        ],
+        "via": {
+          "type": "issuer_portal",
+          "name": "Kotak Unbox"
+        },
+        "detail": "Flight and hotel bookings and their add-ons made on the Kotak Unbox travel platform."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 3,
+        "per_inr": 100,
+        "whole_blocks_only": true
+      },
+      "includes_base": false,
+      "caps": [
+        {
+          "amount": 15000,
+          "unit": "reward_units",
+          "period": "statement_cycle",
+          "beyond_cap": "base_rate",
+          "note": "Counts the 3 bonus miles only; base miles continue beyond it."
+        }
+      ],
+      "min_transaction_inr": 100,
+      "source": 1
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "International transactions",
+      "match": {
+        "all_spend": true,
+        "modes": [
+          "international"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "Foreign-currency spends earn no miles even though the card has a reduced 2% markup.",
+      "source": 1
+    },
+    {
+      "label": "Utilities and telecom",
+      "match": {
+        "categories": [
+          "utilities",
+          "telecom"
+        ],
+        "detail": "MCC 4812, 4814, 4899, 4900"
+      },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Insurance",
+      "match": {
+        "categories": [
+          "insurance"
+        ],
+        "detail": "MCC 5960, 6300"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Education",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "detail": "MCC 8211, 8220, 8241, 8244, 8249, 8299"
+      },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Government and tax payments",
+      "match": {
+        "categories": [
+          "government"
+        ],
+        "detail": "MCC 9211, 9222, 9223, 9311, 9399, 9402, 9405, 9950"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Rent",
+      "match": {
+        "categories": [
+          "rent"
+        ],
+        "detail": "MCC 6513"
+      },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Fuel",
+      "match": {
+        "categories": [
+          "fuel"
+        ],
+        "detail": "MCC 5172, 5541, 5542, 5552, 5983"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Wallet loads",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "MCC 6540"
+      },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Gaming",
+      "match": {
+        "categories": [
+          "gaming"
+        ],
+        "detail": "MCC 5816, 7994"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "EMI transactions",
+      "match": {
+        "categories": [
+          "emi"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Cash advances",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ],
+        "detail": "MCC 6513"
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Education fees paid through third-party apps or sites",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps and websites"
+        },
+        "detail": "MCC 8211, 8220, 8241, 8244, 8249, 8299. No fee when paying on the institution's own website or terminal."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Utility and telecom bills above ₹75,000 in a statement cycle",
+      "match": {
+        "categories": [
+          "utilities",
+          "telecom"
+        ],
+        "detail": "MCC 4900, 4814, 4899"
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 75000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": "amount_above_threshold",
+      "gst_extra": true,
+      "note": "Charged in the following statement on the part of the cycle's net spend in this category that exceeds the threshold.",
+      "source": 2
+    },
+    {
+      "label": "Fuel above ₹50,000 in a statement cycle",
+      "match": {
+        "categories": [
+          "fuel"
+        ],
+        "detail": "MCC 5172, 5541, 5542, 5983"
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 50000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": "amount_above_threshold",
+      "gst_extra": true,
+      "note": "Charged in the following statement on the part of the cycle's net spend in this category that exceeds the threshold.",
+      "source": 2
+    },
+    {
+      "label": "Wallet loads above ₹10,000 in a statement cycle",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "MCC 6540"
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 10000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": "amount_above_threshold",
+      "gst_extra": true,
+      "note": "Charged in the following statement on the part of the cycle's net spend in this category that exceeds the threshold.",
+      "source": 2
+    },
+    {
+      "label": "Online skill-based gaming above ₹10,000 in a statement cycle",
+      "match": {
+        "categories": [
+          "gaming"
+        ],
+        "detail": "MCC 5816"
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 10000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": "amount_above_threshold",
+      "gst_extra": true,
+      "note": "Charged in the following statement on the part of the cycle's net spend in this category that exceeds the threshold.",
+      "source": 2
+    },
+    {
+      "label": "Tolls and bridges above ₹25,000 in a statement cycle (from 10 Jan 2027)",
+      "match": {
+        "categories": [
+          "tolls"
+        ],
+        "detail": "MCC 4784"
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 25000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": "amount_above_threshold",
+      "gst_extra": true,
+      "note": "Announced in the MITC; not yet in force on the date of verification.",
+      "source": 3,
+      "effective_from": "2027-01-10"
+    },
+    {
+      "label": "Passenger railway spends above ₹25,000 in a statement cycle (from 10 Jan 2027)",
+      "match": {
+        "merchants": [
+          "irctc"
+        ],
+        "detail": "All passenger railway bookings (MCC 4111, 4112), not only IRCTC."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 25000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": "amount_above_threshold",
+      "gst_extra": true,
+      "note": "Announced in the MITC; not yet in force on the date of verification.",
+      "source": 3,
+      "effective_from": "2027-01-10"
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": 400,
+    "max_txn_inr": 7500,
+    "cap_inr": 4500,
+    "cap_period": "card_year",
+    "note": "GST on the surcharge is not refunded. Fuel earns no miles.",
+    "source": 2
+  },
+  "milestones": [],
+  "welcome_benefits": [
+    {
+      "benefit": "2,500 Air Miles",
+      "reward_units": 2500,
+      "value_inr": null,
+      "condition": "Credited within 120 days of card issuance, after the joining fee is paid.",
+      "source": 1
+    }
+  ],
+  "renewal_benefits": [
+    {
+      "benefit": "2,500 Air Miles each year",
+      "reward_units": 2500,
+      "value_inr": null,
+      "condition": "Credited after the annual fee is paid; the terms do not say whether it is given when the fee is waived on spend.",
+      "source": 1
+    }
+  ],
+  "lounge_access": [
+    {
+      "type": "domestic_airport",
+      "visits": 4,
+      "unlimited": false,
+      "period": "calendar_year",
+      "program": "Kotak domestic lounge programme (card swipe)",
+      "spend_condition_inr": null,
+      "spend_condition_period": null,
+      "guest_visits": 0,
+      "note": "Visit counts and the quarterly limit are from the card terms (sources[1]); the lounge programme terms add the rest. Primary cardholder only; at most 2 visits in a calendar quarter. No minimum spend is required. A non-refundable ₹2 validation charge is taken per visit.",
+      "source": 5
+    },
+    {
+      "type": "international_airport",
+      "visits": 2,
+      "unlimited": false,
+      "period": "calendar_year",
+      "program": "Priority Pass",
+      "spend_condition_inr": null,
+      "spend_condition_period": null,
+      "guest_visits": 0,
+      "note": "Visit count is from the card terms (sources[1]); the lounge programme terms add the rest. Primary cardholder only. No minimum spend is required. A US$1 validation charge is reversed within 7 working days; further visits and guests cost US$35 each. International usage must be switched on for the card.",
+      "source": 5
+    }
+  ],
+  "other_benefits": [],
+  "eligibility": null,
+  "sources": [
+    {
+      "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-air-plus-credit-card.html",
+      "title": "Kotak Air+ Credit Card product page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://images.kotak.com/bank/mailers/2025/files/DetailedT&CKotakAir+CreditCard.pdf",
+      "title": "Terms and conditions for Kotak Air+ Credit Card",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.kotak.bank.in/content/dam/Kotak/files/key-fact-statement/Key-fact-statement-kfs-kotak-air-plus-cc.pdf",
+      "title": "Key Fact Statement: Kotak Air+ Credit Card (version KFSA+12032026)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.kotak.bank.in/content/dam/Kotak/files/english-rcas.pdf",
+      "title": "Kotak Credit Cards Most Important Terms and Conditions and Cardholder Agreement (version 4, dated 1 Dec 2026)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.kotak.bank.in/content/dam/Kotak/gsfcfiles/credit-cards/list-of-mccs-with-respect-to-revised-fees-and-rewards_june_01_2025.pdf",
+      "title": "Kotak list of MCCs for transaction fees and for reward, milestone and fee-waiver exclusions",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://images.kotak.com/bank/mailers/2023/files/Lounge%20MITC%2012-5%20Revised.pdf",
+      "title": "Complimentary Airport Lounge Access Program for Kotak Credit Cards: terms and conditions",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.kotak.bank.in/en/personal-banking/cards/credit-cards/kotak-air-plus-credit-card/faqs.html",
+      "title": "Kotak Air+ Credit Card FAQs",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "Chosen as the highest-tier Kotak card with an open \"Apply Now\": White Reserve has no application button on Kotak's site and Solitaire and Kotak Private are invite-only. The card network is not stated on any issuer page read, so networks is empty (unverified, not \"none\"). The annual fee waiver follows the MITC and Key Fact Statement over the product page (see fees.annual_waiver.note). Minimum income criteria are not published on the pages read. The page lists no spend milestones. B2B, agricultural-services and contractor MCCs are named in Kotak's MCC document as excluded from rewards and fee waiver but have no category id. Whether insurance, government, fuel, gaming, EMI and international spends count towards the fee waiver is not stated, so those flags are null. The free-redemption statement and the extra transfer partners come from the product FAQ (sources[6]). Community coverage is thin: Reddit and TechnoFino blocked automated reading, so the three community notes rest on search-result summaries of one TechnoFino thread, carry no post dates, and fall short of well-supported. No community notes are recorded: the only forum thread found could not be opened."
+}

@@ -1,0 +1,529 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "icici-amazon-pay",
+  "issuer": "icici",
+  "name": "Amazon Pay ICICI Bank Credit Card",
+  "status": "active",
+  "networks": [
+    "visa"
+  ],
+  "tier": "entry",
+  "cobrand_partner": "amazon",
+  "upi_enabled": null,
+  "summary": "No-fee co-brand card. Amazon.in purchases earn 5% for Prime members and 3% for others, Amazon Pay bill payments and partner checkouts earn 2%, other spend 1%. Rewards are paid as Amazon Pay balance after each billing cycle, with no cap.",
+  "fees": {
+    "joining": {
+      "amount_inr": 0,
+      "gst_extra": null,
+      "note": "The card's MITC states there is no joining fee."
+    },
+    "annual": {
+      "amount_inr": 0,
+      "gst_extra": null,
+      "note": "The card's MITC states there is no annual fee."
+    },
+    "annual_waiver": null,
+    "forex_markup_pct": 1.99,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 45,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 500
+    },
+    "late_payment": [
+      {
+        "due_from_inr": 0,
+        "due_to_inr": 100,
+        "fee_inr": 0
+      },
+      {
+        "due_from_inr": 101,
+        "due_to_inr": 500,
+        "fee_inr": 100
+      },
+      {
+        "due_from_inr": 501,
+        "due_to_inr": 1000,
+        "fee_inr": 500
+      },
+      {
+        "due_from_inr": 1001,
+        "due_to_inr": 5000,
+        "fee_inr": 600
+      },
+      {
+        "due_from_inr": 5001,
+        "due_to_inr": 10000,
+        "fee_inr": 750
+      },
+      {
+        "due_from_inr": 10001,
+        "due_to_inr": 25000,
+        "fee_inr": 900
+      },
+      {
+        "due_from_inr": 25001,
+        "due_to_inr": 50000,
+        "fee_inr": 1100
+      },
+      {
+        "due_from_inr": 50001,
+        "due_to_inr": null,
+        "fee_inr": 1300
+      }
+    ],
+    "reward_redemption_fee_inr": null,
+    "note": "All figures from the card's own MITC (sources[1], dated 10 July 2026). Forex markup has been 1.99% since 1 October 2025 (3.5% before); a customer-initiated refund of a foreign-currency transaction is charged the same markup. Late-payment slabs are measured on the total amount due less payments received by the due date. A separate 1.99% fee applies to rupee-billed transactions made abroad or with overseas-registered merchants (dynamic currency conversion); the schema has no field for it. Over-limit fee is 2.5% of the excess (minimum Rs 550); card replacement costs Rs 200. GST of 18% applies on fees and interest. Redemption fee left null: rewards are credited automatically and the card's MITC lists no redemption fee, but does not say so in terms.",
+    "source": 1
+  },
+  "reward_currency": {
+    "type": "cashback",
+    "name": "Reward Points credited as Amazon Pay balance",
+    "default_value_inr": 1,
+    "default_value_basis": "Earnings are a percentage of the transaction amount and are credited at face value to the cardholder's Amazon Pay balance",
+    "redemption_options": [
+      {
+        "route": "Automatic credit to Amazon Pay balance",
+        "value_inr": 1,
+        "note": "Credited within two working days after the billing cycle closes, issued as an Amazon gift card balance and usable for Amazon and Amazon Pay purchases. Not a statement credit."
+      }
+    ],
+    "expiry_months": null,
+    "never_expires": true,
+    "note": "The issuer page describes the rewards as unlimited and never-expiring; once credited, the balance follows Amazon's gift-card terms. Rewards go only to the Amazon account used to apply for the card. Each transaction's reward is rounded down to a whole number. Rewards are clawed back on cancellations, reversals and later EMI conversion, and disputes must be raised within 90 days."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "1% on purchases outside Amazon",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 1
+      },
+      "min_transaction_inr": null,
+      "conditions": [
+        "No cap on earnings.",
+        "Reward on each transaction is rounded down to a whole number."
+      ],
+      "source": 0
+    },
+    {
+      "id": "amazon_prime",
+      "label": "5% on Amazon.in for Prime members",
+      "match": {
+        "merchants": [
+          "amazon"
+        ],
+        "detail": "Purchases on amazon.in. Gold coins bought through Amazon Pay are excluded."
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 5
+      },
+      "min_transaction_inr": null,
+      "conditions": [
+        "Cardholder must hold an Amazon Prime membership; otherwise the 3% rule applies.",
+        "No cap on earnings."
+      ],
+      "source": 0
+    },
+    {
+      "id": "amazon_non_prime",
+      "label": "3% on Amazon.in for non-Prime members",
+      "match": {
+        "merchants": [
+          "amazon"
+        ],
+        "detail": "Purchases on amazon.in. Gold coins bought through Amazon Pay are excluded."
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 3
+      },
+      "min_transaction_inr": null,
+      "conditions": [
+        "Applies when the cardholder has no Amazon Prime membership.",
+        "No cap on earnings."
+      ],
+      "source": 0
+    },
+    {
+      "id": "amazon_pay_digital",
+      "label": "2% on Amazon Pay bill payments, recharges, partner checkouts and physical gift cards",
+      "match": {
+        "merchants": [
+          "amazon_pay"
+        ],
+        "detail": "Digitally fulfilled categories on Amazon (for example mobile recharges and bill payments), payments at partner merchants made with the 'Login and Pay with Amazon' option, and physical gift cards."
+      },
+      "rate": {
+        "type": "percent",
+        "pct": 2
+      },
+      "min_transaction_inr": null,
+      "conditions": [
+        "At partner sites the card must be used through the Amazon Pay checkout option; paying the same merchant directly earns the 1% rate.",
+        "No cap on earnings."
+      ],
+      "source": 0
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Fuel",
+      "match": {
+        "categories": [
+          "fuel"
+        ],
+        "detail": "Indicative MCC 1361, 3851, 5172, 5541, 5542, 5983, 9752, 5555"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 0
+    },
+    {
+      "label": "Gold, silver and other precious metals",
+      "match": {
+        "categories": [
+          "jewellery"
+        ],
+        "detail": "The T&C names purchases of gold, silver and any precious metal (including gold coins via Amazon Pay) and gives no MCC list; the jewellery category id is used as the nearest fit."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 0
+    },
+    {
+      "label": "Tax payments",
+      "match": {
+        "categories": [
+          "government"
+        ],
+        "detail": "Only tax-related payments are named (indicative MCC 9311, 9313). The government category id is broader; other government payments are not stated to be excluded."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 0
+    },
+    {
+      "label": "Rent",
+      "match": {
+        "categories": [
+          "rent"
+        ],
+        "detail": "Indicative MCC 7014, 7407, 5271, 6513"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "effective_from": "2024-06-18",
+      "source": 0
+    },
+    {
+      "label": "Education",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "detail": "Indicative MCC 8211, 8220, 8241, 8244, 8249, 8299, 8493, 8494, 7911"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "effective_from": "2025-10-11",
+      "source": 0
+    },
+    {
+      "label": "International transactions",
+      "match": {
+        "all_spend": true,
+        "modes": [
+          "international"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "effective_from": "2025-10-11",
+      "source": 0
+    },
+    {
+      "label": "Utility and telecom payments made outside Amazon",
+      "match": {
+        "categories": [
+          "utilities",
+          "telecom"
+        ],
+        "detail": "Indicative utility MCC 4899, 4900, 4901, 3887, 4897, 5416, 5417, 4812, 4813, 4814, 4815, 4821, 4896, 4902, 3886 (the list includes telecom codes). Bills and recharges paid on Amazon still earn 2%."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "effective_from": "2025-10-11",
+      "source": 0
+    },
+    {
+      "label": "EMI transactions and purchases later converted to EMI",
+      "match": {
+        "categories": [
+          "emi"
+        ],
+        "detail": "Includes EMI on call and conversion of the outstanding balance; rewards already earned are clawed back and are not restored if the EMI is cancelled."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 0
+    },
+    {
+      "label": "Cash transactions",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ],
+        "detail": "Card fees, late-payment charges and interest also earn nothing."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 0
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent payment fee",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "In force since 20 October 2022.",
+      "source": 1
+    },
+    {
+      "label": "Education payments through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps"
+        }
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "In force since 15 November 2024.",
+      "source": 1
+    },
+    {
+      "label": "Utility payments exceeding Rs 50,000",
+      "match": {
+        "categories": [
+          "utilities"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 50000,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "The MITC speaks of utility payment transactions exceeding the amount and charges 1% of the transaction amount; it does not say whether the threshold is per transaction or cumulative over a cycle. In force since 15 November 2024.",
+      "source": 1
+    },
+    {
+      "label": "Fuel transactions exceeding Rs 10,000",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 10000,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Threshold basis (per transaction or cumulative) is not spelled out. In force since 15 November 2024.",
+      "source": 1
+    },
+    {
+      "label": "Transportation transactions exceeding Rs 50,000",
+      "match": {
+        "categories": [
+          "rail_bus",
+          "tolls"
+        ],
+        "detail": "Transportation merchant category; indicative MCC 4111, 4112, 4784, 4131."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 50000,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Threshold basis (per transaction or cumulative) is not spelled out. In force since 15 January 2026.",
+      "source": 1
+    },
+    {
+      "label": "Skill-based gaming",
+      "match": {
+        "categories": [
+          "gaming"
+        ],
+        "detail": "Indicative MCC 5816"
+      },
+      "fee_pct": 2,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "In force since 15 January 2026.",
+      "source": 1
+    },
+    {
+      "label": "Wallet loads of Rs 5,000 or more",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "Indicative MCC 6540"
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 5000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "The fee starts at exactly Rs 5,000 (the wording is 'Rs 5,000 or more'), whereas the schema's threshold means 'above'. In force since 15 January 2026.",
+      "source": 1,
+      "threshold_inclusive": true
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": null,
+    "max_txn_inr": null,
+    "cap_inr": null,
+    "cap_period": null,
+    "note": "The card's MITC grants a 1% waiver at all petrol pumps and states no transaction limits or cap for this card. GST on the surcharge is not refunded when the fuel station's terminal belongs to another bank.",
+    "source": 1
+  },
+  "other_benefits": [
+    {
+      "type": "emi",
+      "description": "No-cost EMI for a 3-month tenure on eligible Amazon.in purchases (merchant EMI chosen at checkout). EMI purchases earn no rewards.",
+      "source": 0
+    }
+  ],
+  "eligibility": {
+    "min_income_salaried_monthly_inr": 30000,
+    "min_itr_self_employed_annual_inr": null,
+    "invite_only": true,
+    "note": "Issuer page: Indian citizen aged at least 21. The self-employed requirement is stated as a monthly income of Rs 30,000, not an annual ITR figure. The page calls the card an invite-only programme, applied for through Amazon."
+  },
+  "sources": [
+    {
+      "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/docs/pdf/tc-for-amazon-pay-credit-card.pdf",
+      "title": "Amazon Pay ICICI Bank Credit Card terms and conditions, last updated 12 October 2026 (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/docs/pdf/mitc-cc-gk-t.pdf",
+      "title": "Amazon Pay ICICI Bank Credit Card Most Important Terms and Conditions, last updated 10 July 2026 (PDF)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/amazon-pay-credit-card",
+      "title": "ICICI Bank: Amazon Pay ICICI Bank Credit Card product page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/docs/pdf/mitc_cc.pdf",
+      "title": "ICICI Bank Credit Cards Most Important Terms and Conditions, last updated 19 November 2026 (PDF)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.desidime.com/discussions/has-amazonpay-icici-credit-card-stopped-cb-on-utility",
+      "title": "DesiDime discussion: Amazon Pay ICICI cashback on utility payments after the October 2025 change",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.desidime.com/discussions/amazon-pay-icici-card-cashback-reversal-process",
+      "title": "DesiDime discussion: Amazon Pay ICICI cashback reversal after a cancelled order",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://cardinsider.com/blog/amazon-pay-icici-credit-card-cashback-no-longer-universal-devaluation-alert/",
+      "title": "Card Insider blog and reader comments: Amazon Pay ICICI cashback exclusions from 11 October 2025",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/docs/pdf/offer-doc.pdf",
+      "title": "ICICI Bank iShop current offers sheet (PDF)",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/docs/pdf/capping.pdf",
+      "title": "ICICI Bank iShop monthly and daily point capping by card (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "Earn rates and exclusions follow the card T&C (sources[0]), the most recently dated document; the product page words the tiers more loosely (it speaks of 2% at 100+ partner merchants and 1% elsewhere). Prime and non-Prime rates are two rules on the same merchant; which applies depends on the cardholder's Prime status, which the schema cannot match on. Wallet loads, insurance, groceries and transport are not named as excluded in the T&C, and the general ICICI MITC (sources[3]) says its e-wallet reward exclusion does not apply to this card, so they are taken to earn the 1% rate. Network: the card's MITC refers only to Visa conversion rates. welcome_benefits, lounge_access and milestones are omitted as unverified: the issuer documents read mention none, and no joining offer was found on them. Amazon's own card page could not be read (script-rendered), so nothing is taken from it. The ICICI iShop portal advertises up to 4% cashback on shopping for co-branded cards including Amazon Pay, with a ceiling of 1,100 points a month and 500 a day. No portal rule is recorded: the rate is an 'up to' figure for a group of cards and the sheets do not say which purchases get it on this card.",
+  "community_notes": [
+    {
+      "type": "devaluation",
+      "note": "Several cardholders report that from mid-October 2025 the 1% stopped on utility bills paid outside Amazon, and individual posters saw nothing on school fees paid directly to the school and on a large jewellery purchase. This matches the exclusions added to the card terms from 11 October 2025.",
+      "source": 4,
+      "reported": null,
+      "issuer_confirmed": true
+    },
+    {
+      "type": "tip",
+      "note": "Posters in two threads say bills and recharges paid inside the Amazon app with this card still earn 2%, so moving bill payments there keeps a reward that direct payment to the biller no longer gives. One poster said a 2% bill-payment reward was shown but not credited.",
+      "source": 4,
+      "reported": null,
+      "issuer_confirmed": true
+    },
+    {
+      "type": "gotcha",
+      "note": "When an order is cancelled after its reward has been paid out, holders report the reward is not debited back; the card instead carries a negative reward balance that is worked off against later earnings, which can take months for low spenders. The terms provide for clawback and let the bank adjust rewards against later earnings.",
+      "source": 5,
+      "reported": null,
+      "issuer_confirmed": true
+    },
+    {
+      "type": "gotcha",
+      "note": "Commenters point out that the reward lands in the Amazon Pay wallet rather than reducing the card bill, earns no interest there, and purchases paid from that balance do not earn the card rate again.",
+      "source": 6,
+      "reported": "2025-09-11",
+      "issuer_confirmed": true
+    }
+  ]
+}

@@ -1,0 +1,610 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "hsbc-travelone",
+  "issuer": "hsbc",
+  "name": "HSBC TravelOne Credit Card",
+  "status": "active",
+  "networks": [
+    "mastercard"
+  ],
+  "tier": "premium",
+  "cobrand_partner": null,
+  "upi_enabled": null,
+  "summary": "Travel points card: 2 points per Rs 100 on most spend and 4 per Rs 100 on airlines, travel agencies and foreign-currency spend, with points transferable to airline and hotel programmes, mostly 1:1. Long list of categories that earn nothing.",
+  "fees": {
+    "joining": {
+      "amount_inr": 4999,
+      "gst_extra": true
+    },
+    "annual": {
+      "amount_inr": 4999,
+      "gst_extra": true
+    },
+    "annual_waiver": {
+      "spend_inr": 800000,
+      "period": "card_year",
+      "note": "Annual fee and its GST are reversed when eligible spend across primary and add-on cards in the anniversary year exceeds Rs 8,00,000."
+    },
+    "forex_markup_pct": 3.5,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 45,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 500
+    },
+    "late_payment": null,
+    "reward_redemption_fee_inr": null,
+    "note": "Late payment fee is verified but cannot be written as slabs: 100% of the minimum payment due, floor Rs 250, ceiling Rs 1,200 a month, charged if the minimum is unpaid 3 days after the due date. Redemption fee is left null: the Rewards Marketplace terms read state no fee, while the service guide has a clause debiting Rs 50 as a handling charge when goods are delivered. Figures from the TravelOne MITC dated 7/26 (sources[4]) and Key Fact Statement (sources[5]).",
+    "source": 4
+  },
+  "reward_currency": {
+    "type": "points",
+    "name": "Reward Points",
+    "default_value_inr": 1,
+    "default_value_basis": "Travel with Points bookings or Apple store at Rs 1 a point, as assumed in the issuer's value calculator (PDF modified 16 November 2026). The older Rewards Marketplace terms (modified 7 July 2026) offer that 1:1 rate only to Prive and Premier cards and call other values dynamic; the more recently dated document is followed. Airline and hotel transfers have no stated rupee value.",
+    "redemption_options": [
+      {
+        "route": "Airline miles transfer",
+        "value_inr": null,
+        "note": "1 point = 1 mile for Air India, Flying Blue, British Airways, Etihad, EVA, JAL, KrisFlyer, Qantas, Qatar, Thai and Vietnam Airlines; 1 point = 3 airasia points; 2 points per mile for Hainan, Turkish and United. Most transfers complete within a day."
+      },
+      {
+        "route": "Hotel points transfer",
+        "value_inr": null,
+        "note": "1:1 to Accor, IHG, Marriott Bonvoy and Wyndham; 5 points per Shangri-La point."
+      },
+      {
+        "route": "Travel with Points bookings and Apple store",
+        "value_inr": 1,
+        "value_is_max": true,
+        "note": "Rs 1 a point per the issuer's value calculator; the older programme terms do not guarantee this rate for TravelOne and say marketplace values are dynamic."
+      },
+      {
+        "route": "Gift cards and merchandise on Rewards Marketplace",
+        "value_inr": null,
+        "note": "Value varies by item and is shown only in the app."
+      }
+    ],
+    "expiry_months": 36,
+    "never_expires": false,
+    "note": "Points last three years from the end of the calendar month in which they were earned; oldest points are used first. Redemption is only through the HSBC India app. After voluntary closure, points can be redeemed for one month and then lapse."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "All eligible spend: 2 points per Rs 100",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 100,
+        "whole_blocks_only": false
+      },
+      "min_transaction_inr": null,
+      "conditions": [
+        "Awarded as 1 point per Rs 50 on settled transactions; an amount short of a Rs 50 block is carried forward to the next transaction rather than lost.",
+        "Base points are uncapped. Add-on card spend earns too and counts towards the same caps."
+      ],
+      "source": 2
+    },
+    {
+      "id": "accel_travel",
+      "label": "Airlines and travel agencies: 2 extra points per Rs 100 (4 in total)",
+      "match": {
+        "categories": [
+          "flights",
+          "travel_agencies"
+        ],
+        "detail": "Airline MCCs 3000-3302 (listed ranges) and 4511; travel aggregators 4722 and 4723. The product-page footnote and the service guide (modified September 2026, the more recent document) also count 4111 and 4131 (local commuter transport and bus lines) as aggregator codes; the Rewards Marketplace terms (July 2026) do not. Those two codes have no narrow category id, so bus and commuter spend is not matched by this rule."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 100,
+        "whole_blocks_only": false
+      },
+      "includes_base": false,
+      "caps": [
+        {
+          "amount": 50000,
+          "unit": "reward_units",
+          "period": "month",
+          "shared_with": [
+            "accel_forex"
+          ],
+          "beyond_cap": "base_rate",
+          "note": "Calendar month. Recorded as a cap on the accelerated points, following the Rewards Marketplace terms; the product-page footnote words it as a cap on points earned at the 4-point rate. One passage of the service guide says 15,000, which conflicts with the same guide's other passages."
+        }
+      ],
+      "min_transaction_inr": null,
+      "conditions": [
+        "A foreign-currency purchase at an airline or travel agency earns only one set of bonus points, not two.",
+        "Accelerated points post within 60 days after the end of the month of the transaction."
+      ],
+      "source": 2
+    },
+    {
+      "id": "accel_forex",
+      "label": "Foreign-currency spend: 2 extra points per Rs 100 (4 in total)",
+      "match": {
+        "all_spend": true,
+        "modes": [
+          "international"
+        ],
+        "detail": "Transactions charged in a foreign currency. Dynamic currency conversion (paying in rupees abroad or at an overseas-registered merchant) earns only the base rate."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 100,
+        "whole_blocks_only": false
+      },
+      "includes_base": false,
+      "caps": [
+        {
+          "amount": 50000,
+          "unit": "reward_units",
+          "period": "month",
+          "shared_with": [
+            "accel_travel"
+          ],
+          "beyond_cap": "base_rate",
+          "note": "Calendar month; same pool as airline and travel agency bonus points."
+        }
+      ],
+      "min_transaction_inr": null,
+      "source": 2
+    },
+    {
+      "id": "twp_flights",
+      "label": "Flights booked on Travel with Points: 16 points per Rs 100 in total",
+      "match": {
+        "categories": [
+          "flights"
+        ],
+        "via": {
+          "type": "issuer_portal",
+          "name": "HSBC Travel with Points (Rewards Marketplace)"
+        }
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 14,
+        "per_inr": 100
+      },
+      "includes_base": false,
+      "caps": [
+        {
+          "amount": 18000,
+          "unit": "reward_units",
+          "period": "month",
+          "shared_with": [
+            "twp_hotels"
+          ],
+          "beyond_cap": "base_rate",
+          "note": "Accelerated portal points are capped at 18,000 per cardholder per calendar month across flights, hotels and car rentals; base points stay uncapped."
+        }
+      ],
+      "conditions": [
+        "The terms quote the total (base included) as 16 per Rs 100; the bonus here is that total less the 2-point base, which is an inference because the terms do not split it.",
+        "Only the part of the booking paid with the card earns. Convenience fee of Rs 300 (domestic) or Rs 700 (international) per passenger per leg.",
+        "Accelerated points post within 10 days of settlement and are reversed on cancellation."
+      ],
+      "source": 2
+    },
+    {
+      "id": "twp_hotels",
+      "label": "Hotels booked on Travel with Points: 24 points per Rs 100 in total",
+      "match": {
+        "categories": [
+          "hotels"
+        ],
+        "via": {
+          "type": "issuer_portal",
+          "name": "HSBC Travel with Points (Rewards Marketplace)"
+        }
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 22,
+        "per_inr": 100
+      },
+      "includes_base": false,
+      "caps": [
+        {
+          "amount": 18000,
+          "unit": "reward_units",
+          "period": "month",
+          "shared_with": [
+            "twp_flights"
+          ],
+          "beyond_cap": "base_rate",
+          "note": "Same 18,000-point calendar-month pool as portal flights and car rentals."
+        }
+      ],
+      "conditions": [
+        "Total of 24 per Rs 100 is from the programme terms; the split into base and bonus is inferred as for flights."
+      ],
+      "source": 2
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Utilities",
+      "match": {
+        "categories": [
+          "utilities"
+        ],
+        "detail": "MCC 4900 only; telecom codes are not on the list."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    },
+    {
+      "label": "Fuel",
+      "match": {
+        "categories": [
+          "fuel"
+        ],
+        "detail": "MCC 5172, 5541, 5542, 5552, 5983"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    },
+    {
+      "label": "Jewellery",
+      "match": {
+        "categories": [
+          "jewellery"
+        ],
+        "detail": "MCC 5094, 5944"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    },
+    {
+      "label": "Insurance",
+      "match": {
+        "categories": [
+          "insurance"
+        ],
+        "detail": "MCC 5960, 6300"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    },
+    {
+      "label": "Education",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "detail": "MCC 8211, 8220, 8241, 8244, 8249, 8299"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    },
+    {
+      "label": "Government, tax and bail payments",
+      "match": {
+        "categories": [
+          "government"
+        ],
+        "detail": "MCC 9211, 9222, 9223, 9311, 9399, 9402, 9405"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    },
+    {
+      "label": "Rent and real-estate agents",
+      "match": {
+        "categories": [
+          "rent"
+        ],
+        "detail": "MCC 6513"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    },
+    {
+      "label": "E-wallet loads",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "MCC 6540"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    },
+    {
+      "label": "Cash advances, financial institutions, quasi-cash and money transfers",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ],
+        "detail": "MCC 6010, 6011, 6012, 6051 and money transfers 4829. Fees, charges and disputed transactions also earn nothing."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    },
+    {
+      "label": "Instant EMI transactions",
+      "match": {
+        "categories": [
+          "emi"
+        ],
+        "detail": "Treated as a loan; points are not reinstated if the EMI is cancelled or pre-closed."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent and related payments processing fee",
+      "match": {
+        "categories": [
+          "rent"
+        ],
+        "detail": "The MITC does not list the MCCs the fee applies to."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 4
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 0,
+    "min_txn_inr": null,
+    "max_txn_inr": null,
+    "cap_inr": null,
+    "cap_period": null,
+    "note": "Confirmed none: the Key Fact Statement marks the fuel surcharge waiver as not applicable for TravelOne. pct 0 is used because null would mean unverified.",
+    "source": 5
+  },
+  "milestones": [
+    {
+      "spend_inr": 1200000,
+      "period": "card_year",
+      "benefit": "10,000 bonus reward points on net eligible spend of Rs 12,00,000 in an anniversary year",
+      "reward_units": 10000,
+      "value_inr": null,
+      "source": 8
+    }
+  ],
+  "welcome_benefits": [
+    {
+      "benefit": "Rs 1,000 cashback",
+      "value_inr": 1000,
+      "condition": "Download the HSBC India app and spend Rs 25,000 within 30 days of account opening. For cards applied for between 1 July and 31 December 2026; primary cardholder only.",
+      "source": 9
+    },
+    {
+      "benefit": "Postcard Hotels voucher worth Rs 3,000",
+      "value_inr": 3000,
+      "condition": "Same qualifying conditions as the welcome cashback.",
+      "source": 9
+    },
+    {
+      "benefit": "EazyDiner Prime membership for 3 months",
+      "value_inr": 1095,
+      "condition": "Same qualifying conditions as the welcome cashback. Value is the retail price used in the issuer's benefit calculator.",
+      "source": 9
+    },
+    {
+      "benefit": "Rs 250 Amazon eGift voucher",
+      "value_inr": 250,
+      "condition": "Online application completed with video KYC and card issued, 1 January 2026 to 31 March 2027.",
+      "source": 0
+    }
+  ],
+  "lounge_access": [
+    {
+      "type": "domestic_airport",
+      "visits": 6,
+      "unlimited": false,
+      "period": null,
+      "program": "Mastercard India Lounge Program",
+      "spend_condition_inr": null,
+      "spend_condition_period": null,
+      "guest_visits": 0,
+      "note": "6 visits per year at lounges in India (domestic and international terminals); the terms do not say calendar or anniversary year, and one clause says 'per quarter', which conflicts with every other statement. Add-on cardholders have their own entitlement. Rs 25 validation hold. Programme stated as applicable until 31 March 2027.",
+      "source": 7
+    },
+    {
+      "type": "international_airport",
+      "visits": 4,
+      "unlimited": false,
+      "period": null,
+      "program": "LoungeKey",
+      "spend_condition_inr": null,
+      "spend_condition_period": null,
+      "guest_visits": 0,
+      "note": "4 visits in a year at lounges outside India; year basis not stated. A pre-authorisation of about USD 35 is taken and reversed for complimentary visits. International e-commerce usage must be switched on in the app. Add-on cardholders have their own entitlement.",
+      "source": 7
+    }
+  ],
+  "other_benefits": [
+    {
+      "type": "golf",
+      "description": "4 complimentary golf rounds and 12 lessons per calendar year (at most one a month), and 50% off green fees for further rounds, at selected courses in India.",
+      "source": 0
+    },
+    {
+      "type": "insurance",
+      "description": "Purchase protection of up to USD 20,000 a year.",
+      "source": 0
+    },
+    {
+      "type": "travel",
+      "description": "Promo-code discounts: 15% off flights or hotels with Yatra, EaseMyTrip, Paytm and Cleartrip, 10% with ixigo, up to 15% with Goibibo, 11% at StayVista, and up to 20% (max Rs 3,000) at Adani One duty free once a year. Each has its own terms and caps.",
+      "source": 0
+    },
+    {
+      "type": "dining_program",
+      "description": "10% off the bill (up to Rs 1,000) with EazyDiner; dining, event and buy-one-get-one movie offers on the District app.",
+      "source": 0
+    },
+    {
+      "type": "travel",
+      "description": "Travel with Points portal (run with Hopper): pay with points and/or card, prices in rupees, best-price guarantee refunded as travel credit up to Rs 1,500.",
+      "source": 11
+    }
+  ],
+  "eligibility": {
+    "min_income_salaried_monthly_inr": 50000,
+    "min_itr_self_employed_annual_inr": 1200000,
+    "invite_only": false,
+    "note": "Issuer states annual income of Rs 6,00,000 (salaried; shown here as Rs 50,000 a month) or Rs 12,00,000 (self-employed), age 18-65 salaried or 25-65 self-employed, and residence in one of about 21 listed cities."
+  },
+  "community_notes": [
+    {
+      "type": "service_issue",
+      "note": "Several cardholders report reward points not showing for weeks or months, and in one case only base points arriving after escalation with the bonus points still missing. Support has pointed to a posting window of about 45 days.",
+      "source": 12,
+      "reported": null,
+      "issuer_confirmed": null
+    },
+    {
+      "type": "tip",
+      "note": "Reviewers and commenters single out Accor as the transfer partner that gives clearly good value; most airline partners are 1:1 but worth less per point, and United, Turkish, Hainan and Shangri-La transfer at worse ratios.",
+      "source": 12,
+      "reported": "2025-12-29",
+      "issuer_confirmed": null
+    },
+    {
+      "type": "gotcha",
+      "note": "The 3.5% markup plus GST (a little over 4%) roughly cancels the 4 points per Rs 100 on foreign-currency spend, so the card is weak abroad unless a limited-period forex cashback offer is running.",
+      "source": 12,
+      "reported": "2025-12-29",
+      "issuer_confirmed": true
+    },
+    {
+      "type": "devaluation",
+      "note": "A commenter reports that the 3,000 welcome points stopped for applications from 1 January 2026. The issuer's current introductory offer lists cashback, a hotel voucher and a dining membership but no points; no issuer document read mentions the earlier points offer.",
+      "source": 12,
+      "reported": null,
+      "issuer_confirmed": null
+    },
+    {
+      "type": "gotcha",
+      "note": "Users of the Travel with Points portal say fares can be somewhat higher than on other bank portals or direct, which eats into the multiplier; some recovered the gap through the price-match credit. Others mention app log-outs on redirect and same-airline-only return bookings.",
+      "source": 13,
+      "reported": "2026-01-10",
+      "issuer_confirmed": null
+    },
+    {
+      "type": "hidden_benefit",
+      "note": "Reviews and commenters mention complimentary airport transfers added in early 2026 as a selling point. A search of the issuer's product page, its footnotes and the service guide on 2026-12-03 found no airport transfer benefit, so check before relying on it.",
+      "source": 12,
+      "reported": null,
+      "issuer_confirmed": null
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.hsbc.bank.in/credit-cards/products/travelone/",
+      "title": "HSBC TravelOne Credit Card product page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hsbc.bank.in/credit-cards/products/travelone/rewards/",
+      "title": "HSBC TravelOne Credit Card rewards page (transfer partners)",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hsbc.bank.in/content/dam/hsbc/in/documents/hsbc-rewards-tcs.pdf",
+      "title": "HSBC Rewards Marketplace and Reward Points Programme terms (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hsbc.bank.in/content/dam/hsbc/in/documents/aw-travel-one-sevice-guide-11-12-2025.pdf",
+      "title": "HSBC TravelOne Credit Card Service Guide (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hsbc.bank.in/content/dam/hsbc/in/documents/most-important-terms-and-conditions.pdf",
+      "title": "Important Terms and Conditions, HSBC TravelOne Credit Card, 7/26 (PDF)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hsbc.bank.in/content/dam/hsbc/in/documents/credit-card-key-fact-statement.pdf",
+      "title": "HSBC Credit Card Key Fact Statement (PDF)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hsbc.bank.in/content/hsbc/in/en_in.dpws-footnotes.json",
+      "title": "HSBC India website footnotes file (text of the TravelOne product page footnotes: accelerated MCCs, exclusions, add-on cap, lounge)",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hsbc.bank.in/content/dam/hsbc/in/documents/credit-cards/offers/travelone-lounge-tncs.pdf",
+      "title": "TravelOne domestic and international lounge access terms (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hsbc.bank.in/content/dam/hsbc/in/documents/milestone-benefits-2-tnc.pdf",
+      "title": "TravelOne milestone offer terms (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hsbc.bank.in/content/dam/hsbc/in/documents/introductory-benefits-tnc.pdf",
+      "title": "TravelOne introductory offer terms (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hsbc.bank.in/content/dam/hsbc/in/documents/travelone-value-calculator.pdf",
+      "title": "HSBC TravelOne value calculator (PDF)",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.hsbc.bank.in/credit-cards/rewards/travel-rewards/",
+      "title": "HSBC Travel with Points page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.cardexpert.in/hsbc-travelone-credit-card-india-review/",
+      "title": "CardExpert: HSBC TravelOne Credit Card review (India) and reader comments",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.cardexpert.in/hsbc-india-accelerated-rewards/",
+      "title": "CardExpert: HSBC India accelerated rewards (Travel with Points) and reader comments",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "Issuer documents disagree in places and the choices are recorded on the rules: travel-aggregator MCCs (4722/4723 only in the Rewards Marketplace terms; plus 4111/4131 in the page footnote and service guide) and one stray 15,000 cap in the service guide against 50,000 everywhere else; by PDF modification dates the service guide (September 2026) is newer than the Rewards Marketplace terms (July 2026), so its wider aggregator list is the later word, while its lone 15,000 figure is treated as a leftover because the same guide says 50,000 three times. Travel with Points totals (16 flights, 24 hotels, 8 car rentals per Rs 100) are from the programme terms and agree with the issuer's value calculator, whose 22,800-point example equals those totals less the 4 points per Rs 100 it already counts elsewhere. Car rentals on the portal (8 per Rs 100 in total, same 18,000 pool) have no category id and are not in earn_rules. default_value_inr of Rs 1 rests on the issuer's value calculator alone and conflicts with the older programme terms (see default_value_basis). Late fee and the absent fuel waiver are explained in fees.note and fuel_surcharge_waiver.note. Network is Mastercard per the service guide and lounge terms. Whether excluded categories count towards the fee waiver or milestone is not stated; both offers define eligible spend as all sales transactions, insurance and bill payments included. TechnoFino threads refused automated fetching and Reddit could not be searched, so community notes rest on CardExpert's review and its reader comments."
+}

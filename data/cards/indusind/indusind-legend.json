@@ -1,0 +1,485 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "indusind-legend",
+  "issuer": "indusind",
+  "name": "IndusInd Bank Legend Credit Card",
+  "status": "active",
+  "networks": [
+    "visa"
+  ],
+  "tier": "mid",
+  "cobrand_partner": null,
+  "upi_enabled": null,
+  "summary": "Visa Signature card with no annual fee, earning 1 point per ₹100 on weekdays and 2 on weekends (about ₹0.50 each as statement credit), a 1.8% forex markup and a BookMyShow offer. Its lounge access ended in March 2025.",
+  "fees": {
+    "joining": {
+      "amount_inr": 0,
+      "gst_extra": null,
+      "note": "The issuer's credit-card page lists Legend among its lifetime-free cards with no joining or annual fee. The MITC shows a ₹5,000 joining fee (plus GST) and says the actual fee is told at application; that is the paid plan, which is the one that comes with a welcome gift."
+    },
+    "annual": {
+      "amount_inr": 0,
+      "gst_extra": null,
+      "note": "MITC lists the annual fee as nil."
+    },
+    "annual_waiver": null,
+    "forex_markup_pct": 1.8,
+    "interest_monthly_pct": 3.95,
+    "interest_annual_pct": 47.4,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 300
+    },
+    "late_payment": [
+      {
+        "due_from_inr": 0,
+        "due_to_inr": 100,
+        "fee_inr": 0
+      },
+      {
+        "due_from_inr": 100,
+        "due_to_inr": 500,
+        "fee_inr": 100
+      },
+      {
+        "due_from_inr": 500,
+        "due_to_inr": 1000,
+        "fee_inr": 500
+      },
+      {
+        "due_from_inr": 1000,
+        "due_to_inr": 5000,
+        "fee_inr": 600
+      },
+      {
+        "due_from_inr": 5000,
+        "due_to_inr": 10000,
+        "fee_inr": 750
+      },
+      {
+        "due_from_inr": 10000,
+        "due_to_inr": 25000,
+        "fee_inr": 900
+      },
+      {
+        "due_from_inr": 25000,
+        "due_to_inr": 50000,
+        "fee_inr": 1100
+      },
+      {
+        "due_from_inr": 50000,
+        "due_to_inr": null,
+        "fee_inr": 1300
+      }
+    ],
+    "reward_redemption_fee_inr": 149,
+    "note": "Late-payment slabs are those in force from 15 Jun 2026 and are 'above X up to Y'. Over-limit fee is 2.5% of the excess (minimum ₹500). Interest is the issuer's initial rate and can be changed for individual cardholders. GST applies to all fees and interest. Add-on cards are free. No annual fee, so no waiver applies (the null is not a gap). Redemption fee is ₹149 plus GST for cash credit (the default route here) and ₹100 for other redemptions; Pay with Rewards (twid) carries its own per-transaction fee. Forex markup of 1.8% is before GST. From 15 Jun 2026 a 2% fee plus GST applies to rupee-billed transactions abroad or with overseas-registered merchants (dynamic currency conversion). Priority Pass can be requested but every visit is charged at up to US$35.",
+    "source": 1
+  },
+  "reward_currency": {
+    "type": "points",
+    "name": "Reward Points",
+    "default_value_inr": 0.5,
+    "default_value_basis": "Cash credit against the card outstanding via IndusMoments (1 point = ₹0.50)",
+    "redemption_options": [
+      {
+        "route": "Cash credit to card account",
+        "value_inr": 0.5,
+        "note": "Minimum 500 points. At most 5,000 points per calendar month and never more than half the points balance. ₹149 plus GST per redemption."
+      },
+      {
+        "route": "IndusMoments vouchers and catalogue (non-cash, excluding airmiles)",
+        "value_inr": 0.75,
+        "note": "Value from the issuer's table of revised redemption rates in force since 1 Mar 2024. ₹100 redemption fee."
+      },
+      {
+        "route": "Singapore Airlines KrisFlyer",
+        "value_inr": null,
+        "note": "4 points per mile, in multiples of 100 points, minimum 500; at most 10,000 points per calendar month."
+      },
+      {
+        "route": "Air India Maharaja Club",
+        "value_inr": null,
+        "note": "4 points per Maharaja Point, in multiples of 100 points, minimum 500; at most 25,000 points per calendar month."
+      },
+      {
+        "route": "Pay with Rewards (twid) at partner merchants",
+        "value_inr": null,
+        "note": "Points can cover 15% of the first transaction and 10% (12.5% for travel) of later ones; a fee of ₹10 to ₹50 plus GST applies per transaction."
+      }
+    ],
+    "expiry_months": null,
+    "never_expires": true,
+    "note": "The product page FAQ says points stay valid as long as the card account is open. Transfers to Club Vistara and InterMiles have been withdrawn."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "All eligible spend: 1 point per ₹100 on weekdays (2 per ₹100 on weekends)",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 1,
+        "per_inr": 100,
+        "whole_blocks_only": true
+      },
+      "conditions": [
+        "Weekend transactions (Saturday and Sunday, by transaction date) earn 2 points per ₹100; the schema has no day-of-week field, so the weekday rate is recorded as the base.",
+        "Medical, automobile and telecom spends earn 1 point per ₹100 on weekends as well.",
+        "Points accrue on complete ₹100 blocks only; since 1 Apr 2025 the remainder earns nothing.",
+        "In any statement cycle points are earned only on spend up to the assigned credit limit; points on spend beyond it are forfeited.",
+        "Points earned on unpaid spends are taken back if the minimum amount due is not paid by the next statement date."
+      ],
+      "source": 0
+    },
+    {
+      "id": "reduced_rate_categories",
+      "label": "Utilities, insurance, government, education and real estate / rent: 0.7 points per ₹100",
+      "match": {
+        "categories": [
+          "utilities",
+          "insurance",
+          "government",
+          "education",
+          "rent",
+          "real_estate"
+        ],
+        "detail": "The issuer calls its list of merchant categories indicative and does not publish MCCs. Applies on weekdays and weekends; real estate and rent were added on 20 Jan 2022."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 0.7,
+        "per_inr": 100,
+        "whole_blocks_only": true
+      },
+      "source": 2
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Fuel",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": false,
+      "note": "No points on fuel since 1 Apr 2018. Fuel is on the list of categories left out of the annual bonus threshold.",
+      "source": 0
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent paid through third-party merchants",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on every rent transaction; no threshold.",
+      "source": 1
+    },
+    {
+      "label": "Utility payments above ₹25,000 in a statement cycle",
+      "match": {
+        "categories": [
+          "utilities",
+          "telecom"
+        ],
+        "detail": "MCC 4814, 4815, 4816, 4899 and 4900, so telecom and cable/broadband bills count towards the same threshold."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 25000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Once the cycle's total crosses the threshold the 1% applies to the whole of that cycle's spend in the category, not just the excess. Refunds are not netted off.",
+      "source": 10
+    },
+    {
+      "label": "Wallet loads above ₹20,000 in a statement cycle",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "MCC 6538 and 6540."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 20000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Once the cycle's total crosses the threshold the 1% applies to the whole of that cycle's spend in the category, not just the excess. Refunds are not netted off.",
+      "source": 10
+    },
+    {
+      "label": "Education payments through third-party apps above ₹45,000 in a statement cycle",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party websites and apps (PhonePe, Paytm, NoBroker, CRED and similar)"
+        },
+        "detail": "MCC 8211, 8220, 8241, 8244, 8249, 8299 when paid through a third party."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 45000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Once the cycle's total crosses the threshold the 1% applies to the whole of that cycle's spend in the category, not just the excess. Refunds are not netted off.",
+      "source": 11
+    },
+    {
+      "label": "Fuel above ₹30,000 in a statement cycle",
+      "match": {
+        "categories": [
+          "fuel"
+        ],
+        "detail": "MCC 5172, 5541, 5542, 5983."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 30000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Once the cycle's total crosses the threshold the 1% applies to the whole of that cycle's spend in the category, not just the excess. Refunds are not netted off. This card's threshold dropped from ₹50,000 to ₹30,000 on 15 Jun 2026.",
+      "source": 1
+    },
+    {
+      "label": "Non-air transport above ₹40,000 in a statement cycle",
+      "match": {
+        "categories": [
+          "rail_bus",
+          "tolls"
+        ],
+        "detail": "MCC 4111, 4112, 4131 and 4784 (local and commuter transport, passenger rail, bus lines, tolls and bridge fees). Whether the fee is on the whole amount or only the excess is not spelled out; so fee_on is left null."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 40000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": null,
+      "gst_extra": true,
+      "source": 1,
+      "effective_from": "2026-06-15"
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": 500,
+    "max_txn_inr": 3000,
+    "cap_inr": 100,
+    "cap_period": "statement_cycle",
+    "note": "Limits in force from 5 May 2024. GST on the surcharge is not refunded.",
+    "source": 7
+  },
+  "milestones": [
+    {
+      "spend_inr": 500000,
+      "period": "card_year",
+      "benefit": "3,000 bonus Reward Points for ₹5 lakh of spend in a card year (primary and add-on cards together), credited within 45 days of the year ending. Fuel, transport and tolls, utilities, insurance, education, telecom, securities brokers, cleaning and maintenance services and government payments do not count towards the ₹5 lakh.",
+      "reward_units": 3000,
+      "value_inr": null,
+      "source": 3
+    }
+  ],
+  "welcome_benefits": [
+    {
+      "benefit": "Choice of welcome gift (Montblanc, The Postcard Hotel or Vouchagram brand vouchers)",
+      "reward_units": null,
+      "value_inr": null,
+      "condition": "Only on paid fee plans; not given when the card is issued free. The issuer does not publish the voucher value.",
+      "source": 0
+    }
+  ],
+  "lounge_access": [],
+  "other_benefits": [
+    {
+      "type": "movies",
+      "description": "BookMyShow buy-one-get-one: one free ticket a month (up to ₹200) when at least two tickets are booked, plus ₹50 off food and beverages bought in the same order. The quota is shared across primary and add-on cards.",
+      "source": 9
+    },
+    {
+      "type": "insurance",
+      "description": "Travel cover of up to ₹1 lakh for lost baggage, ₹50,000 for loss of passport and ₹25,000 each for delayed baggage, lost ticket and missed connection. Air accident cover was withdrawn on 21 Dec 2025.",
+      "source": 0
+    },
+    {
+      "type": "insurance",
+      "description": "'Total Protect' cover up to the credit limit for unauthorised use (from 48 hours before the loss is reported) and counterfeit fraud, including add-on cards.",
+      "source": 0
+    },
+    {
+      "type": "concierge",
+      "description": "24x7 concierge for travel planning, hotel, flight and event bookings and gift delivery.",
+      "source": 0
+    },
+    {
+      "type": "other",
+      "description": "Auto Assist roadside help (repairs, up to 5 litres of emergency fuel, flat tyre, lost keys, battery, towing) in Mumbai, Delhi, Bengaluru, Pune, Chennai and Kolkata.",
+      "source": 0
+    },
+    {
+      "type": "travel",
+      "description": "Priority Pass membership on request, but with no complimentary visits: each visit is billed at up to US$35 per person.",
+      "source": 1
+    }
+  ],
+  "eligibility": {
+    "min_income_salaried_monthly_inr": null,
+    "min_itr_self_employed_annual_inr": null,
+    "invite_only": null,
+    "note": "Income criteria are not published on the pages read."
+  },
+  "community_notes": [
+    {
+      "type": "devaluation",
+      "note": "Cardholders were told by email that lounge access would end on 7 Mar 2025, with no spend-based alternative offered; several said lounge access and the low forex markup had been their only reasons to hold the card.",
+      "source": 16,
+      "reported": "2025-02-06",
+      "issuer_confirmed": true
+    },
+    {
+      "type": "hidden_benefit",
+      "note": "Several members say holding this card lets you open an IndusInd 'Select' savings account with no minimum balance, whose debit card comes with its own lounge access. Others in the thread were unsure whether charges appear later.",
+      "source": 16,
+      "reported": "2025-02-06",
+      "issuer_confirmed": null
+    },
+    {
+      "type": "tip",
+      "note": "Members see the BookMyShow buy-one-get-one offer as the main remaining perk and expect it could be withdrawn next. For new applicants they point to the lifetime-free Tiger card instead.",
+      "source": 16,
+      "reported": "2025-02-06",
+      "issuer_confirmed": null
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card/legend-credit-card.html",
+      "title": "IndusInd Bank Legend Credit Card product page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.indusind.bank.in/content/dam/indusind-corporate/credit-cards/MITC_Premium.pdf",
+      "title": "IndusInd Bank Credit Cards Most Important Terms & Conditions (premium cards)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.indusind.bank.in/in/en/personal/revision-indusInd-bank-credit-card-rewards-program.html",
+      "title": "Revision in IndusInd Bank Credit Card Rewards Program (reduced-rate merchant categories)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.indusind.bank.in/in/en/personal/tnc-signature-legend-bonus-rewards-on-spends.html",
+      "title": "Legacy / Legend bonus reward points on spends terms",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.indusind.bank.in/in/en/personal/cash-credit-legend.html",
+      "title": "Legend cash credit redemption terms",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.indusind.bank.in/in/en/personal/credit-card-related/important-updates-reward-points-cash-redemption.html",
+      "title": "Reward point redemption values by card (cash and non-cash)",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.indusind.bank.in/content/dam/indusind-corporate/Other/Changes-in-Reward-Points-Redemption-Program.pdf",
+      "title": "Reward Points Redemption Program changes from 1 Apr 2025",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.indusind.bank.in/content/dam/indusind-corporate/Other/Fuel_Surcharge_Waiver.pdf",
+      "title": "Fuel surcharge waiver limits by card from 5 May 2024",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.indusind.bank.in/in/en/personal/credit-card-related/important-updates.html",
+      "title": "Important updates on IndusInd Bank Credit Cards",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.indusind.bank.in/in/en/personal/tnc-signatureLegend-BMS.html",
+      "title": "Legend BookMyShow offer terms",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.indusind.bank.in/content/dam/indusind-corporate/Other/TC_1percent_Fee_on_Utility_and_Wallet_Load.pdf",
+      "title": "1% fee on utility payments and wallet loads",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.indusind.bank.in/content/dam/indusind-corporate/Other/Information-on-Education-Payments.pdf",
+      "title": "1% fee on education payments via third parties",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.indusind.bank.in/in/en/personal/krisflyer-redemption-on-airlines-400x100.html",
+      "title": "KrisFlyer miles redemption terms (400 points : 100 miles)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.indusind.bank.in/in/en/personal/redemption-on-airlines-maharaja-points400x100.html",
+      "title": "Maharaja Club redemption terms (400 points : 100 Maharaja Points)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.indusind.bank.in/in/en/personal/tnc-legend-red-rewards-program.html",
+      "title": "Legend Rewards Program redemption terms",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.indusind.bank.in/in/en/personal/cards/credit-card.html",
+      "title": "IndusInd Bank credit cards listing page (lifetime-free cards FAQ)",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.desidime.com/discussions/indusind-ends-lounge-access-on-legend-cc",
+      "title": "DesiDime thread: IndusInd ends lounge access on Legend credit card",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "Joining fee: the MITC lists ₹5,000 while the issuer's site sells the card as lifetime free; zero is recorded as the current offer and the ₹5,000 paid plan is described in the fee note. The product page's 'Privileges' block still mentions Priority Pass membership, but the same page and the updates page say lounge access ended on 7 Mar 2025, so lounge_access is recorded as none. Network is Visa (the page title calls it 'Signature Legend' and lists Visa offers); other networks are unverified. The annual bonus is described on the product page as within one year of card issue, while its terms speak of each anniversary year; it is recorded per card year. No earning rule for rent via third parties is stated beyond the 0.7 rate; whether cash withdrawals or wallet loads earn points is not stated. The schema cannot express weekend rates or an earn cap equal to the credit limit."
+}

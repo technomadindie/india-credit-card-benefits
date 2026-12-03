@@ -1,0 +1,556 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "sbi-simplyclick",
+  "issuer": "sbi",
+  "name": "SimplyCLICK SBI Card",
+  "status": "active",
+  "networks": [
+    "visa",
+    "mastercard",
+    "amex"
+  ],
+  "tier": "entry",
+  "cobrand_partner": null,
+  "upi_enabled": null,
+  "summary": "Entry-level online shopping card: 10 points per Rs 100 at a short list of partner sites, 5 per Rs 100 on other online spend and 1 per Rs 100 elsewhere, plus travel e-vouchers at Rs 1 lakh and Rs 2 lakh of yearly online spend.",
+  "fees": {
+    "joining": {
+      "amount_inr": 499,
+      "gst_extra": true
+    },
+    "annual": {
+      "amount_inr": 499,
+      "gst_extra": true,
+      "note": "Renewal fee from the second year."
+    },
+    "annual_waiver": {
+      "spend_inr": 100000,
+      "period": "card_year",
+      "note": "Renewal fee reversed when spend in the previous year is Rs 1 lakh or more; the kit counts eligible spend over the 365 days before the fee billing date. Which spends are ineligible is not stated."
+    },
+    "forex_markup_pct": 3.5,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 45,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 500
+    },
+    "late_payment": [
+      {
+        "due_from_inr": 0,
+        "due_to_inr": 100,
+        "fee_inr": 0
+      },
+      {
+        "due_from_inr": 100,
+        "due_to_inr": 500,
+        "fee_inr": 100
+      },
+      {
+        "due_from_inr": 500,
+        "due_to_inr": 1000,
+        "fee_inr": 500
+      },
+      {
+        "due_from_inr": 1000,
+        "due_to_inr": 10000,
+        "fee_inr": 750
+      },
+      {
+        "due_from_inr": 10000,
+        "due_to_inr": 25000,
+        "fee_inr": 950
+      },
+      {
+        "due_from_inr": 25000,
+        "due_to_inr": 50000,
+        "fee_inr": 1100
+      },
+      {
+        "due_from_inr": 50000,
+        "due_to_inr": null,
+        "fee_inr": 1300
+      }
+    ],
+    "reward_redemption_fee_inr": 99,
+    "note": "Interest is the MITC ceiling for unsecured cards (up to 3.75% a month). Late-payment slabs read 'above X up to Y'; a further Rs 100 applies when the minimum due is missed in two cycles running. The Rs 99 redemption fee (plus tax) applies to physical products, statement credit and physically delivered vouchers only. Forex markup is the MITC general rate; this card is not on the lower-rate list. The kit says the American Express variant cannot withdraw cash at ATMs in India.",
+    "source": 3
+  },
+  "reward_currency": {
+    "type": "points",
+    "name": "Reward Points",
+    "default_value_inr": 0.25,
+    "default_value_basis": "E-gift vouchers from the SBI Card rewards catalogue at the product page rate of 4 points to Re 1",
+    "redemption_options": [
+      {
+        "route": "E-gift vouchers / rewards catalogue",
+        "value_inr": 0.25,
+        "note": "Product page states 4 Reward Points = Re 1. Actual catalogue prices were not checked item by item."
+      },
+      {
+        "route": "Statement credit",
+        "value_inr": null,
+        "note": "Unverified for this card. The card's own kit says points cannot be used to pay the card outstanding, while the generic Shop & Smile terms allow statement credit on eligible cards (multiples of 4,000 points, at most 60,000 points a month, Rs 99 fee, since 1 April 2026) and a third-party page says it is available."
+      }
+    ],
+    "expiry_months": 24,
+    "never_expires": false,
+    "note": "Points lapse 24 months after accrual. Only the primary cardholder can redeem. After voluntary closure, points can be redeemed for 30 days."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "1 point per Rs 100 on other spend",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 1,
+        "per_inr": 100
+      },
+      "min_transaction_inr": null,
+      "conditions": [
+        "Any transaction the acquirer does not flag as online earns this rate."
+      ],
+      "source": 0
+    },
+    {
+      "id": "online_other",
+      "label": "5 points per Rs 100 on online spend outside the partner list (5X)",
+      "match": {
+        "all_spend": true,
+        "modes": [
+          "online"
+        ]
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 5,
+        "per_inr": 100
+      },
+      "includes_base": true,
+      "caps": [
+        {
+          "amount": 10000,
+          "unit": "reward_units",
+          "period": "month",
+          "beyond_cap": "base_rate",
+          "note": "Calendar month. After the cap, online spend earns 1 point per Rs 100."
+        }
+      ],
+      "min_transaction_inr": null,
+      "conditions": [
+        "Depends on the acquirer sending the correct online flag; the issuer does not make good a wrong flag.",
+        "Utility bills paid through SBI Card's own website or app do not get the 5X rate."
+      ],
+      "source": 2
+    },
+    {
+      "id": "partners_10x",
+      "label": "10 points per Rs 100 online at exclusive partners (10X)",
+      "match": {
+        "merchants": [
+          "apollo_pharmacy",
+          "bookmyshow",
+          "cleartrip",
+          "dominos",
+          "igp",
+          "myntra",
+          "netmeds",
+          "swiggy",
+          "yatra",
+          "tata_cliq"
+        ],
+        "modes": [
+          "online"
+        ],
+        "detail": "Partner list as on the product page: Apollo 24x7, BookMyShow, Cleartrip, Dominos, IGP, Myntra, Netmeds, Swiggy, Yatra, Tata Cliq (Gyftr is a separate rule)."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 10,
+        "per_inr": 100
+      },
+      "includes_base": true,
+      "min_transaction_inr": null,
+      "conditions": [
+        "Payment must be in Indian rupees.",
+        "Cleartrip and Yatra bookings reached through affiliate channels do not qualify.",
+        "Credited only for merchant IDs the partner has registered with SBI Card.",
+        "No monthly cap on partner points per the Shop & Smile terms."
+      ],
+      "source": 0
+    },
+    {
+      "id": "gyftr_10x",
+      "label": "10 points per Rs 100 on e-gift vouchers bought on the SimplyCLICK Gyftr portal",
+      "match": {
+        "merchants": [
+          "gyftr"
+        ],
+        "via": {
+          "type": "voucher_portal",
+          "name": "GyFTR SimplyCLICK portal (gyftr.com/sbicsimplyclick)"
+        }
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 10,
+        "per_inr": 100
+      },
+      "includes_base": true,
+      "min_transaction_inr": null,
+      "conditions": [
+        "Only purchases made on the dedicated portal count; other Gyftr channels are not covered."
+      ],
+      "source": 2
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Wallet loads",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "MCC 6540, 6541; also prepaid card purchases and account funding under these codes"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    },
+    {
+      "label": "Fuel bought at the pump",
+      "match": {
+        "categories": [
+          "fuel"
+        ],
+        "modes": [
+          "offline"
+        ],
+        "detail": "MCC 5172, 5541, 5542, 5983; the terms exclude offline (POS) fuel only"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    },
+    {
+      "label": "Rent payments",
+      "match": {
+        "categories": [
+          "rent"
+        ],
+        "detail": "MCC 6513"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "No points since 1 April 2024.",
+      "source": 2
+    },
+    {
+      "label": "Government-related transactions",
+      "match": {
+        "categories": [
+          "government"
+        ],
+        "detail": "MCC 9399, 9311"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "No points since 1 June 2024.",
+      "source": 2
+    },
+    {
+      "label": "Digital gaming platforms",
+      "match": {
+        "categories": [
+          "gaming"
+        ],
+        "detail": "MCC 5816, 7993, 7994"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "No points since 1 December 2024.",
+      "source": 2
+    },
+    {
+      "label": "Flexipay and merchant EMI",
+      "match": {
+        "categories": [
+          "emi"
+        ],
+        "detail": "Points on purchases converted to Flexipay or taken as merchant EMI are reversed, and are not restored if the EMI is foreclosed."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Cash advances, ATM withdrawals, balance transfers and Encash",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ],
+        "detail": "Includes balance transfer on EMI. Fees, finance charges and disputed transactions also earn nothing."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent payment processing fee",
+      "match": {
+        "categories": [
+          "rent"
+        ],
+        "detail": "MCC 6513"
+      },
+      "fee_pct": null,
+      "fee_fixed_inr": 199,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": null,
+      "gst_extra": true,
+      "note": "Flat fee on every rent transaction; kept even if the transaction is reversed.",
+      "source": 3
+    },
+    {
+      "label": "Utility bill fee above Rs 50,000 per billing cycle",
+      "match": {
+        "categories": [
+          "utilities"
+        ],
+        "detail": "MCC 4900 only"
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 50000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Once the cycle's utility payments total more than the threshold, the fee applies to all of them. In force since 1 December 2024.",
+      "source": 3
+    },
+    {
+      "label": "Education payments through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps"
+        },
+        "detail": "MCC 8211, 8220, 8241, 8244, 8249, 8299. Paying the institution directly on its website or card machine is not charged."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "In force since 1 November 2025.",
+      "source": 3
+    },
+    {
+      "label": "Wallet loads above Rs 1,000",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "MCC 6540, 6541"
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 1000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "The MITC states the fee as a percentage of the transaction amount, read here as the whole amount and not just the part above Rs 1,000. In force since 1 November 2025.",
+      "source": 3
+    },
+    {
+      "label": "Fuel fee above Rs 50,000 per billing cycle",
+      "match": {
+        "categories": [
+          "fuel"
+        ],
+        "detail": "MCC 5172, 5541, 5542, 5983"
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 50000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Applies to the cycle's total fuel spend once it passes the threshold. In force since 1 December 2026.",
+      "source": 3
+    },
+    {
+      "label": "Transportation transactions above Rs 30,000",
+      "match": {
+        "categories": [
+          "rail_bus",
+          "tolls"
+        ],
+        "detail": "MCC 4111 (local/commuter transport), 4131 (bus lines) and 4784 (tolls) only."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 30000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Per qualifying transaction over the threshold. In force since 1 December 2026.",
+      "source": 3
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": 500,
+    "max_txn_inr": 3000,
+    "cap_inr": 100,
+    "cap_period": "statement_cycle",
+    "note": "All fuel stations in India; cap is per card account. The kit words the cap as per month.",
+    "source": 0
+  },
+  "milestones": [
+    {
+      "spend_inr": 100000,
+      "period": null,
+      "benefit": "Rs 2,000 Cleartrip or Yatra e-voucher on reaching Rs 1 lakh of annual ONLINE spend. SBI Card picks the brand; voucher valid 4 months, single use.",
+      "reward_units": null,
+      "value_inr": 2000,
+      "source": 1
+    },
+    {
+      "spend_inr": 200000,
+      "period": null,
+      "benefit": "A further Rs 2,000 Cleartrip or Yatra e-voucher on reaching Rs 2 lakh of annual ONLINE spend.",
+      "reward_units": null,
+      "value_inr": 2000,
+      "source": 1
+    }
+  ],
+  "welcome_benefits": [
+    {
+      "benefit": "Amazon Pay gift card worth Rs 500",
+      "reward_units": null,
+      "value_inr": 500,
+      "condition": "Sent within 21 days of paying the first-year fee; account must be in good standing. Must be added to Amazon Pay within 6 months.",
+      "source": 1
+    }
+  ],
+  "lounge_access": [],
+  "other_benefits": [
+    {
+      "type": "emi",
+      "description": "Flexipay: purchases of Rs 2,500 or more can be converted to EMI (a processing fee applies).",
+      "source": 0
+    }
+  ],
+  "community_notes": [
+    {
+      "type": "gotcha",
+      "note": "Forum members report that purchases made during e-commerce sales using an SBI Card instant-discount offer did not get the accelerated points, and that complaints were turned down on the ground that joint offer periods are excluded. The reports are several years old and concern Amazon, which is no longer a 10X partner.",
+      "source": 8,
+      "reported": null,
+      "issuer_confirmed": null
+    },
+    {
+      "type": "tip",
+      "note": "Several members say the two Rs 2,000 travel vouchers are what make the card worthwhile, lifting the return on the first Rs 2 lakh of online spend well above the points alone, but note the voucher has to be used on a booking where the balance is paid with this card.",
+      "source": 7,
+      "reported": null,
+      "issuer_confirmed": true
+    },
+    {
+      "type": "devaluation",
+      "note": "Long-time holders say the card lost much of its appeal when Amazon was dropped from the 10X list (confirmed by an issuer notice effective January 2023) and now keep it mainly for sale-season discounts, the milestone vouchers and the fee waiver.",
+      "source": 7,
+      "reported": null,
+      "issuer_confirmed": true
+    },
+    {
+      "type": "tip",
+      "note": "Members point out that utility bills paid online still earn points on this card, unlike several competing cards that exclude or cap utilities.",
+      "source": 7,
+      "reported": null,
+      "issuer_confirmed": true
+    },
+    {
+      "type": "gotcha",
+      "note": "Members treat the Rs 99 plus GST redemption fee as a cost on every redemption when working out the return on this card. The MITC limits the fee to physical products, statement credit and physically delivered vouchers, so e-voucher redemptions should not attract it.",
+      "source": 8,
+      "reported": null,
+      "issuer_confirmed": false
+    }
+  ],
+  "sources": [
+    {
+      "url": "https://www.sbicard.com/en/personal/credit-cards/shopping/simplyclick-sbi-card.page",
+      "title": "SimplyCLICK SBI Card product page (content read from the page data file)",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/SimplyClick-TnC.pdf",
+      "title": "SimplyCLICK SBI Card welcome kit and cardholder terms (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/personal/credit-cards/value-savings/simplyclick/simplyclick-sbi-card-rp-tnc.pdf",
+      "title": "SimplyCLICK welcome gift and reward point terms (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.sbicard.com/en/most-important-terms-and-conditions.page",
+      "title": "SBI Card Most Important Terms and Conditions",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.sbicard.com/sbi-card-en/assets/docs/pdf/Shop-Smile-TC-updated.pdf",
+      "title": "Shop & Smile Rewards Program terms (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.sbicard.com/en/customer-notices.page",
+      "title": "SBI Card customer notices, with linked lists of cards for the rent, government and gaming reward exclusions",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://cardinsider.com/sbi-card/sbi-simplyclick-credit-card/",
+      "title": "Card Insider: SBI SimplyCLICK Credit Card",
+      "kind": "third_party",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.desidime.com/discussions/please-vote-here-where-and-how-you-use-your-sbi-simply-click-card",
+      "title": "DesiDime discussion: where and how members use the SimplyCLICK card (over 2 years old)",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.desidime.com/discussions/sbi-simplyclick-credit-card-no-10x-during-amazon-sale",
+      "title": "DesiDime discussion: no 10X during an Amazon sale (over 4 years old)",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "Swiggy: a customer notice cut Swiggy from 10X to 5X from 1 April 2025, but the current product page lists it as a 10X partner and the reward terms carry 11 partner effective dates (two of them 1 August 2025, the latest 20 March 2026), matching the 11 names on the page; the page is followed. The partner names in that date table could not be read (they are images), so individual effective dates are not recorded. Only Swiggy food delivery is mapped; whether Instamart counts is not stated. Milestones count online spend only and the documents do not define the year, so period is null. The reward rate on utility bills paid through SBI Card's own bill-pay is described only as 'not 5X'. Lounge access: none is described in any issuer document and the third-party page says none. Networks: Visa and Mastercard per the product page, American Express per the kit; a RuPay variant is not confirmed. Counting of excluded spends towards the fee waiver and milestones is not stated. Community research: Reddit and TechnoFino could not be opened, so notes rest on older DesiDime threads."
+}

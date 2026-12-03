@@ -1,0 +1,613 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "axis-atlas",
+  "issuer": "axis",
+  "name": "Axis Bank Atlas Credit Card",
+  "status": "active",
+  "networks": [],
+  "tier": "premium",
+  "cobrand_partner": null,
+  "upi_enabled": null,
+  "summary": "Travel card earning EDGE Miles: 5 per Rs 100 on direct airline and hotel spend and the Travel EDGE portal (first Rs 2 lakh a month), 2 per Rs 100 elsewhere, with spend-based tiers that add milestone miles and lounge visits.",
+  "fees": {
+    "joining": {
+      "amount_inr": 5000,
+      "gst_extra": true
+    },
+    "annual": {
+      "amount_inr": 5000,
+      "gst_extra": true,
+      "note": "The issuer has announced Rs 10,000 plus taxes for renewals falling on or after 1 July 2027."
+    },
+    "annual_waiver": null,
+    "forex_markup_pct": 3.5,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 55.55,
+    "cash_advance": {
+      "pct": 2.5,
+      "min_inr": 500
+    },
+    "late_payment": [
+      {
+        "due_from_inr": 0,
+        "due_to_inr": 500,
+        "fee_inr": 0
+      },
+      {
+        "due_from_inr": 500,
+        "due_to_inr": 5000,
+        "fee_inr": 500
+      },
+      {
+        "due_from_inr": 5000,
+        "due_to_inr": 10000,
+        "fee_inr": 750
+      },
+      {
+        "due_from_inr": 10000,
+        "due_to_inr": 50000,
+        "fee_inr": 1200
+      },
+      {
+        "due_from_inr": 50000,
+        "due_to_inr": null,
+        "fee_inr": 1300
+      }
+    ],
+    "reward_redemption_fee_inr": 99,
+    "note": "No spend-based annual fee waiver is listed on the product page, so annual_waiver is null. Redemption fee is Rs 99 per redemption on the EDGE portal; each transfer of miles to a partner programme costs Rs 199. Late-payment slabs are by total payment due; a further Rs 100 applies when the minimum due is missed in two consecutive cycles, and keeps applying each cycle until it is cleared. A 3.5% markup (plus taxes) also applies to transactions billed in rupees at an overseas location or by a merchant in India that is registered abroad (dynamic currency conversion; raised from 1.5% in August 2026); it sits here because the schema cannot match on billed currency. GST applies on all fees, interest and charges (MITC).",
+    "source": 0
+  },
+  "reward_currency": {
+    "type": "miles",
+    "name": "EDGE Miles",
+    "default_value_inr": 1,
+    "default_value_basis": "Flight, hotel and experience bookings on the Axis Travel EDGE portal (issuer states 1 EDGE Mile = Rs 1)",
+    "redemption_options": [
+      {
+        "route": "Flights, hotels and experiences via Travel EDGE",
+        "value_inr": 1
+      },
+      {
+        "route": "Transfer to airline and hotel partner programmes",
+        "value_inr": null,
+        "note": "Until 31 December 2026: 1 EDGE Mile = 2 partner miles (Marriott Bonvoy: 2 EDGE Miles = 1 point). From 1 January 2027: Group A partners 2 EDGE Miles = 1 partner mile, Group B 1:1. Yearly transfer limits per customer: 30,000 EDGE Miles to Group A and 1,20,000 to Group B (1,50,000 in all) per calendar year. Rupee value depends on the programme."
+      }
+    ],
+    "expiry_months": null,
+    "never_expires": null,
+    "note": "No expiry period was found in the issuer documents read. Miles cannot be encashed. Unredeemed miles may be forfeited 30 days after card closure or when the minimum due is unpaid for more than 90 days."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "Other eligible spend: 2 EDGE Miles per Rs 100",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 2,
+        "per_inr": 100,
+        "whole_blocks_only": null
+      },
+      "min_transaction_inr": null,
+      "conditions": [
+        "Bookings through travel agents and online travel agencies earn this rate, not the travel rate.",
+        "Miles post within about 12 days of the transaction."
+      ],
+      "source": 1
+    },
+    {
+      "id": "travel_direct",
+      "label": "Direct airline and hotel spend: 5 EDGE Miles per Rs 100",
+      "match": {
+        "categories": [
+          "flights",
+          "hotels"
+        ],
+        "detail": "Only purchases made directly with the airline (website, counter, helpline; MCC 3000-3350, 4511) or the hotel (website, counter; MCC 3501-3838, 7011). Tickets or rooms bought through travel agents or online travel agencies earn the base rate."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 5,
+        "per_inr": 100,
+        "whole_blocks_only": null
+      },
+      "includes_base": true,
+      "caps": [
+        {
+          "amount": 200000,
+          "unit": "spend_inr",
+          "period": "month",
+          "shared_with": [
+            "travel_edge"
+          ],
+          "beyond_cap": "base_rate",
+          "note": "Cumulative spend across Travel EDGE, airlines and hotels in a month; spend above it earns 2 miles per Rs 100."
+        }
+      ],
+      "min_transaction_inr": null,
+      "source": 1
+    },
+    {
+      "id": "travel_edge",
+      "label": "Travel EDGE portal bookings: 5 EDGE Miles per Rs 100",
+      "match": {
+        "categories": [
+          "flights",
+          "hotels"
+        ],
+        "via": {
+          "type": "issuer_portal",
+          "name": "Axis Bank Travel EDGE"
+        },
+        "detail": "Any travel booking paid on the Travel EDGE portal."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 5,
+        "per_inr": 100,
+        "whole_blocks_only": null
+      },
+      "includes_base": true,
+      "caps": [
+        {
+          "amount": 200000,
+          "unit": "spend_inr",
+          "period": "month",
+          "shared_with": [
+            "travel_direct"
+          ],
+          "beyond_cap": "base_rate",
+          "note": "Cumulative spend across Travel EDGE, airlines and hotels in a month; spend above it earns 2 miles per Rs 100."
+        }
+      ],
+      "min_transaction_inr": null,
+      "source": 1
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Gold and jewellery",
+      "match": {
+        "categories": [
+          "jewellery"
+        ],
+        "detail": "MCC 5094, 5944"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": false,
+      "source": 1
+    },
+    {
+      "label": "Rent",
+      "match": {
+        "categories": [
+          "rent"
+        ],
+        "detail": "MCC 6513"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": false,
+      "source": 1
+    },
+    {
+      "label": "Wallet loads",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "MCC 6540"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": false,
+      "source": 1
+    },
+    {
+      "label": "Government institutions",
+      "match": {
+        "categories": [
+          "government"
+        ],
+        "detail": "MCC 9222, 9311, 9399, 9402"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": false,
+      "source": 1
+    },
+    {
+      "label": "Insurance",
+      "match": {
+        "categories": [
+          "insurance"
+        ],
+        "detail": "MCC 6300, 6381, 5960, 6012, 6051"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": false,
+      "source": 1
+    },
+    {
+      "label": "Fuel",
+      "match": {
+        "categories": [
+          "fuel"
+        ],
+        "detail": "MCC 5541, 5542, 5983"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": false,
+      "source": 1
+    },
+    {
+      "label": "Utilities and telecom",
+      "match": {
+        "categories": [
+          "utilities",
+          "telecom"
+        ],
+        "detail": "MCC 4814, 4816, 4899, 4900"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": false,
+      "source": 1
+    },
+    {
+      "label": "Gift cards",
+      "match": {
+        "categories": [
+          "brand_vouchers"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": false,
+      "source": 1
+    },
+    {
+      "label": "Bridge fees, road fees and tolls",
+      "match": {
+        "categories": [
+          "tolls"
+        ]
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": false,
+      "note": "Left out of milestone spend from 21 August 2026.",
+      "source": 1
+    },
+    {
+      "label": "Purchases converted to EMI",
+      "match": {
+        "categories": [
+          "emi"
+        ],
+        "detail": "Miles earned on the purchase are debited on conversion and not restored if the EMI is cancelled."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent transaction fee",
+      "match": {
+        "categories": [
+          "rent"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Charged on every rent transaction; no per-transaction maximum is stated. In force since 5 March 2023.",
+      "source": 0
+    },
+    {
+      "label": "Wallet loads of Rs 10,000 or more in a statement cycle",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 10000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": null,
+      "gst_extra": true,
+      "note": "Triggered when cumulative wallet loads in the cycle reach the threshold. The issuer does not say whether the 1% is on the whole amount or only the excess, so fee_on is left null. In force since 20 December 2024.",
+      "source": 0,
+      "threshold_inclusive": true
+    },
+    {
+      "label": "Fuel spend of Rs 50,000 or more in a statement cycle",
+      "match": {
+        "categories": [
+          "fuel"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 50000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": null,
+      "gst_extra": true,
+      "note": "Triggered when cumulative fuel spend in the cycle reaches the threshold; whether the fee is on the whole amount or the excess is not stated. In force since 20 December 2024.",
+      "source": 0,
+      "threshold_inclusive": true
+    },
+    {
+      "label": "Education payments through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps"
+        }
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Per transaction. In force since 20 December 2024.",
+      "source": 0
+    },
+    {
+      "label": "Utility spend of Rs 25,000 or more in a statement cycle",
+      "match": {
+        "categories": [
+          "utilities"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 25000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": null,
+      "gst_extra": true,
+      "note": "Triggered when cumulative utility spend in the cycle reaches the threshold; whether the fee is on the whole amount or the excess is not stated. In force since 20 December 2024.",
+      "source": 0,
+      "threshold_inclusive": true
+    },
+    {
+      "label": "Online skill-based gaming spend of Rs 10,000 or more in a statement cycle",
+      "match": {
+        "categories": [
+          "gaming"
+        ]
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 10000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": null,
+      "gst_extra": true,
+      "note": "Triggered when cumulative spend on skill-based gaming platforms in the cycle reaches the threshold; whether the fee is on the whole amount or the excess is not stated. In force since 20 December 2024.",
+      "source": 0,
+      "threshold_inclusive": true
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": 400,
+    "max_txn_inr": 4000,
+    "cap_inr": 400,
+    "cap_period": "statement_cycle",
+    "note": "From the product page fee table. The surcharge may be levied as Rs 10 plus GST on some transactions; taxes on it are not waived.",
+    "source": 0
+  },
+  "milestones": [
+    {
+      "spend_inr": 300000,
+      "period": "card_year",
+      "benefit": "2,500 EDGE Miles",
+      "reward_units": 2500,
+      "value_inr": null,
+      "source": 1
+    },
+    {
+      "spend_inr": 750000,
+      "period": "card_year",
+      "benefit": "A further 2,500 EDGE Miles, and upgrade to Gold tier",
+      "reward_units": 2500,
+      "value_inr": null,
+      "source": 1
+    },
+    {
+      "spend_inr": 1500000,
+      "period": "card_year",
+      "benefit": "A further 5,000 EDGE Miles, and upgrade to Platinum tier",
+      "reward_units": 5000,
+      "value_inr": null,
+      "source": 1
+    }
+  ],
+  "welcome_benefits": [
+    {
+      "benefit": "2,500 EDGE Miles",
+      "reward_units": 2500,
+      "value_inr": null,
+      "condition": "One transaction within 37 days of card issuance; paid cards only; once per cardholder. Applies to cards sourced from 20 April 2024.",
+      "source": 1
+    }
+  ],
+  "renewal_benefits": [
+    {
+      "benefit": "Gold tier: 2,500 EDGE Miles",
+      "reward_units": 2500,
+      "value_inr": null,
+      "condition": "On payment of the annual fee while in Gold tier (Rs 7.5 lakh spend in the previous anniversary year). Silver tier gets none.",
+      "source": 1
+    },
+    {
+      "benefit": "Platinum tier: 5,000 EDGE Miles",
+      "reward_units": 5000,
+      "value_inr": null,
+      "condition": "On payment of the annual fee while in Platinum tier (Rs 15 lakh spend in the previous anniversary year).",
+      "source": 1
+    }
+  ],
+  "lounge_access": [
+    {
+      "type": "domestic_airport",
+      "visits": 8,
+      "period": "card_year",
+      "program": null,
+      "guest_visits": null,
+      "note": "Silver tier figure; Gold gets 12 and Platinum 18. The count is a shared pool that can be used by the primary cardholder or guests. The terms give visits per tier without naming the period; card year is assumed because tiers run by anniversary year.",
+      "source": 1
+    },
+    {
+      "type": "international_airport",
+      "visits": 4,
+      "period": "card_year",
+      "program": null,
+      "guest_visits": null,
+      "note": "Silver tier figure; Gold gets 6 and Platinum 12, shared with guests. The features terms currently describe the international lounge programme as under maintenance, so availability should be checked.",
+      "source": 1
+    }
+  ],
+  "other_benefits": [
+    {
+      "type": "travel",
+      "description": "Airport concierge (check-in, security and immigration assistance, porter) for Gold and Platinum tier cardholders, booked through the Axis mobile app.",
+      "source": 3
+    },
+    {
+      "type": "travel",
+      "description": "Two complimentary chauffeured airport pick-ups for Platinum tier cardholders at select Indian airports, booked at least 48 hours ahead.",
+      "source": 3
+    },
+    {
+      "type": "other",
+      "description": "Spend-based tiers: Silver on issuance, Gold at Rs 7.5 lakh and Platinum at Rs 15 lakh of eligible spend in an anniversary year; the tier is re-evaluated each year and can be downgraded.",
+      "source": 1
+    }
+  ],
+  "eligibility": {
+    "min_income_salaried_monthly_inr": 100000,
+    "min_itr_self_employed_annual_inr": 1500000,
+    "invite_only": false,
+    "note": "Issuer states net annual income of Rs 12 lakh for salaried applicants (shown here as Rs 1 lakh a month) and Rs 15 lakh for self-employed; age 18 to 70, resident of India. Criteria are indicative."
+  },
+  "sources": [
+    {
+      "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-atlas-credit-card",
+      "title": "Axis Bank: Atlas Credit Card product page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/terms-and-conditions-of-features-of-axis-bank-atlas-credit-card.pdf",
+      "title": "Atlas Credit Card features terms and conditions (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-atlas-credit-card/rewards-benefits",
+      "title": "Axis Bank: Atlas Credit Card rewards and benefits",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.axis.bank.in/cards/credit-card/axis-bank-atlas-credit-card/privileges",
+      "title": "Axis Bank: Atlas Credit Card airport privileges",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.axis.bank.in/docs/default-source/default-document-library/terms-and-conditions-for-revision-of-axis-atlas-credit-card.pdf",
+      "title": "Upcoming changes to Atlas Credit Card: transfer ratios from 1 January 2027, annual fee from 1 July 2027 (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.axis.bank.in/docs/default-source/default-document-library/credit-cards/terms-and-conditions-atlas-credit-card.pdf",
+      "title": "Revision of Atlas Credit Card terms effective 20 June 2025 (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://campaign.axis.bank.in/generic/terms-and-conditions-generic-all.pdf",
+      "title": "Revision of Axis Bank credit card terms effective 28 August 2026 (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.axis.bank.in/docs/default-source/default-document-library/mitc-credit-cards.pdf",
+      "title": "Axis Bank credit cards: Most Important Terms and Conditions (PDF)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://livefromalounge.com/axis-bank-atlas-devalued-miles-transfer-ratios-slashed-and-annual-fee-doubles-to-%E2%82%B910000-from-july-2027/",
+      "title": "Live From A Lounge: Atlas transfer ratios cut and annual fee doubled from 2027",
+      "kind": "third_party",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://technofino.in/community/threads/axis-atlas-devaluation-2027.49873/",
+      "title": "TechnoFino thread: Axis Atlas devaluation (2027)",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://technofino.in/community/threads/axis-transfer-partners-ratio-devaluation.47737/",
+      "title": "TechnoFino thread: Axis transfer partners and ratio devaluation",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://cardtrail.in/news/axis-atlas-discontinued-2026/",
+      "title": "CardTrail: Axis Atlas discontinued for new applicants (2026)",
+      "kind": "third_party",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "Upcoming changes announced by the issuer (sources[4]): partner transfer ratios worsen from 1 January 2027 and the annual fee rises to Rs 10,000 for renewals on or after 1 July 2027; fields hold the terms in force today. Networks are left empty: no page read names the network (the features terms mention merchant codes allotted by Visa, which suggests Visa but is not a statement of the card network). Miles expiry is unverified. Lounge visits, annual miles and concierge vary by tier and the schema holds one figure, so Silver (entry tier) figures are recorded with the higher tiers in notes. Milestone and lounge periods are recorded as card year by inference from the anniversary-year tier rules. Whether miles accrue only on complete Rs 100 blocks is not stated. Travel EDGE also sells experiences, which the flights and hotels categories do not cover. The lounge programme operator is not recorded; the privileges page mentions DreamFolks only in passing.",
+  "community_notes": [
+    {
+      "type": "devaluation",
+      "note": "Forum threads and a travel blog treat the 2027 notice as a severe cut: at the new ratios the same miles buy 75% fewer partner miles with Group A programmes and 50% fewer with Group B, the yearly transfer limits stay the same, and the annual fee doubles from July 2027. Some long-time holders say they will give the card one more year or move on. Forum threads on DesiDime and TechnoFino repeat the same figures.",
+      "source": 8,
+      "reported": "2026-12-02",
+      "issuer_confirmed": true
+    },
+    {
+      "type": "tip",
+      "note": "Holders who plan to move miles to airline or hotel programmes are advised to do so by 31 December 2026, within what is left of the 2026 transfer limits, since the current ratios apply until then.",
+      "source": 8,
+      "reported": "2026-12-02",
+      "issuer_confirmed": true
+    },
+    {
+      "type": "devaluation",
+      "note": "An April 2026 forum thread (seen only through search results; the forum blocks automated reading) reports that Accor, Marriott Bonvoy and Qatar Airways were dropped as transfer partners and that the Group A ratio had already fallen to 2:1. The issuer features document and miles transfer page read today still show a 1:2 ratio with a Marriott exception, and the issuer notice dates the cut to January 2027, so check the live partner list before planning a transfer.",
+      "source": 10,
+      "reported": null,
+      "issuer_confirmed": false
+    },
+    {
+      "type": "gotcha",
+      "note": "A card news site says Axis stopped taking new Atlas applications in early 2026, citing forum reports and customer-care confirmation but no formal notice. The issuer product page still shows the card with an apply button, so status is kept as active here.",
+      "source": 11,
+      "reported": "2026-04-01",
+      "issuer_confirmed": false
+    }
+  ]
+}

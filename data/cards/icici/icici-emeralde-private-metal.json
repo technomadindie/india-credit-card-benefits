@@ -1,0 +1,791 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "icici-emeralde-private-metal",
+  "issuer": "icici",
+  "name": "ICICI Bank Emeralde Private Metal Credit Card",
+  "status": "active",
+  "networks": [
+    "mastercard"
+  ],
+  "tier": "super_premium",
+  "cobrand_partner": null,
+  "upi_enabled": null,
+  "summary": "Invite-only metal card earning 6 points per ₹200 (worth up to ₹1 each on flight, hotel and select brand vouchers), with unlimited domestic and international lounge access, unlimited golf, Taj Epicure and EazyDiner Prime memberships, and no cash advance or late payment fees.",
+  "fees": {
+    "joining": {
+      "amount_inr": 12499,
+      "gst_extra": true
+    },
+    "annual": {
+      "amount_inr": 12499,
+      "gst_extra": true,
+      "note": "Charged from the second year; the MITC shows no separate first-year annual fee."
+    },
+    "annual_waiver": {
+      "spend_inr": 1000000,
+      "period": "card_year",
+      "note": "Spend counted over the anniversary year. Rent, government and education payments, EMI transactions, fees, interest and reversed transactions do not count. The product page says the following year's fee is waived; the MITC says the year's fee is reversed once the anniversary year completes. Annual gifts are not issued in a year where the fee is reversed on spend."
+    },
+    "forex_markup_pct": 2,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 45,
+    "cash_advance": {
+      "pct": 0,
+      "min_inr": 0
+    },
+    "late_payment": [
+      {
+        "fee_inr": 0
+      }
+    ],
+    "reward_redemption_fee_inr": 0,
+    "note": "Zero values are issuer-stated exemptions, not gaps: the MITC lists this card as Nil for the cash advance transaction fee (interest still applies), excludes it from late payment charges and from the over-limit fee, and shows Nil redemption handling fee for it. Forex markup of 2% has applied since 15 November 2024; a customer-initiated refund of a foreign-currency transaction is charged the same markup. A separate 2% fee applies to rupee-billed transactions made abroad or with overseas-registered merchants (dynamic currency conversion); the schema has no field for it. Each add-on card costs a one-time Rs 3,500 plus GST (from 15 January 2026). Replacing the metal card costs Rs 3,500; a Priority Pass replacement costs Rs 300 from 11 December 2026. GST of 18% applies on fees and interest.",
+    "source": 2
+  },
+  "reward_currency": {
+    "type": "points",
+    "name": "ICICI Bank Reward Points",
+    "default_value_inr": 1,
+    "default_value_basis": "Flight and hotel vouchers on the ICICI Bank Rewards platform (1 point = ₹1)",
+    "redemption_options": [
+      {
+        "route": "Flight and hotel vouchers",
+        "value_inr": 1
+      },
+      {
+        "route": "Select premium brand vouchers",
+        "value_inr": 1,
+        "note": "Apple, Tanishq, Tumi, Coach, Brooks Brothers, Emporio Armani, Jimmy Choo, G-Star Raw, Canali and Mothercare vouchers."
+      },
+      {
+        "route": "Rewards catalogue, other products",
+        "value_inr": 0.6
+      },
+      {
+        "route": "Statement credit",
+        "value_inr": 0.4,
+        "note": "Limited to 50,000 points per statement cycle; requested through customer care."
+      },
+      {
+        "route": "Points + cash on iShop",
+        "value_inr": null,
+        "note": "Points can pay up to 100% of a flight booking, 90% of a hotel booking and 50% of a voucher purchase; the per-point value is shown at checkout and was not verified. The iShop FAQ states a ₹99 plus GST fee each time points are used, without naming the exemption the MITC gives this card."
+      }
+    ],
+    "expiry_months": 36,
+    "never_expires": false,
+    "note": "Expiry is from the general ICICI MITC (36 months from issuance). Points lapse when the card account is cancelled. Redeemed through iMobile or internet banking on the ICICI Bank Rewards platform; the general MITC also mentions iShop, whose values were not checked."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "All eligible retail spend: 6 points per ₹200",
+      "match": {
+        "all_spend": true
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 6,
+        "per_inr": 200,
+        "whole_blocks_only": null
+      },
+      "min_transaction_inr": null,
+      "conditions": [
+        "Points on a purchase later converted to EMI are reversed.",
+        "The documents read do not say whether points accrue only on complete ₹200 blocks."
+      ],
+      "source": 1
+    },
+    {
+      "id": "grocery",
+      "label": "Groceries: base rate, capped at 1,000 points per statement cycle",
+      "match": {
+        "categories": [
+          "groceries",
+          "department_stores"
+        ],
+        "detail": "The issuer's grocery MCC list is 3333, 5411, 5412, 5441, 9751, 5311, 5331, 5499, which includes department and variety stores. Whether a quick-commerce app falls here depends on its MCC."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 6,
+        "per_inr": 200,
+        "whole_blocks_only": null
+      },
+      "caps": [
+        {
+          "amount": 1000,
+          "unit": "reward_units",
+          "period": "statement_cycle",
+          "beyond_cap": "no_reward"
+        }
+      ],
+      "source": 1
+    },
+    {
+      "id": "utilities",
+      "label": "Utilities and telecom: base rate, capped at 1,000 points per statement cycle",
+      "match": {
+        "categories": [
+          "utilities",
+          "telecom"
+        ],
+        "detail": "One cap covers the issuer's utility MCC list 4899, 4900, 4901, 3887, 4897, 5416, 5417, 4812, 4813, 4814, 4815, 4821, 4896, 4902, 3886, which includes telecom codes."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 6,
+        "per_inr": 200,
+        "whole_blocks_only": null
+      },
+      "caps": [
+        {
+          "amount": 1000,
+          "unit": "reward_units",
+          "period": "statement_cycle",
+          "beyond_cap": "no_reward"
+        }
+      ],
+      "source": 1
+    },
+    {
+      "id": "education",
+      "label": "Education: base rate, capped at 1,000 points per statement cycle",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "detail": "MCC 8211, 8220, 8241, 8244, 8249, 8299, 8493, 8494, 7911"
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 6,
+        "per_inr": 200,
+        "whole_blocks_only": null
+      },
+      "caps": [
+        {
+          "amount": 1000,
+          "unit": "reward_units",
+          "period": "statement_cycle",
+          "beyond_cap": "no_reward"
+        }
+      ],
+      "source": 1
+    },
+    {
+      "id": "insurance",
+      "label": "Insurance: base rate, capped at 5,000 points per statement cycle",
+      "match": {
+        "categories": [
+          "insurance"
+        ],
+        "detail": "MCC 5960, 6300, 6381, 6399"
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 6,
+        "per_inr": 200,
+        "whole_blocks_only": null
+      },
+      "caps": [
+        {
+          "amount": 5000,
+          "unit": "reward_units",
+          "period": "statement_cycle",
+          "beyond_cap": "no_reward",
+          "note": "The card T&C gives 5,000 in its list of caps but 1,000 in the MCC table beside it; the MITC (19 November 2026, the later document) and the product page both say 5,000."
+        }
+      ],
+      "source": 2
+    },
+    {
+      "id": "ishop_flights",
+      "label": "Flights via iShop: up to 6X (30 bonus points per ₹200 on top of base)",
+      "match": {
+        "categories": [
+          "flights"
+        ],
+        "via": {
+          "type": "issuer_portal",
+          "name": "ICICI iShop"
+        }
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 30,
+        "per_inr": 200,
+        "whole_blocks_only": null
+      },
+      "includes_base": false,
+      "caps": [
+        {
+          "amount": 18000,
+          "unit": "reward_units",
+          "period": "month",
+          "shared_with": [
+            "ishop_hotels",
+            "ishop_vouchers"
+          ],
+          "beyond_cap": "base_rate",
+          "note": "iShop capping sheet (sources[4]): at most 18,000 points a month for this card. The sheet does not say whether the ceiling counts only bonus points or all points earned on the portal; treated here as a bonus cap."
+        },
+        {
+          "amount": 10000,
+          "unit": "reward_units",
+          "period": "day",
+          "shared_with": [
+            "ishop_hotels",
+            "ishop_vouchers"
+          ],
+          "beyond_cap": "base_rate",
+          "note": "Daily ceiling from the same sheet."
+        }
+      ],
+      "conditions": [
+        "The offers sheet quotes this for credit cards as 'up to' 6X reward points (up to 18%); the bonus here is that multiple of this card's 6 points per ₹200 less the base, which matches the sheet's headline percentage at ₹1 a point. Individual bookings or brands may earn less.",
+        "Portal points are credited within 90 days of the transaction, or 45 days after travel or stay if later.",
+        "Rate read from the issuer's general portal table for this card tier, which does not name this card; treat as indicative."
+      ],
+      "source": 8
+    },
+    {
+      "id": "ishop_hotels",
+      "label": "Hotels via iShop: up to 12X (66 bonus points per ₹200 on top of base)",
+      "match": {
+        "categories": [
+          "hotels"
+        ],
+        "via": {
+          "type": "issuer_portal",
+          "name": "ICICI iShop"
+        }
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 66,
+        "per_inr": 200,
+        "whole_blocks_only": null
+      },
+      "includes_base": false,
+      "caps": [
+        {
+          "amount": 18000,
+          "unit": "reward_units",
+          "period": "month",
+          "shared_with": [
+            "ishop_flights",
+            "ishop_vouchers"
+          ],
+          "beyond_cap": "base_rate",
+          "note": "iShop capping sheet (sources[4]): at most 18,000 points a month for this card. The sheet does not say whether the ceiling counts only bonus points or all points earned on the portal; treated here as a bonus cap."
+        },
+        {
+          "amount": 10000,
+          "unit": "reward_units",
+          "period": "day",
+          "shared_with": [
+            "ishop_flights",
+            "ishop_vouchers"
+          ],
+          "beyond_cap": "base_rate",
+          "note": "Daily ceiling from the same sheet."
+        }
+      ],
+      "conditions": [
+        "The offers sheet quotes this for credit cards as 'up to' 12X reward points (up to 36%); the bonus here is that multiple of this card's 6 points per ₹200 less the base, which matches the sheet's headline percentage at ₹1 a point. Individual bookings or brands may earn less.",
+        "Portal points are credited within 90 days of the transaction, or 45 days after travel or stay if later.",
+        "Rate read from the issuer's general portal table for this card tier, which does not name this card; treat as indicative."
+      ],
+      "source": 8
+    },
+    {
+      "id": "ishop_vouchers",
+      "label": "Shopping vouchers via iShop: up to 6X (30 bonus points per ₹200 on top of base)",
+      "match": {
+        "categories": [
+          "brand_vouchers"
+        ],
+        "via": {
+          "type": "voucher_portal",
+          "name": "ICICI iShop"
+        },
+        "detail": "Brand e-vouchers bought on the iShop portal. The rate by brand is not published in the documents read."
+      },
+      "rate": {
+        "type": "per_spend",
+        "units": 30,
+        "per_inr": 200,
+        "whole_blocks_only": null
+      },
+      "includes_base": false,
+      "caps": [
+        {
+          "amount": 18000,
+          "unit": "reward_units",
+          "period": "month",
+          "shared_with": [
+            "ishop_flights",
+            "ishop_hotels"
+          ],
+          "beyond_cap": "base_rate",
+          "note": "iShop capping sheet (sources[4]): at most 18,000 points a month for this card. The sheet does not say whether the ceiling counts only bonus points or all points earned on the portal; treated here as a bonus cap."
+        },
+        {
+          "amount": 10000,
+          "unit": "reward_units",
+          "period": "day",
+          "shared_with": [
+            "ishop_flights",
+            "ishop_hotels"
+          ],
+          "beyond_cap": "base_rate",
+          "note": "Daily ceiling from the same sheet."
+        }
+      ],
+      "conditions": [
+        "The offers sheet quotes this for credit cards as 'up to' 6X reward points (up to 18%); the bonus here is that multiple of this card's 6 points per ₹200 less the base, which matches the sheet's headline percentage at ₹1 a point. Individual bookings or brands may earn less.",
+        "Portal points are credited within 90 days of the transaction, or 45 days after travel or stay if later.",
+        "Rate read from the issuer's general portal table for this card tier, which does not name this card; treat as indicative."
+      ],
+      "source": 8
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Rent",
+      "match": {
+        "categories": [
+          "rent"
+        ],
+        "detail": "MCC 7014, 7407, 5271, 6513"
+      },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": false,
+      "source": 1
+    },
+    {
+      "label": "Government services and tax payments",
+      "match": {
+        "categories": [
+          "government"
+        ],
+        "detail": "Government MCC 6760, 9222, 9211, 9399, 9402, 9405, 9313, 9311; tax payments by any medium, including MCC 7276."
+      },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": false,
+      "source": 1
+    },
+    {
+      "label": "Fuel",
+      "match": {
+        "categories": [
+          "fuel"
+        ],
+        "detail": "MCC 1361, 3851, 5172, 5541, 5542, 5983, 9752, 5555"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Property management services",
+      "match": {
+        "categories": [
+          "real_estate"
+        ],
+        "detail": "MCC 1520, 1750, 1740, 1711, 1761, 1771, 1731. The MITC describes this as covering maintenance, packers and movers, construction and property purchases."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "Third-party wallet loads",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "MCC 6540"
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 1
+    },
+    {
+      "label": "EMI transactions",
+      "match": {
+        "categories": [
+          "emi"
+        ],
+        "detail": "Points on transactions converted to EMI are reversed; the general MITC gives no reward points on the EMI facility."
+      },
+      "counts_towards_fee_waiver": false,
+      "counts_towards_milestones": false,
+      "source": 1
+    },
+    {
+      "label": "Cash transactions",
+      "match": {
+        "categories": [
+          "cash_withdrawal"
+        ],
+        "detail": "General ICICI rule: no points on the cash category (indicative MCC 6011, 6050, 6051, 6529, 6530, 6538, 6666, 7777, 9999, 6010, 3882, 6541, 6542)."
+      },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 2
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent payment fee",
+      "match": {
+        "categories": [
+          "rent"
+        ],
+        "detail": "Transactions routed through MCC 6513, at any merchant"
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 2
+    },
+    {
+      "label": "Education payments through third-party apps",
+      "match": {
+        "categories": [
+          "education"
+        ],
+        "via": {
+          "type": "partner_app",
+          "name": "Third-party payment apps"
+        },
+        "detail": "MCC 8211, 8220, 8241, 8244, 8249, 8299, 8493, 8494, 7911"
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "In force since 15 November 2024.",
+      "source": 2
+    },
+    {
+      "label": "Utility payments exceeding Rs 50,000",
+      "match": {
+        "categories": [
+          "utilities"
+        ],
+        "detail": "MCC 4899, 4900, 4901, 4814, 4821"
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 50000,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "The MITC speaks of utility payment transactions exceeding the amount and charges 1% of the transaction amount; it does not say whether the threshold is per transaction or cumulative over a cycle. In force since 15 November 2024.",
+      "source": 2
+    },
+    {
+      "label": "Fuel transactions exceeding Rs 10,000",
+      "match": {
+        "categories": [
+          "fuel"
+        ],
+        "detail": "MCC 1361, 5172, 5541, 5542, 5983, 9752, 5555, 3851"
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 10000,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Threshold basis (per transaction or cumulative) is not spelled out. In force since 15 November 2024.",
+      "source": 2
+    },
+    {
+      "label": "Transportation transactions exceeding Rs 50,000",
+      "match": {
+        "categories": [
+          "rail_bus",
+          "tolls"
+        ],
+        "detail": "Transportation merchant category; MCC 4111, 4112, 4784, 4131."
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 50000,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "Threshold basis (per transaction or cumulative) is not spelled out. In force since 15 January 2026.",
+      "source": 2
+    },
+    {
+      "label": "Skill-based gaming",
+      "match": {
+        "categories": [
+          "gaming"
+        ],
+        "detail": "MCC 5816"
+      },
+      "fee_pct": 2,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "In force since 15 January 2026.",
+      "source": 2
+    },
+    {
+      "label": "Wallet loads of Rs 5,000 or more",
+      "match": {
+        "categories": [
+          "wallet_load"
+        ],
+        "detail": "MCC 6540"
+      },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": null,
+      "threshold_inr": 5000,
+      "threshold_basis": "per_transaction",
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "The fee starts at exactly Rs 5,000 (the wording is 'Rs 5,000 or more'), whereas the schema's threshold means 'above'. In force since 15 January 2026.",
+      "source": 2,
+      "threshold_inclusive": true
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": null,
+    "max_txn_inr": 4000,
+    "cap_inr": 1000,
+    "cap_period": "statement_cycle",
+    "note": "At all fuel stations in India. The card T&C caps the waiver at Rs 1,000 per statement cycle; the MITC puts the same limit as Rs 1,00,000 of fuel spend per cycle and a maximum transaction of Rs 4,000. No minimum transaction is stated.",
+    "source": 1
+  },
+  "milestones": [
+    {
+      "spend_inr": 400000,
+      "period": "card_year",
+      "benefit": "EaseMyTrip air travel voucher worth ₹3,000 (first of two)",
+      "reward_units": null,
+      "value_inr": 3000,
+      "source": 1
+    },
+    {
+      "spend_inr": 800000,
+      "period": "card_year",
+      "benefit": "Second EaseMyTrip air travel voucher worth ₹3,000",
+      "reward_units": null,
+      "value_inr": 3000,
+      "source": 1
+    }
+  ],
+  "welcome_benefits": [
+    {
+      "benefit": "12,500 bonus reward points",
+      "reward_units": 12500,
+      "value_inr": null,
+      "condition": "Credited about 45 days after the joining fee is paid and the card is activated.",
+      "source": 1
+    },
+    {
+      "benefit": "Taj Epicure membership for one year (the product page calls it Epicure Plus)",
+      "reward_units": null,
+      "value_inr": null,
+      "condition": "Primary cardholder only; enrolled with a voucher code sent after the joining fee is paid.",
+      "source": 1
+    },
+    {
+      "benefit": "EazyDiner Prime membership for 12 months",
+      "reward_units": null,
+      "value_inr": null,
+      "condition": "Primary cardholder only; activated with a coupon code sent after the joining fee is paid.",
+      "source": 1
+    }
+  ],
+  "renewal_benefits": [
+    {
+      "benefit": "12,500 bonus reward points each year",
+      "reward_units": 12500,
+      "value_inr": null,
+      "condition": "Credited about 45 days after the annual fee is realised. The MITC says annual gifts are not issued when the annual fee is reversed on spend.",
+      "source": 1
+    },
+    {
+      "benefit": "EazyDiner Prime membership renewed for 12 months",
+      "reward_units": null,
+      "value_inr": null,
+      "condition": "Renewed each year on receipt of the annual fee.",
+      "source": 1
+    }
+  ],
+  "lounge_access": [
+    {
+      "type": "domestic_airport",
+      "visits": null,
+      "unlimited": true,
+      "period": null,
+      "program": null,
+      "spend_condition_inr": null,
+      "guest_visits": null,
+      "note": "Primary and add-on cardholders, by presenting the card. The MITC exempts this card from the Rs 75,000 quarterly spend condition that applies to most ICICI cards. A Rs 2 validation charge is taken at the lounge.",
+      "source": 1
+    },
+    {
+      "type": "international_airport",
+      "visits": null,
+      "unlimited": true,
+      "period": null,
+      "program": "Priority Pass",
+      "spend_condition_inr": null,
+      "guest_visits": null,
+      "note": "Priority Pass membership for primary and add-on cardholders. Guests are charged USD 29 plus GST per visit.",
+      "source": 1
+    }
+  ],
+  "other_benefits": [
+    {
+      "type": "golf",
+      "description": "Unlimited complimentary golf rounds or lessons for the primary cardholder, booked online; rounds are credited monthly and usable over the next two months, one open booking at a time. Late cancellation costs ₹500.",
+      "source": 1
+    },
+    {
+      "type": "movies",
+      "description": "BookMyShow buy-one-get-one: up to ₹750 off the second ticket for movies, sports events, theatre or concerts, twice a month.",
+      "source": 1
+    },
+    {
+      "type": "travel",
+      "description": "Cancellation cover up to ₹12,000 per card for non-refundable charges on domestic flights, 4- and 5-star hotel stays in India and movie tickets booked on the card by the primary cardholder; first two cancellations, at least 24 hours before travel or stay.",
+      "source": 1
+    },
+    {
+      "type": "insurance",
+      "description": "Group cover for the primary cardholder including air accident death cover of ₹3 crore, purchase protection ₹1.4 lakh, credit shield ₹1 lakh, lost checked-in baggage ₹84,000 and lost card liability ₹50,000; requires card use in the prior 60 days. Travel covers apply to international trips ticketed on the card.",
+      "source": 1
+    },
+    {
+      "type": "concierge",
+      "description": "24x7 i-Assist concierge for travel, dining, gifting and emergency assistance.",
+      "source": 1
+    }
+  ],
+  "eligibility": {
+    "min_income_salaried_monthly_inr": null,
+    "min_itr_self_employed_annual_inr": null,
+    "invite_only": true,
+    "note": "By invitation through an ICICI Bank relationship manager; age 21 to 65. The MITC describes it as a relationship-based product: the bank may downgrade or withdraw the card if the prescribed minimum relationship value is not maintained. No income figure is published."
+  },
+  "sources": [
+    {
+      "url": "https://www.icici.bank.in/personal-banking/cards/credit-card/emeralde-private-metal-credit-card",
+      "title": "ICICI Bank: Emeralde Private Metal Credit Card product page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/docs/pdf/metal-gifts-tc-website-51023.pdf",
+      "title": "ICICI Bank Emeralde Private Metal Credit Card terms and conditions, last updated 21 May 2026 (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/revamp-page-images/docs/pdf/mitc_cc.pdf",
+      "title": "ICICI Bank Credit Cards Most Important Terms and Conditions, last updated 19 November 2026 (PDF)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.icici.bank.in/ishop/faqs",
+      "title": "ICICI Bank iShop FAQs",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/docs/pdf/capping.pdf",
+      "title": "ICICI Bank iShop monthly and daily point capping by card (PDF)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.desidime.com/discussions/icici-emeralde-private-metal-credit-card-devalue-within-a-few-days-of-the-launch",
+      "title": "DesiDime discussion: Emeralde Private Metal devalued soon after launch",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://technofino.in/community/goto/post?id=1110750",
+      "title": "TechnoFino community threads on ICICI iShop and Emeralde Private Metal (site refused fetching; read only as shown in search results)",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.desidime.com/discussions/w-e-f-15th-jan-2026-all-icici-credit-card-devaluation-emeralde-metal-credit-card-to-coral-credit-card",
+      "title": "DesiDime discussion: ICICI credit card changes from 15 January 2026",
+      "kind": "community",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.icici.bank.in/content/dam/icicibank/india/managed-assets/docs/pdf/offer-doc.pdf",
+      "title": "ICICI Bank iShop current offers sheet (PDF)",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "Network: the product page describes Mastercard privileges for this card; no other network is evidenced. Education payments earn points (capped) but do not count towards the fee waiver or milestone spend, per the MITC's spend-threshold rule. The MITC also caps reward accrual on transportation transactions at ₹20,000 per statement cycle for 'Emeralde and Emeralde Private' cards from 1 February 2026; it is not recorded as a rule because the row does not name the Metal card and does not say whether the figure is spend or points. The voucher list valued at ₹1 per point may change. No monetary value is recorded for the Taj Epicure and EazyDiner memberships because the issuer gives none. iShop: bonus rates come from the portal's offers sheet (sources[8]), which quotes 'up to' multipliers for credit cards generally rather than per card; they are recorded as portal rules for this card because 6X and 12X of its base rate equal the sheet's 18% and 36% headline figures. Caps are from the capping sheet (sources[4]).",
+  "community_notes": [
+    {
+      "type": "devaluation",
+      "note": "A thread from shortly after launch reports that in November 2023 the statement-credit value of a point was cut from ₹1 to ₹0.40. The current card terms show ₹0.40 for statement credit, with ₹1 kept only for flight, hotel and select brand vouchers.",
+      "source": 5,
+      "reported": null,
+      "issuer_confirmed": true
+    },
+    {
+      "type": "gotcha",
+      "note": "Posters found no way to apply on the website and concluded the card is by invitation only; one had been about to apply. The issuer page confirms it is offered by invitation through a relationship manager.",
+      "source": 5,
+      "reported": null,
+      "issuer_confirmed": true
+    },
+    {
+      "type": "tip",
+      "note": "Forum members treat the iShop portal as the main way to earn more than the base rate on flights, hotels and vouchers, and cite a ceiling of 18,000 bonus points a month for this card (one post says 21,000). The issuer capping sheet shows 18,000 a month and 10,000 a day, so the 21,000 figure does not match.",
+      "source": 6,
+      "reported": null,
+      "issuer_confirmed": true
+    },
+    {
+      "type": "hidden_benefit",
+      "note": "Members note that the ₹99 handling fee charged on other ICICI cards for each redemption is not charged on this card, which the MITC confirms. The iShop FAQ, however, states a ₹99 fee whenever points are used in a portal transaction without naming an exception.",
+      "source": 6,
+      "reported": null,
+      "issuer_confirmed": true
+    },
+    {
+      "type": "gotcha",
+      "note": "After the January 2026 changes, posters regard the movie offer on ICICI premium cards as much weaker because most now need ₹25,000 of spend in the previous quarter; a couple still rate this card for its earn rate. The issuer page for this card lists the buy-one-get-one offer without a spend condition.",
+      "source": 7,
+      "reported": null,
+      "issuer_confirmed": null
+    }
+  ]
+}

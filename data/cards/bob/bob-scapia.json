@@ -1,0 +1,317 @@
+{
+  "$schema": "../../../schema/card.schema.json",
+  "id": "bob-scapia",
+  "issuer": "bob",
+  "name": "BOBCARD Scapia Credit Card",
+  "status": "active",
+  "networks": ["visa", "rupay"],
+  "tier": "entry",
+  "cobrand_partner": "scapia",
+  "upi_enabled": true,
+  "summary": "No-fee, zero-forex travel co-brand with Scapia, issued by BOBCARD on Visa or RuPay. Earns Scapia Coins (5 coins = Rs 1): 10 per Rs 100 on Visa, 5 per Rs 100 on RuPay and UPI spends above Rs 500, 20 per Rs 100 on travel booked in the Scapia app.",
+  "fees": {
+    "joining": { "amount_inr": 0, "gst_extra": null, "note": "The terms describe the zero joining fee as an introductory offer." },
+    "annual": { "amount_inr": 0, "gst_extra": null },
+    "annual_waiver": null,
+    "forex_markup_pct": 0,
+    "interest_monthly_pct": 3.75,
+    "interest_annual_pct": 45,
+    "cash_advance": { "pct": 2.5, "min_inr": 500 },
+    "late_payment": [
+      { "due_from_inr": 0, "due_to_inr": 100, "fee_inr": 0 },
+      { "due_from_inr": 100, "due_to_inr": 500, "fee_inr": 100 },
+      { "due_from_inr": 500, "due_to_inr": 1000, "fee_inr": 400 },
+      { "due_from_inr": 1000, "due_to_inr": 10000, "fee_inr": 750 },
+      { "due_from_inr": 10000, "due_to_inr": 25000, "fee_inr": 950 },
+      { "due_from_inr": 25000, "due_to_inr": 50000, "fee_inr": 1100 },
+      { "due_from_inr": 50000, "due_to_inr": null, "fee_inr": 1300 }
+    ],
+    "reward_redemption_fee_inr": 0,
+    "note": "From the card's MITC and Key Fact Sheet, which agree. Late-payment slabs are by statement balance; the documents write them as 'Rs 100 - Rs 500', 'Rs 501 to Rs 1,000' and so on (the MITC's own worked example quotes a Rs 1,250 fee that matches no slab). Interest runs from the transaction date and cash advances have no interest-free period; purchases get up to 50 days. Minimum due is 2% of retail spends and cash advances plus all fees, finance charges, GST and EMI. Over-limit fee is 2.5% of the excess, minimum Rs 500. Card replacement costs Rs 200 plus GST. Add-on cards are not offered yet. The terms say no fee is charged for using coins.",
+    "source": 1
+  },
+  "reward_currency": {
+    "type": "points",
+    "name": "Scapia Coins",
+    "default_value_inr": 0.2,
+    "default_value_basis": "5 Scapia Coins = Rs 1 against bookings in the Scapia app, the only redemption route",
+    "redemption_options": [
+      { "route": "Flights, stays, buses and other services booked in the Scapia app", "value_inr": 0.2, "note": "Applied at checkout in the app; coins can cover the whole booking. Coins cannot be taken as cash or statement credit." }
+    ],
+    "expiry_months": 36,
+    "never_expires": false,
+    "note": "Card spends earn 'rewards' that become Scapia Coins one-for-one on the statement date. Coins are valid for 36 months, but all accrued coins are wiped if the card is not used for more than 365 days, and unredeemed coins are forfeited when the card is closed or on the cardholder's death. Rewards are taken back on refunds and chargebacks. Scapia sets the coin value and can change it with one month's notice by email and SMS. Bonus coins may be given for referrals and tasks shown in the app."
+  },
+  "earn_rules": [
+    {
+      "id": "base",
+      "label": "10 Scapia Coins per Rs 100 on the Visa card",
+      "match": { "all_spend": true },
+      "rate": { "type": "per_spend", "units": 10, "per_inr": 100, "whole_blocks_only": false },
+      "min_transaction_inr": 20,
+      "below_minimum": "no_reward",
+      "conditions": [
+        "This is the Visa card's rate. A RuPay card earns 5 coins per Rs 100, and only on spends above Rs 500, for card swipes and online payments as well as UPI; a rule cannot be split by network, so only the UPI case has its own rule.",
+        "Purchases under Rs 20 earn nothing.",
+        "Rewards are worked out per transaction as 10% of the amount and rounded; the terms' examples give 5 rewards for both Rs 48 and Rs 52.",
+        "No monthly or per-transaction ceiling on earning is stated in the documents read.",
+        "Paying a merchant through a digital wallet app may earn nothing, because it can be processed as a wallet load."
+      ],
+      "source": 3
+    },
+    {
+      "id": "rupay_upi",
+      "label": "5 Scapia Coins per Rs 100 on RuPay UPI spends above Rs 500",
+      "match": {
+        "all_spend": true,
+        "modes": ["upi"],
+        "detail": "UPI payments made with the RuPay card, through Scapia Pay or any other UPI app. The same rate and minimum apply to the RuPay card when it is swiped or used online."
+      },
+      "rate": { "type": "per_spend", "units": 5, "per_inr": 100, "whole_blocks_only": false },
+      "min_transaction_inr": 500,
+      "below_minimum": "no_reward",
+      "conditions": [
+        "The terms give the rate on spends of more than Rs 500 and say purchases below Rs 500 earn nothing; BOBCARD's page gives the minimum as Rs 500. Whether a payment of exactly Rs 500 earns is therefore unclear.",
+        "The same reward exclusions apply as on the Visa card.",
+        "The documents read state no cap on UPI rewards and do not say how person-to-person transfers or small-merchant payments are treated."
+      ],
+      "source": 3
+    },
+    {
+      "id": "scapia_app_travel",
+      "label": "20 Scapia Coins per Rs 100 on travel booked in the Scapia app",
+      "match": {
+        "categories": ["flights", "hotels", "rail_bus"],
+        "via": { "type": "partner_app", "name": "Scapia app" },
+        "detail": "The terms say travel purchases made on the Scapia app. BOBCARD's page lists flights, stays, visas, trains, buses and more, on both Visa and RuPay."
+      },
+      "rate": { "type": "per_spend", "units": 20, "per_inr": 100, "whole_blocks_only": false },
+      "includes_base": true,
+      "min_transaction_inr": null,
+      "conditions": [
+        "Only for bookings made and paid for inside the Scapia app; the same trip booked with an airline or another portal earns the ordinary rate.",
+        "The documents do not say whether the RuPay card's Rs 500 minimum applies here.",
+        "No ceiling on these coins is stated in the documents read."
+      ],
+      "source": 3
+    }
+  ],
+  "exclusions": [
+    {
+      "label": "Fuel and fuel surcharge",
+      "match": { "categories": ["fuel"] },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 3
+    },
+    {
+      "label": "Rent payments",
+      "match": { "categories": ["rent"], "detail": "BOBCARD's page words this as real estate and rentals." },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 3
+    },
+    {
+      "label": "Wallet loads and top-ups",
+      "match": { "categories": ["wallet_load"] },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 3
+    },
+    {
+      "label": "Education and school fees",
+      "match": { "categories": ["education"] },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 3
+    },
+    {
+      "label": "Insurance",
+      "match": { "categories": ["insurance"] },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 3
+    },
+    {
+      "label": "Utility payments",
+      "match": { "categories": ["utilities"] },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "note": "BOBCARD's terms and product page exclude utilities outright and do not name telecom separately. Scapia's own blog instead says utility and telecom bills stop earning only above Rs 20,000 a month; the issuer's documents are followed here.",
+      "source": 3
+    },
+    {
+      "label": "Government services",
+      "match": { "categories": ["government"], "detail": "Named on BOBCARD's product page; the terms' own list does not mention it." },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 0
+    },
+    {
+      "label": "Gift cards",
+      "match": { "categories": ["brand_vouchers"] },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 3
+    },
+    {
+      "label": "EMI transactions",
+      "match": { "categories": ["emi"] },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 3
+    },
+    {
+      "label": "Cash withdrawals, money transfers and card bill payments",
+      "match": { "categories": ["cash_withdrawal"], "detail": "Also crypto and digital-asset purchases, and what the terms call forex transactions." },
+      "counts_towards_fee_waiver": null,
+      "counts_towards_milestones": null,
+      "source": 3
+    }
+  ],
+  "spend_charges": [
+    {
+      "label": "Rent payment convenience fee",
+      "match": { "categories": ["rent"] },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 3000,
+      "max_fee_basis": "per_transaction",
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "source": 1
+    },
+    {
+      "label": "Wallet load convenience fee",
+      "match": { "categories": ["wallet_load"] },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 3000,
+      "max_fee_basis": "per_transaction",
+      "threshold_inr": null,
+      "threshold_basis": null,
+      "fee_on": "full_amount",
+      "gst_extra": true,
+      "note": "In the MITC and Key Fact Sheet fee tables. The general terms' list of convenience fees names rent but not wallet loads.",
+      "source": 1
+    },
+    {
+      "label": "Utility, telecom and cable spends over Rs 50,000",
+      "match": { "categories": ["utilities", "telecom"] },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 3000,
+      "max_fee_basis": "per_transaction",
+      "threshold_inr": 50000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": null,
+      "gst_extra": true,
+      "note": "The MITC row is headed utility transactions and counts the Rs 50,000 over a month; the general terms name utility, telecom and cable spends over a billing cycle. Neither says whether the 1% is on the whole amount or only the part above the threshold.",
+      "source": 1
+    },
+    {
+      "label": "Fuel spends over Rs 50,000",
+      "match": { "categories": ["fuel"] },
+      "fee_pct": 1,
+      "fee_fixed_inr": null,
+      "max_fee_inr": 3000,
+      "max_fee_basis": "per_transaction",
+      "threshold_inr": 50000,
+      "threshold_basis": "per_statement_cycle",
+      "fee_on": null,
+      "gst_extra": true,
+      "note": "The MITC counts the Rs 50,000 over a month, the general terms over a billing cycle. Neither says whether the 1% is on the whole amount or only the part above the threshold.",
+      "source": 1
+    }
+  ],
+  "fuel_surcharge_waiver": {
+    "pct": 1,
+    "min_txn_inr": null,
+    "max_txn_inr": 5000,
+    "cap_inr": 500,
+    "cap_period": "month",
+    "note": "For fuel transactions up to Rs 5,000; no lower limit is stated. Fuel earns no coins.",
+    "source": 1
+  },
+  "milestones": [],
+  "welcome_benefits": [],
+  "lounge_access": [
+    {
+      "type": "domestic_airport",
+      "visits": null,
+      "unlimited": true,
+      "period": "statement_cycle",
+      "program": null,
+      "spend_condition_inr": 20000,
+      "spend_condition_period": "statement_cycle",
+      "guest_visits": 0,
+      "note": "Spending Rs 20,000 on the card in a billing cycle unlocks unlimited visits to participating domestic lounges (switched on within 3 to 5 working days of the billing date); the cardholder has to stay active each month to keep it. Entry is by a QR code generated in the Scapia app at the airport, with location access and a boarding pass; guests pay the lounge's own price. No document says whether reward-excluded spends such as fuel or rent count towards the Rs 20,000.",
+      "source": 3
+    }
+  ],
+  "other_benefits": [
+    {
+      "type": "travel",
+      "description": "Airport privileges at domestic terminals: once the Rs 20,000 spend is met, instead of the lounge the cardholder can claim the offer in the app, pay with the card at a participating restaurant, shop or spa and get the spend back in coins, up to 5,000 coins (Rs 1,000) in Delhi, Mumbai, Bengaluru, Chennai, Kolkata and Hyderabad and 2,500 coins (Rs 500) elsewhere.",
+      "source": 3
+    },
+    {
+      "type": "travel",
+      "description": "International departures: an international booking of more than Rs 50,000 on the Scapia app unlocks up to Rs 2,000 back in coins on dining or shopping at international terminals in India, per BOBCARD's page. Scapia's home page puts the booking value at Rs 40,000.",
+      "source": 0
+    },
+    {
+      "type": "emi",
+      "description": "No-cost EMI on flight and hotel bookings made in the Scapia app (three-month tenure, interest credited back by Scapia, processing fee still payable) is described in the terms but marked as coming soon.",
+      "source": 3
+    }
+  ],
+  "eligibility": {
+    "min_income_salaried_monthly_inr": null,
+    "min_itr_self_employed_annual_inr": null,
+    "invite_only": false,
+    "note": "Indian residents aged 21 to 60, salaried or self-employed; no income figure is published. Application and KYC are done in the Scapia app; PAN is mandatory."
+  },
+  "sources": [
+    {
+      "url": "https://www.bobcard.co.in/credit-card-types/bobcard-scapia-credit-card",
+      "title": "BOBCARD - Scapia Credit Card product page",
+      "kind": "issuer_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://media.bobcard.co.in//media/wldj0y5t/bobcard-scapia-mitc-1.pdf",
+      "title": "BOBCARD Scapia Credit Card Most Important Terms and Conditions (PDF, undated)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://media.bobcard.co.in//media/gj3mfwnu/bobcard-scapia-kfs-1.pdf",
+      "title": "BOBCARD Scapia Credit Card Key Fact Sheet (PDF, file dated 14 May 2026)",
+      "kind": "issuer_mitc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://media.bobcard.co.in//media/atehw542/bobcard-scapia-tc.pdf",
+      "title": "BOBCARD Scapia Credit Card General Terms and Conditions (PDF, last updated 1 July 2025)",
+      "kind": "issuer_tnc",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.scapia.cards/",
+      "title": "Scapia - co-branded credit card home page",
+      "kind": "partner_page",
+      "accessed": "2026-12-03"
+    },
+    {
+      "url": "https://www.scapia.cards/product/blog/the-scapia-bobcard-credit-card-everything-you-need-to-know",
+      "title": "Scapia blog: The Scapia BOBCARD Credit Card - everything you need to know (27 May 2026)",
+      "kind": "partner_page",
+      "accessed": "2026-12-03"
+    }
+  ],
+  "last_verified": "2026-12-03",
+  "notes": "Name: BOBCARD's documents call it BOBCARD Scapia Credit Card; Scapia calls it Scapia BOBCARD Credit Card. BOBCARD Limited is the Bank of Baroda card subsidiary. Scapia's blog says the applicant picks Visa or RuPay at sign-up, and BOBCARD's page says the card is available on both; whether one account can hold both networks, as on the Federal and Axis versions, is not stated. UPI works on the RuPay card. Scapia offers the same proposition through Federal Bank and Axis Bank as well, each with its own documents and fee schedule; see federal-scapia and axis-scapia. Rates are in coins: the '10%', '5%' and '20%' in the documents are rewards per Rs 100, worth 2%, 1% and 4% at 5 coins to the rupee. The schema cannot split a rule by card network, so the base rule carries the Visa rate and the RuPay rate is modelled only for UPI. Conflicts: (1) utilities are excluded outright in BOBCARD's terms and page but only above Rs 20,000 a month, together with telecom, on Scapia's blog; (2) the international airport privilege needs a Rs 50,000 booking on BOBCARD's page and Rs 40,000 on Scapia's home page; (3) the MITC charges wallet loads 1% while the general terms' fee list omits them; (4) the MITC says interest-free credit can reach 47 days, or 50 including the grace period. BOBCARD's page also lists professional services, business services and real estate as earning nothing; these have no category id and are not in exclusions[]. The general terms were last updated on 1 July 2025 and are the oldest document used; the MITC carries no date. The terms bar cardholders from BOBCARD's own proprietary offers. Milestones and welcome benefits are empty because the documents read describe none. No fee on education payments or online gaming appears in the MITC. Tier is our own classification for a no-fee card. No community thread specific to the BOBCARD version was found on a forum that could be read, so community_notes is omitted."
+}
